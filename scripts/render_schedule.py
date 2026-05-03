@@ -91,6 +91,39 @@ def load_schedule(path: Path) -> list[DaySchedule]:
     return days
 
 
+def load_task_domains(path: Path | None) -> dict[str, str]:
+    if path is None:
+        return {}
+
+    with path.open("r", encoding="utf-8") as file:
+        data = json.load(file)
+
+    if not isinstance(data, dict):
+        raise ValueError("Task definition JSON must be an object keyed by domain")
+
+    task_domains: dict[str, str] = {}
+    for domain, raw_tasks in data.items():
+        if not isinstance(raw_tasks, list):
+            raise ValueError(f"Domain {domain!r} must contain a list of tasks")
+        for raw_task in raw_tasks:
+            if not isinstance(raw_task, dict) or not isinstance(raw_task.get("name"), str):
+                raise ValueError(f"Domain {domain!r} contains a task without a string name")
+            task_domains[raw_task["name"]] = domain
+
+    return task_domains
+
+
+def resolve_task_definitions_path(input_path: Path, explicit_path: Path | None) -> Path | None:
+    if explicit_path is not None:
+        return explicit_path
+
+    default_path = input_path.parent / "task-definitions.json"
+    if default_path.exists():
+        return default_path
+
+    return None
+
+
 def task_segments(task: Task) -> Iterable[tuple[int, int]]:
     if task.end > task.start:
         yield task.start, task.end
@@ -121,28 +154,24 @@ def validate_no_overlaps(days: list[DaySchedule]) -> None:
                 )
 
 
-def task_color(name: str) -> str:
+def task_color(name: str, task_domains: dict[str, str]) -> str:
+    domain = task_domains.get(name)
     palette = {
-        "Sleep": "#334155",
-        "Office Work": "#2563eb",
-        "Lunch": "#d97706",
-        "Dinner": "#b45309",
-        "Gym Workout": "#16a34a",
-        "Walking the dog": "#0891b2",
-        "Studying": "#7c3aed",
-        "Homework": "#db2777",
-        "Showering": "#0284c7",
-        "Chores": "#64748b",
-        "Outing with friends": "#dc2626",
-        "Reading a Book": "#0f766e",
+        "study": "#7c3aed",
+        "career": "#2563eb",
+        "chores": "#64748b",
+        "social": "#dc2626",
+        "hobbies": "#0f766e",
+        "health": "#16a34a",
+        "rest": "#d97706",
     }
-    return palette.get(name, "#475569")
+    return palette.get(domain, "#475569")
 
 
-def render_task(task: Task, segment_start: int, segment_end: int) -> str:
+def render_task(task: Task, segment_start: int, segment_end: int, task_domains: dict[str, str]) -> str:
     top = segment_start / MINUTES_PER_DAY * 100
     height = (segment_end - segment_start) / MINUTES_PER_DAY * 100
-    color = task_color(task.name)
+    color = task_color(task.name, task_domains)
     title = f"{task.name}, {format_time(task.start)} to {format_time(task.end)}"
 
     return f"""
@@ -152,7 +181,7 @@ def render_task(task: Task, segment_start: int, segment_end: int) -> str:
             </article>"""
 
 
-def render_html(days: list[DaySchedule], source_name: str) -> str:
+def render_html(days: list[DaySchedule], source_name: str, task_domains: dict[str, str]) -> str:
     hour_rows = "\n".join(
         f'          <div class="time-label" style="grid-row: {hour + 2};">{hour:02d}:00</div>'
         for hour in range(24)
@@ -164,7 +193,7 @@ def render_html(days: list[DaySchedule], source_name: str) -> str:
     day_columns = []
     for column, day in enumerate(days, start=2):
         tasks = "\n".join(
-            render_task(task, segment_start, segment_end)
+            render_task(task, segment_start, segment_end, task_domains)
             for task in day.tasks
             for segment_start, segment_end in task_segments(task)
         )
@@ -359,12 +388,19 @@ def main() -> None:
         type=Path,
         help="Path for the generated HTML file. Defaults to the input file name with .html.",
     )
+    parser.add_argument(
+        "--task-definitions",
+        type=Path,
+        help="Optional task definitions JSON file used to color tasks by domain.",
+    )
     args = parser.parse_args()
 
     input_path = args.input
     output_path = args.output or input_path.with_suffix(".html")
     days = load_schedule(input_path)
-    output_path.write_text(render_html(days, input_path.name), encoding="utf-8")
+    task_definition_path = resolve_task_definitions_path(input_path, args.task_definitions)
+    task_domains = load_task_domains(task_definition_path)
+    output_path.write_text(render_html(days, input_path.name, task_domains), encoding="utf-8")
     print(f"Wrote {output_path}")
 
 

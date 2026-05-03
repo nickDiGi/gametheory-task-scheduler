@@ -19,9 +19,9 @@
       "max_daily_hours": 8,
       "max_weekly_hours": 15,
       "min_weekly_hours": 12,
-      "deadline": "Friday 23:00",
+      "deadline": null,
       "ideal_schedule_time": null,
-      "energy_demand": 8,
+      "energy_demand": 10,
       "base_utility": 12
     },
     {
@@ -31,7 +31,7 @@
       "max_daily_hours": 6,
       "max_weekly_hours": 6,
       "min_weekly_hours": null,
-      "deadline": "Sunday 22:00",
+      "deadline": "Thursday 17:00",
       "ideal_schedule_time": null,
       "energy_demand": 8,
       "base_utility": 7
@@ -45,9 +45,9 @@
       "max_daily_hours": 12,
       "max_weekly_hours": 50,
       "min_weekly_hours": 40,
-      "deadline": null,
+      "deadline": "Friday 22:00",
       "ideal_schedule_time": "07:00-18:00",
-      "energy_demand": 7,
+      "energy_demand": 10,
       "base_utility": 15
     },
     {
@@ -69,7 +69,7 @@
       "max_daily_hours": 2,
       "max_weekly_hours": 2,
       "min_weekly_hours": null,
-      "deadline": "Thursday 17:00",
+      "deadline": null,
       "ideal_schedule_time": null,
       "energy_demand": 5,
       "base_utility": 2
@@ -95,8 +95,8 @@
       "max_daily_hours": 2,
       "max_weekly_hours": 2,
       "min_weekly_hours": 1,
-      "deadline": "Saturday 18:00",
-      "ideal_schedule_time": null,
+      "deadline": null,
+      "ideal_schedule_time": "09:00-19:00",
       "energy_demand": 3,
       "base_utility": 5
     },
@@ -122,7 +122,7 @@
       "max_weekly_hours": 20,
       "min_weekly_hours": null,
       "deadline": null,
-      "ideal_schedule_time": null,
+      "ideal_schedule_time": "10:00-23:00",
       "energy_demand": 7,
       "base_utility": 5
     },
@@ -134,21 +134,9 @@
       "max_weekly_hours": 2,
       "min_weekly_hours": null,
       "deadline": null,
-      "ideal_schedule_time": null,
+      "ideal_schedule_time": "10:00-19:00",
       "energy_demand": 2,
       "base_utility": 6
-    },
-    {
-      "name": "Club Meeting",
-      "min_duration": 1,
-      "max_duration": 3,
-      "max_daily_hours": 3,
-      "max_weekly_hours": 3,
-      "min_weekly_hours": null,
-      "deadline": "Wednesday 19:00",
-      "ideal_schedule_time": "17:00-21:00",
-      "energy_demand": 6,
-      "base_utility": 2
     }
   ],
   "hobbies": [
@@ -198,7 +186,7 @@
       "max_daily_hours": 1,
       "max_weekly_hours": 5,
       "min_weekly_hours": null,
-      "ideal_schedule_time": null,
+      "ideal_schedule_time": "06:00-18:00",
       "energy_demand": 8,
       "base_utility": 8
     },
@@ -222,7 +210,7 @@
       "max_daily_hours": 4,
       "max_weekly_hours": 7,
       "min_weekly_hours": null,
-      "ideal_schedule_time": null,
+      "ideal_schedule_time": "06:00-18:00",
       "energy_demand": 7,
       "base_utility": 5
     },
@@ -234,7 +222,7 @@
       "max_daily_hours": 1,
       "max_weekly_hours": 7,
       "min_weekly_hours": null,
-      "ideal_schedule_time": "17:00-22:00",
+      "ideal_schedule_time": "06:00-18:00",
       "energy_demand": 2,
       "base_utility": 2
     }
@@ -258,9 +246,9 @@
       "min_duration": 1,
       "max_duration": 1,
       "max_daily_hours": 1,
-      "min_daily_hours": null,
+      "min_daily_hours": 1,
       "max_weekly_hours": 7,
-      "min_weekly_hours": null,
+      "min_weekly_hours": 7,
       "deadline": null,
       "ideal_schedule_time": "11:00-14:00",
       "energy_demand": 1,
@@ -268,10 +256,10 @@
     },
     {
       "name": "Dinner",
-      "min_duration": 2,
-      "max_duration": 2,
-      "max_daily_hours": 2,
-      "max_weekly_hours": 14,
+      "min_duration": 1,
+      "max_duration": 1,
+      "max_daily_hours": 1,
+      "max_weekly_hours": 7,
       "min_weekly_hours": 7,
       "deadline": null,
       "ideal_schedule_time": "17:00-20:00",

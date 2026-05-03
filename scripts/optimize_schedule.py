@@ -14,10 +14,20 @@ from typing import TypeAlias
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 HOURS_PER_DAY = 24
 DEFAULT_HORIZON_HOURS = len(DAYS) * HOURS_PER_DAY
-WEEKLY_MINIMUM_PENALTY = 6000.0
-DAILY_MINIMUM_PENALTY = 6000.0
+WEEKLY_MINIMUM_PENALTY = 600.0
+DAILY_MINIMUM_PENALTY = 100.0
 
-State: TypeAlias = tuple[int, int, int, int, int, tuple[int, ...], tuple[int, ...]]
+State: TypeAlias = tuple[
+    int,
+    int,
+    int,
+    int,
+    int,
+    tuple[int, ...],
+    tuple[int, ...],
+    tuple[int, ...],
+    tuple[int, ...],
+]
 
 
 @dataclass(frozen=True)
@@ -253,16 +263,16 @@ def utility_and_energy(task: TaskDefinition, consecutive_duration: int, ideal_ti
     next_energy = bounded_energy(energy - task.energy_demand, max_energy)
 
     if task.domain == "career":
-        fatigue_modifier = max(0.0, 1.0 - 0.1 * max(0, consecutive_duration - 3))
+        fatigue_modifier = max(0.0, 1.0 - 0.3 * max(0, consecutive_duration - 3))
         if energy_ratio < 1:
             energy_modifier = 0.5
         elif energy_ratio > 2:
-            energy_modifier = 1.5
+            energy_modifier = 1.25
         if not ideal_time_window:
-            time_window_modifier = 0.5
+            time_window_modifier = 0.25
 
     elif task.domain == "study":
-        fatigue_modifier = max(0.0, 1.0 - 0.25 * max(0, consecutive_duration - 3))
+        fatigue_modifier = max(0.0, 1.0 - 0.25 * max(0, consecutive_duration - 2))
         if energy_ratio < 1:
             energy_modifier = 0.25
         elif energy_ratio > 2:
@@ -273,34 +283,37 @@ def utility_and_energy(task: TaskDefinition, consecutive_duration: int, ideal_ti
             energy_modifier = 0.8
 
     elif task.domain == "social":
-        fatigue_modifier = max(0.0, 1.0 - 0.1 * max(0, consecutive_duration - 3))
+        fatigue_modifier = max(0.0, 1.0 - 0.2 * max(0, consecutive_duration - 1))
         if energy_ratio < 1:
             energy_modifier = 0.5
         elif energy_ratio > 2:
             energy_modifier = 1.5
-
         if not ideal_time_window:
-            time_window_modifier = 0.25
+            time_window_modifier = 0
 
     elif task.domain == "hobbies":
         if energy_ratio < 1:
             energy_modifier = 0.5
+        if not ideal_time_window:
+            time_window_modifier = 0.75
+            next_energy = bounded_energy(energy + 3, max_energy) - task.energy_demand
         else:
-            next_energy = bounded_energy(energy + 1, max_energy)
+            next_energy = bounded_energy(energy + 4, max_energy) - task.energy_demand
 
     elif task.domain == "health":
         if energy_ratio < 1:
             energy_modifier = 0.25
-        else:
-            next_energy = bounded_energy(energy + 1, max_energy)
         if not ideal_time_window:
-            time_window_modifier = 0.5
+            time_window_modifier = 0.25
+            next_energy = bounded_energy(energy + 2, max_energy) - task.energy_demand
+        else:
+            next_energy = bounded_energy(energy + 4, max_energy) - task.energy_demand
 
     elif task.domain == "rest":
         if not ideal_time_window or energy > 80:
-            next_energy = bounded_energy(energy + 3, max_energy)
+            next_energy = bounded_energy(energy + 5, max_energy) - task.energy_demand
         else:
-            next_energy = bounded_energy(energy + 7, max_energy)
+            next_energy = bounded_energy(energy + 15, max_energy) - task.energy_demand
 
     else:
         raise ValueError(f"Unsupported task domain {task.domain!r}")
@@ -337,12 +350,23 @@ def transition(
     horizon_hours: int,
     max_energy: int,
 ) -> tuple[State, float, float, float, float] | None:
-    energy, last_task_index, streak, locked_task_index, locked_remaining, weekly_counts, daily_counts = state
+    (
+        energy,
+        last_task_index,
+        streak,
+        locked_task_index,
+        locked_remaining,
+        weekly_counts,
+        weekly_minimum_counts,
+        daily_minimum_counts,
+        daily_counts,
+    ) = state
     daily_minimum_debt = 0.0
     if hour % HOURS_PER_DAY == 0:
+        daily_minimum_counts = tuple(0 for _ in daily_minimum_counts)
         daily_counts = tuple(0 for _ in daily_counts)
         if hour > 0:
-            daily_minimum_debt = daily_minimum_penalty(tasks, daily_counts)
+            daily_minimum_debt = daily_minimum_penalty(tasks, daily_minimum_counts)
 
     if locked_remaining > 0 and task.index != locked_task_index:
         return None
@@ -364,9 +388,9 @@ def transition(
         return None
 
     if is_over_hour_cap(task, current_weekly_count, current_daily_count):
-        utility = 0.0
-        next_energy = bounded_energy(energy - task.energy_demand, max_energy)
-    elif task.deadline_hour is not None and hour > task.deadline_hour:
+        return None
+
+    if task.deadline_hour is not None and hour > task.deadline_hour:
         utility = 0.0
         next_energy = bounded_energy(energy - task.energy_demand, max_energy)
     else:
@@ -385,10 +409,21 @@ def transition(
     if next_locked_remaining == 0:
         next_locked_task_index = -1
 
+    inside_ideal_window = is_inside_ideal_window(task, hour)
     next_weekly_counts = increment_weekly_count(weekly_counts, task)
+    next_weekly_minimum_counts = increment_weekly_minimum_count(weekly_minimum_counts, task, inside_ideal_window)
+    next_daily_minimum_counts = increment_daily_minimum_count(daily_minimum_counts, task, inside_ideal_window)
     next_daily_counts = increment_daily_count(daily_counts, task)
-    weekly_reward = weekly_minimum_reward(weekly_counts[task.index], next_weekly_counts[task.index], task)
-    daily_reward = daily_minimum_reward(daily_counts[task.index], next_daily_counts[task.index], task)
+    weekly_reward = weekly_minimum_reward(
+        weekly_minimum_counts[task.index],
+        next_weekly_minimum_counts[task.index],
+        task,
+    )
+    daily_reward = daily_minimum_reward(
+        daily_minimum_counts[task.index],
+        next_daily_minimum_counts[task.index],
+        task,
+    )
     next_state = (
         next_energy,
         task.index,
@@ -396,6 +431,8 @@ def transition(
         next_locked_task_index,
         next_locked_remaining,
         next_weekly_counts,
+        next_weekly_minimum_counts,
+        next_daily_minimum_counts,
         next_daily_counts,
     )
     return next_state, utility, weekly_reward, daily_reward, daily_minimum_debt
@@ -403,6 +440,36 @@ def transition(
 
 def increment_weekly_count(counts: tuple[int, ...], task: TaskDefinition) -> tuple[int, ...]:
     if task.weekly_count_cap == 0 or counts[task.index] >= task.weekly_count_cap:
+        return counts
+
+    next_counts = list(counts)
+    next_counts[task.index] += 1
+    return tuple(next_counts)
+
+
+def increment_weekly_minimum_count(
+    counts: tuple[int, ...],
+    task: TaskDefinition,
+    inside_ideal_window: bool,
+) -> tuple[int, ...]:
+    if not inside_ideal_window:
+        return counts
+    if task.min_weekly_hours == 0 or counts[task.index] >= task.min_weekly_hours:
+        return counts
+
+    next_counts = list(counts)
+    next_counts[task.index] += 1
+    return tuple(next_counts)
+
+
+def increment_daily_minimum_count(
+    counts: tuple[int, ...],
+    task: TaskDefinition,
+    inside_ideal_window: bool,
+) -> tuple[int, ...]:
+    if not inside_ideal_window:
+        return counts
+    if task.min_daily_hours == 0 or counts[task.index] >= task.min_daily_hours:
         return counts
 
     next_counts = list(counts)
@@ -455,6 +522,8 @@ def optimize_schedule(
     state_limit: int | None,
 ) -> tuple[list[int], float]:
     initial_weekly_counts = tuple(0 for _ in tasks)
+    initial_weekly_minimum_counts = tuple(0 for _ in tasks)
+    initial_daily_minimum_counts = tuple(0 for _ in tasks)
     initial_daily_counts = tuple(0 for _ in tasks)
     initial_state: State = (
         bounded_energy(initial_energy, max_energy),
@@ -463,11 +532,13 @@ def optimize_schedule(
         -1,
         0,
         initial_weekly_counts,
+        initial_weekly_minimum_counts,
+        initial_daily_minimum_counts,
         initial_daily_counts,
     )
     scores: dict[State, float] = {
-        initial_state: weekly_minimum_penalty(tasks, initial_weekly_counts)
-        + daily_minimum_penalty(tasks, initial_daily_counts)
+        initial_state: weekly_minimum_penalty(tasks, initial_weekly_minimum_counts)
+        + daily_minimum_penalty(tasks, initial_daily_minimum_counts)
     }
     backpointers: list[dict[State, Step]] = []
 
@@ -536,6 +607,8 @@ def replay_schedule(
     max_energy: int,
 ) -> tuple[list[DebugHour], tuple[int, ...], float]:
     initial_weekly_counts = tuple(0 for _ in tasks)
+    initial_weekly_minimum_counts = tuple(0 for _ in tasks)
+    initial_daily_minimum_counts = tuple(0 for _ in tasks)
     initial_daily_counts = tuple(0 for _ in tasks)
     state: State = (
         bounded_energy(initial_energy, max_energy),
@@ -544,12 +617,14 @@ def replay_schedule(
         -1,
         0,
         initial_weekly_counts,
+        initial_weekly_minimum_counts,
+        initial_daily_minimum_counts,
         initial_daily_counts,
     )
     debug_hours: list[DebugHour] = []
     cumulative_utility = (
-        weekly_minimum_penalty(tasks, initial_weekly_counts)
-        + daily_minimum_penalty(tasks, initial_daily_counts)
+        weekly_minimum_penalty(tasks, initial_weekly_minimum_counts)
+        + daily_minimum_penalty(tasks, initial_daily_minimum_counts)
     )
 
     for hour, task_index in enumerate(task_indices):
@@ -575,7 +650,7 @@ def replay_schedule(
         )
         state = next_state
 
-    return debug_hours, state[5], cumulative_utility
+    return debug_hours, state[6], cumulative_utility
 
 
 def write_debug_log(
@@ -583,7 +658,7 @@ def write_debug_log(
     schedule_path: Path,
     tasks: list[TaskDefinition],
     debug_hours: list[DebugHour],
-    weekly_counts: tuple[int, ...],
+    weekly_minimum_counts: tuple[int, ...],
     total_utility: float,
 ) -> None:
     lines = [
@@ -636,9 +711,9 @@ def write_debug_log(
 
     lines.extend(["", "Weekly minimum misses:"])
     misses = [
-        f"{task.name}: {weekly_counts[task.index]}/{task.min_weekly_hours} hour(s)"
+        f"{task.name}: {weekly_minimum_counts[task.index]}/{task.min_weekly_hours} qualifying hour(s)"
         for task in tasks
-        if weekly_counts[task.index] < task.min_weekly_hours
+        if weekly_minimum_counts[task.index] < task.min_weekly_hours
     ]
     if misses:
         lines.extend(misses)
@@ -652,10 +727,14 @@ def write_debug_log(
         day_start = day_index * HOURS_PER_DAY
         day_end = day_start + HOURS_PER_DAY
         for hour in debug_hours[day_start:day_end]:
-            day_hours[hour.task_index] += 1
+            task = tasks[hour.task_index]
+            if is_inside_ideal_window(task, hour.absolute_hour):
+                day_hours[hour.task_index] += 1
         for task in tasks:
             if day_hours[task.index] < task.min_daily_hours:
-                daily_misses.append(f"{day} {task.name}: {day_hours[task.index]}/{task.min_daily_hours} hour(s)")
+                daily_misses.append(
+                    f"{day} {task.name}: {day_hours[task.index]}/{task.min_daily_hours} qualifying hour(s)"
+                )
     if daily_misses:
         lines.extend(daily_misses)
     else:
@@ -673,8 +752,8 @@ def generate_debug_log(
 ) -> None:
     tasks = load_task_definitions(task_definition_path)
     task_indices = load_schedule_task_indices(schedule_path, tasks)
-    debug_hours, weekly_counts, total_utility = replay_schedule(task_indices, tasks, initial_energy, max_energy)
-    write_debug_log(log_path, schedule_path, tasks, debug_hours, weekly_counts, total_utility)
+    debug_hours, weekly_minimum_counts, total_utility = replay_schedule(task_indices, tasks, initial_energy, max_energy)
+    write_debug_log(log_path, schedule_path, tasks, debug_hours, weekly_minimum_counts, total_utility)
 
 
 def format_hour(hour: int) -> str:
@@ -719,8 +798,8 @@ def main() -> None:
         default=Path("optimal-schedule.json"),
         help="Path for the generated schedule JSON file",
     )
-    parser.add_argument("--initial-energy", type=int, default=40, help="Starting energy level")
-    parser.add_argument("--max-energy", type=int, default=80, help="Maximum tracked energy level")
+    parser.add_argument("--initial-energy", type=int, default=0, help="Starting energy level")
+    parser.add_argument("--max-energy", type=int, default=100, help="Maximum tracked energy level")
     parser.add_argument("--hours", type=int, default=DEFAULT_HORIZON_HOURS, help="Number of hours to schedule")
     parser.add_argument(
         "--state-limit",

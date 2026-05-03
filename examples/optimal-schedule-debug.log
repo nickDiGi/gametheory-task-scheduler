@@ -1,233 +1,252 @@
 Schedule debug log for examples\optimal-schedule.json
-Total utility after weekly penalties: 1231.38
+Total utility after weekly penalties: 1108.04
 
 Task blocks:
-Monday 00:00-01:00 | Chores | energy 40->32 | block utility 5.00 | weekly-min reward 3000.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -44995.00
-  00:00 | energy 40->32 | hour utility 5.00 | weekly-min reward 3000.00 | cumulative -44995.00
-Monday 01:00-02:00 | Grocery Shopping | energy 32->27 | block utility 5.00 | weekly-min reward 6000.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -38990.00
-  01:00 | energy 32->27 | hour utility 5.00 | weekly-min reward 6000.00 | cumulative -38990.00
-Monday 02:00-07:00 | Sleep | energy 27->60 | block utility 10.00 | weekly-min reward 714.29 | daily-min reward 5000.00 | daily-min debt 0.00 | cumulative utility -33265.71
-  02:00 | energy 27->32 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -37845.14
-  03:00 | energy 32->39 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -36700.29
-  04:00 | energy 39->46 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -35555.43
-  05:00 | energy 46->53 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -34410.57
-  06:00 | energy 53->60 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -33265.71
-Monday 07:00-08:00 | Chores | energy 60->52 | block utility 5.00 | weekly-min reward 3000.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -30260.71
-  07:00 | energy 60->52 | hour utility 5.00 | weekly-min reward 3000.00 | cumulative -30260.71
-Monday 08:00-09:00 | Showering | energy 52->57 | block utility 1.00 | weekly-min reward 2000.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -28259.71
-  08:00 | energy 52->57 | hour utility 1.00 | weekly-min reward 2000.00 | cumulative -28259.71
-Monday 09:00-10:00 | Homework | energy 57->47 | block utility 24.00 | weekly-min reward 500.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -27735.71
-  09:00 | energy 57->47 | hour utility 24.00 | weekly-min reward 500.00 | cumulative -27735.71
-Monday 10:00-12:00 | Dinner | energy 47->51 | block utility 2.00 | weekly-min reward 1714.29 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -26019.43
-  10:00 | energy 47->48 | hour utility 1.00 | weekly-min reward 857.14 | cumulative -26877.57
-  11:00 | energy 48->51 | hour utility 1.00 | weekly-min reward 857.14 | cumulative -26019.43
-Monday 12:00-13:00 | Showering | energy 51->48 | block utility 0.00 | weekly-min reward 2000.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -24019.43
-  12:00 | energy 51->48 | hour utility 0.00 | weekly-min reward 2000.00 | cumulative -24019.43
-Monday 13:00-15:00 | Dinner | energy 48->40 | block utility 0.00 | weekly-min reward 1714.29 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -22305.14
-  13:00 | energy 48->43 | hour utility 0.00 | weekly-min reward 857.14 | cumulative -23162.29
-  14:00 | energy 43->40 | hour utility 0.00 | weekly-min reward 857.14 | cumulative -22305.14
-Monday 15:00-16:00 | Showering | energy 40->37 | block utility 0.00 | weekly-min reward 2000.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -20305.14
-  15:00 | energy 40->37 | hour utility 0.00 | weekly-min reward 2000.00 | cumulative -20305.14
-Monday 16:00-19:00 | Homework | energy 37->11 | block utility 72.00 | weekly-min reward 1500.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -18733.14
-  16:00 | energy 37->27 | hour utility 24.00 | weekly-min reward 500.00 | cumulative -19781.14
-  17:00 | energy 27->19 | hour utility 24.00 | weekly-min reward 500.00 | cumulative -19257.14
-  18:00 | energy 19->11 | hour utility 24.00 | weekly-min reward 500.00 | cumulative -18733.14
-Monday 19:00-21:00 | Dinner | energy 11->3 | block utility 0.00 | weekly-min reward 1714.29 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -17018.86
-  19:00 | energy 11->6 | hour utility 0.00 | weekly-min reward 857.14 | cumulative -17876.00
-  20:00 | energy 6->3 | hour utility 0.00 | weekly-min reward 857.14 | cumulative -17018.86
-Monday 21:00-22:00 | Homework | energy 3->0 | block utility 3.00 | weekly-min reward 500.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -16515.86
-  21:00 | energy 3->0 | hour utility 3.00 | weekly-min reward 500.00 | cumulative -16515.86
-Monday 22:00-07:00 | Sleep | energy 0->63 | block utility 18.00 | weekly-min reward 1285.71 | daily-min reward 7000.00 | daily-min debt -6000.00 | cumulative utility -14212.14
-  22:00 | energy 0->7 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -15371.00
-  23:00 | energy 7->14 | hour utility 2.00 | weekly-min reward 142.86 | cumulative -15226.14
-  00:00 | energy 14->21 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | daily-min debt -6000.00 | cumulative -20081.29
-  01:00 | energy 21->28 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -18936.43
-  02:00 | energy 28->35 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -17791.57
-  03:00 | energy 35->42 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -16646.71
-  04:00 | energy 42->49 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -15501.86
-  05:00 | energy 49->56 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -14357.00
-  06:00 | energy 56->63 | hour utility 2.00 | weekly-min reward 142.86 | cumulative -14212.14
-Tuesday 07:00-11:00 | Homework | energy 63->29 | block utility 90.00 | weekly-min reward 2000.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -12122.14
-  07:00 | energy 63->53 | hour utility 24.00 | weekly-min reward 500.00 | cumulative -13688.14
-  08:00 | energy 53->45 | hour utility 24.00 | weekly-min reward 500.00 | cumulative -13164.14
-  09:00 | energy 45->37 | hour utility 24.00 | weekly-min reward 500.00 | cumulative -12640.14
-  10:00 | energy 37->29 | hour utility 18.00 | weekly-min reward 500.00 | cumulative -12122.14
-Tuesday 11:00-13:00 | Dinner | energy 29->33 | block utility 2.00 | weekly-min reward 857.14 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -11263.00
-  11:00 | energy 29->30 | hour utility 1.00 | weekly-min reward 857.14 | cumulative -11264.00
-  12:00 | energy 30->33 | hour utility 1.00 | cumulative -11263.00
-Tuesday 13:00-16:00 | Homework | energy 33->7 | block utility 60.00 | weekly-min reward 1500.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -9703.00
-  13:00 | energy 33->23 | hour utility 24.00 | weekly-min reward 500.00 | cumulative -10739.00
-  14:00 | energy 23->15 | hour utility 24.00 | weekly-min reward 500.00 | cumulative -10215.00
-  15:00 | energy 15->7 | hour utility 12.00 | weekly-min reward 500.00 | cumulative -9703.00
-Tuesday 16:00-22:00 | Office Work | energy 7->0 | block utility 7.50 | weekly-min reward 900.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -8795.50
-  16:00 | energy 7->0 | hour utility 7.50 | weekly-min reward 150.00 | cumulative -9545.50
-  17:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 150.00 | cumulative -9395.50
-  18:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 150.00 | cumulative -9245.50
-  19:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 150.00 | cumulative -9095.50
-  20:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 150.00 | cumulative -8945.50
-  21:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 150.00 | cumulative -8795.50
-Tuesday 22:00-07:00 | Sleep | energy 0->63 | block utility 18.00 | weekly-min reward 1285.71 | daily-min reward 6000.00 | daily-min debt -6000.00 | cumulative utility -7491.79
-  22:00 | energy 0->7 | hour utility 2.00 | weekly-min reward 142.86 | cumulative -8650.64
-  23:00 | energy 7->14 | hour utility 2.00 | weekly-min reward 142.86 | cumulative -8505.79
-  00:00 | energy 14->21 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | daily-min debt -6000.00 | cumulative -13360.93
-  01:00 | energy 21->28 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -12216.07
-  02:00 | energy 28->35 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -11071.21
-  03:00 | energy 35->42 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -9926.36
-  04:00 | energy 42->49 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -8781.50
-  05:00 | energy 49->56 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -7636.64
-  06:00 | energy 56->63 | hour utility 2.00 | weekly-min reward 142.86 | cumulative -7491.79
-Wednesday 07:00-12:00 | Office Work | energy 63->26 | block utility 105.75 | weekly-min reward 750.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -6636.04
-  07:00 | energy 63->54 | hour utility 22.50 | weekly-min reward 150.00 | cumulative -7319.29
-  08:00 | energy 54->47 | hour utility 22.50 | weekly-min reward 150.00 | cumulative -7146.79
-  09:00 | energy 47->40 | hour utility 22.50 | weekly-min reward 150.00 | cumulative -6974.29
-  10:00 | energy 40->33 | hour utility 20.25 | weekly-min reward 150.00 | cumulative -6804.04
-  11:00 | energy 33->26 | hour utility 18.00 | weekly-min reward 150.00 | cumulative -6636.04
-Wednesday 12:00-13:00 | Lunch | energy 26->31 | block utility 1.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -6635.04
-  12:00 | energy 26->31 | hour utility 1.00 | cumulative -6635.04
-Wednesday 13:00-23:00 | Office Work | energy 31->0 | block utility 87.00 | weekly-min reward 1500.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -5048.04
-  13:00 | energy 31->22 | hour utility 22.50 | weekly-min reward 150.00 | cumulative -6462.54
-  14:00 | energy 22->15 | hour utility 22.50 | weekly-min reward 150.00 | cumulative -6290.04
-  15:00 | energy 15->8 | hour utility 22.50 | weekly-min reward 150.00 | cumulative -6117.54
-  16:00 | energy 8->1 | hour utility 13.50 | weekly-min reward 150.00 | cumulative -5954.04
-  17:00 | energy 1->0 | hour utility 6.00 | weekly-min reward 150.00 | cumulative -5798.04
-  18:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 150.00 | cumulative -5648.04
-  19:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 150.00 | cumulative -5498.04
-  20:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 150.00 | cumulative -5348.04
-  21:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 150.00 | cumulative -5198.04
-  22:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 150.00 | cumulative -5048.04
-Wednesday 23:00-06:00 | Sleep | energy 0->49 | block utility 14.00 | weekly-min reward 1000.00 | daily-min reward 6000.00 | daily-min debt -6000.00 | cumulative utility -4034.04
-  23:00 | energy 0->7 | hour utility 2.00 | weekly-min reward 142.86 | cumulative -4903.18
-  00:00 | energy 7->14 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | daily-min debt -6000.00 | cumulative -9758.32
-  01:00 | energy 14->21 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -8613.46
-  02:00 | energy 21->28 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -7468.61
-  03:00 | energy 28->35 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -6323.75
-  04:00 | energy 35->42 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -5178.89
-  05:00 | energy 42->49 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -4034.04
-Thursday 06:00-10:00 | Office Work | energy 49->19 | block utility 76.50 | weekly-min reward 600.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -3357.54
-  06:00 | energy 49->40 | hour utility 11.25 | weekly-min reward 150.00 | cumulative -3872.79
-  07:00 | energy 40->33 | hour utility 22.50 | weekly-min reward 150.00 | cumulative -3700.29
-  08:00 | energy 33->26 | hour utility 22.50 | weekly-min reward 150.00 | cumulative -3527.79
-  09:00 | energy 26->19 | hour utility 20.25 | weekly-min reward 150.00 | cumulative -3357.54
-Thursday 10:00-15:00 | Sleep | energy 19->26 | block utility 6.00 | weekly-min reward 714.29 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -2637.25
-  10:00 | energy 19->20 | hour utility 2.00 | weekly-min reward 142.86 | cumulative -3212.68
-  11:00 | energy 20->23 | hour utility 2.00 | weekly-min reward 142.86 | cumulative -3067.82
-  12:00 | energy 23->26 | hour utility 2.00 | weekly-min reward 142.86 | cumulative -2922.96
-  13:00 | energy 26->26 | hour utility 0.00 | weekly-min reward 142.86 | cumulative -2780.11
-  14:00 | energy 26->26 | hour utility 0.00 | weekly-min reward 142.86 | cumulative -2637.25
-Thursday 15:00-00:00 | Office Work | energy 26->0 | block utility 63.38 | weekly-min reward 1350.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -1223.87
-  15:00 | energy 26->17 | hour utility 22.50 | weekly-min reward 150.00 | cumulative -2464.75
-  16:00 | energy 17->10 | hour utility 22.50 | weekly-min reward 150.00 | cumulative -2292.25
-  17:00 | energy 10->3 | hour utility 15.00 | weekly-min reward 150.00 | cumulative -2127.25
-  18:00 | energy 3->0 | hour utility 3.38 | weekly-min reward 150.00 | cumulative -1973.87
-  19:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 150.00 | cumulative -1823.87
-  20:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 150.00 | cumulative -1673.87
-  21:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 150.00 | cumulative -1523.87
-  22:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 150.00 | cumulative -1373.87
-  23:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 150.00 | cumulative -1223.87
-Friday 00:00-07:00 | Sleep | energy 0->49 | block utility 14.00 | weekly-min reward 1000.00 | daily-min reward 6000.00 | daily-min debt -6000.00 | cumulative utility -209.87
-  00:00 | energy 0->7 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | daily-min debt -6000.00 | cumulative -6079.02
-  01:00 | energy 7->14 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -4934.16
-  02:00 | energy 14->21 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -3789.30
-  03:00 | energy 21->28 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -2644.45
-  04:00 | energy 28->35 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -1499.59
-  05:00 | energy 35->42 | hour utility 2.00 | weekly-min reward 142.86 | daily-min reward 1000.00 | cumulative -354.73
-  06:00 | energy 42->49 | hour utility 2.00 | weekly-min reward 142.86 | cumulative -209.87
-Friday 07:00-11:00 | Office Work | energy 49->19 | block utility 87.75 | weekly-min reward 600.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 477.88
-  07:00 | energy 49->40 | hour utility 22.50 | weekly-min reward 150.00 | cumulative -37.37
-  08:00 | energy 40->33 | hour utility 22.50 | weekly-min reward 150.00 | cumulative 135.13
-  09:00 | energy 33->26 | hour utility 22.50 | weekly-min reward 150.00 | cumulative 307.63
-  10:00 | energy 26->19 | hour utility 20.25 | weekly-min reward 150.00 | cumulative 477.88
-Friday 11:00-12:00 | Lunch | energy 19->24 | block utility 1.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 478.88
-  11:00 | energy 19->24 | hour utility 1.00 | cumulative 478.88
-Friday 12:00-16:00 | Office Work | energy 24->0 | block utility 66.75 | weekly-min reward 300.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 845.63
-  12:00 | energy 24->15 | hour utility 22.50 | weekly-min reward 150.00 | cumulative 651.38
-  13:00 | energy 15->8 | hour utility 22.50 | weekly-min reward 150.00 | cumulative 823.88
-  14:00 | energy 8->1 | hour utility 15.00 | cumulative 838.88
-  15:00 | energy 1->0 | hour utility 6.75 | cumulative 845.63
-Friday 16:00-18:00 | Dinner | energy 0->10 | block utility 2.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 847.63
-  16:00 | energy 0->3 | hour utility 1.00 | cumulative 846.63
-  17:00 | energy 3->10 | hour utility 1.00 | cumulative 847.63
-Friday 18:00-19:00 | Gym Workout | energy 10->9 | block utility 8.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 855.63
-  18:00 | energy 10->9 | hour utility 8.00 | cumulative 855.63
-Friday 19:00-21:00 | Hiking | energy 9->9 | block utility 10.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 865.63
-  19:00 | energy 9->8 | hour utility 5.00 | cumulative 860.63
-  20:00 | energy 8->9 | hour utility 5.00 | cumulative 865.63
-Friday 21:00-22:00 | Family Call | energy 9->5 | block utility 9.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 874.63
-  21:00 | energy 9->5 | hour utility 9.00 | cumulative 874.63
-Friday 22:00-06:00 | Sleep | energy 5->59 | block utility 16.00 | weekly-min reward 0.00 | daily-min reward 6000.00 | daily-min debt -6000.00 | cumulative utility 890.63
-  22:00 | energy 5->10 | hour utility 2.00 | cumulative 876.63
-  23:00 | energy 10->17 | hour utility 2.00 | cumulative 878.63
-  00:00 | energy 17->24 | hour utility 2.00 | daily-min reward 1000.00 | daily-min debt -6000.00 | cumulative -4119.37
-  01:00 | energy 24->31 | hour utility 2.00 | daily-min reward 1000.00 | cumulative -3117.37
-  02:00 | energy 31->38 | hour utility 2.00 | daily-min reward 1000.00 | cumulative -2115.37
-  03:00 | energy 38->45 | hour utility 2.00 | daily-min reward 1000.00 | cumulative -1113.37
-  04:00 | energy 45->52 | hour utility 2.00 | daily-min reward 1000.00 | cumulative -111.37
-  05:00 | energy 52->59 | hour utility 2.00 | daily-min reward 1000.00 | cumulative 890.63
-Saturday 06:00-07:00 | Exam Review | energy 59->49 | block utility 14.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 904.63
-  06:00 | energy 59->49 | hour utility 14.00 | cumulative 904.63
-Saturday 07:00-12:00 | Office Work | energy 49->12 | block utility 105.75 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1010.38
-  07:00 | energy 49->40 | hour utility 22.50 | cumulative 927.13
-  08:00 | energy 40->33 | hour utility 22.50 | cumulative 949.63
-  09:00 | energy 33->26 | hour utility 22.50 | cumulative 972.13
-  10:00 | energy 26->19 | hour utility 20.25 | cumulative 992.38
-  11:00 | energy 19->12 | hour utility 18.00 | cumulative 1010.38
-Saturday 12:00-13:00 | Lunch | energy 12->17 | block utility 1.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1011.38
-  12:00 | energy 12->17 | hour utility 1.00 | cumulative 1011.38
-Saturday 13:00-16:00 | Office Work | energy 17->0 | block utility 45.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1056.38
-  13:00 | energy 17->8 | hour utility 22.50 | cumulative 1033.88
-  14:00 | energy 8->1 | hour utility 15.00 | cumulative 1048.88
-  15:00 | energy 1->0 | hour utility 7.50 | cumulative 1056.38
-Saturday 16:00-17:00 | Showering | energy 0->3 | block utility 1.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1057.38
-  16:00 | energy 0->3 | hour utility 1.00 | cumulative 1057.38
-Saturday 17:00-19:00 | Dinner | energy 3->15 | block utility 2.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1059.38
-  17:00 | energy 3->8 | hour utility 1.00 | cumulative 1058.38
-  18:00 | energy 8->15 | hour utility 1.00 | cumulative 1059.38
-Saturday 19:00-20:00 | Gym Workout | energy 15->14 | block utility 8.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1067.38
-  19:00 | energy 15->14 | hour utility 8.00 | cumulative 1067.38
-Saturday 20:00-21:00 | Family Call | energy 14->10 | block utility 9.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1076.38
-  20:00 | energy 14->10 | hour utility 9.00 | cumulative 1076.38
-Saturday 21:00-00:00 | Hiking | energy 10->11 | block utility 15.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1091.38
-  21:00 | energy 10->9 | hour utility 5.00 | cumulative 1081.38
-  22:00 | energy 9->10 | hour utility 5.00 | cumulative 1086.38
-  23:00 | energy 10->11 | hour utility 5.00 | cumulative 1091.38
-Sunday 00:00-06:00 | Sleep | energy 11->51 | block utility 12.00 | weekly-min reward 0.00 | daily-min reward 6000.00 | daily-min debt -6000.00 | cumulative utility 1103.38
-  00:00 | energy 11->16 | hour utility 2.00 | daily-min reward 1000.00 | daily-min debt -6000.00 | cumulative -3906.62
-  01:00 | energy 16->23 | hour utility 2.00 | daily-min reward 1000.00 | cumulative -2904.62
-  02:00 | energy 23->30 | hour utility 2.00 | daily-min reward 1000.00 | cumulative -1902.62
-  03:00 | energy 30->37 | hour utility 2.00 | daily-min reward 1000.00 | cumulative -900.62
-  04:00 | energy 37->44 | hour utility 2.00 | daily-min reward 1000.00 | cumulative 101.38
-  05:00 | energy 44->51 | hour utility 2.00 | daily-min reward 1000.00 | cumulative 1103.38
-Sunday 06:00-09:00 | Exam Review | energy 51->25 | block utility 42.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1145.38
-  06:00 | energy 51->41 | hour utility 14.00 | cumulative 1117.38
-  07:00 | energy 41->33 | hour utility 14.00 | cumulative 1131.38
-  08:00 | energy 33->25 | hour utility 14.00 | cumulative 1145.38
-Sunday 09:00-10:00 | Gym Workout | energy 25->24 | block utility 8.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1153.38
-  09:00 | energy 25->24 | hour utility 8.00 | cumulative 1153.38
-Sunday 10:00-11:00 | Exam Review | energy 24->14 | block utility 14.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1167.38
-  10:00 | energy 24->14 | hour utility 14.00 | cumulative 1167.38
-Sunday 11:00-12:00 | Lunch | energy 14->19 | block utility 1.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1168.38
-  11:00 | energy 14->19 | hour utility 1.00 | cumulative 1168.38
-Sunday 12:00-13:00 | Exam Review | energy 19->9 | block utility 14.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1182.38
-  12:00 | energy 19->9 | hour utility 14.00 | cumulative 1182.38
-Sunday 13:00-14:00 | Stretching | energy 9->8 | block utility 5.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1187.38
-  13:00 | energy 9->8 | hour utility 5.00 | cumulative 1187.38
-Sunday 14:00-18:00 | Creative Project | energy 8->10 | block utility 16.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1203.38
-  14:00 | energy 8->7 | hour utility 4.00 | cumulative 1191.38
-  15:00 | energy 7->8 | hour utility 4.00 | cumulative 1195.38
-  16:00 | energy 8->9 | hour utility 4.00 | cumulative 1199.38
-  17:00 | energy 9->10 | hour utility 4.00 | cumulative 1203.38
-Sunday 18:00-20:00 | Hiking | energy 10->10 | block utility 10.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1213.38
-  18:00 | energy 10->9 | hour utility 5.00 | cumulative 1208.38
-  19:00 | energy 9->10 | hour utility 5.00 | cumulative 1213.38
-Sunday 20:00-23:00 | Creative Project | energy 10->11 | block utility 12.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1225.38
-  20:00 | energy 10->9 | hour utility 4.00 | cumulative 1217.38
-  21:00 | energy 9->10 | hour utility 4.00 | cumulative 1221.38
-  22:00 | energy 10->11 | hour utility 4.00 | cumulative 1225.38
-Sunday 23:00-00:00 | Studying | energy 11->1 | block utility 6.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1231.38
-  23:00 | energy 11->1 | hour utility 6.00 | cumulative 1231.38
+Monday 00:00-03:00 | Homework | energy 0->0 | block utility 0.00 | weekly-min reward 150.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -4850.00
+  00:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 50.00 | cumulative -4950.00
+  01:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 50.00 | cumulative -4900.00
+  02:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 50.00 | cumulative -4850.00
+Monday 03:00-04:00 | Chores | energy 0->0 | block utility 0.00 | weekly-min reward 300.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -4550.00
+  03:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 300.00 | cumulative -4550.00
+Monday 04:00-05:00 | Homework | energy 0->0 | block utility 0.00 | weekly-min reward 50.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -4500.00
+  04:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 50.00 | cumulative -4500.00
+Monday 05:00-06:00 | Chores | energy 0->0 | block utility 0.00 | weekly-min reward 300.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -4200.00
+  05:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 300.00 | cumulative -4200.00
+Monday 06:00-07:00 | Homework | energy 0->0 | block utility 0.00 | weekly-min reward 50.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -4150.00
+  06:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 50.00 | cumulative -4150.00
+Monday 07:00-08:00 | Showering | energy 0->14 | block utility 1.00 | weekly-min reward 200.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -3949.00
+  07:00 | energy 0->14 | hour utility 1.00 | weekly-min reward 200.00 | cumulative -3949.00
+Monday 08:00-10:00 | Homework | energy 14->0 | block utility 15.00 | weekly-min reward 100.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -3834.00
+  08:00 | energy 14->2 | hour utility 12.00 | weekly-min reward 50.00 | cumulative -3887.00
+  09:00 | energy 2->0 | hour utility 3.00 | weekly-min reward 50.00 | cumulative -3834.00
+Monday 10:00-11:00 | Grocery Shopping | energy 0->0 | block utility 0.00 | weekly-min reward 600.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -3234.00
+  10:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 600.00 | cumulative -3234.00
+Monday 11:00-12:00 | Lunch | energy 0->14 | block utility 1.00 | weekly-min reward 85.71 | daily-min reward 100.00 | daily-min debt 0.00 | cumulative utility -3047.29
+  11:00 | energy 0->14 | hour utility 1.00 | weekly-min reward 85.71 | daily-min reward 100.00 | cumulative -3047.29
+Monday 12:00-18:00 | Office Work | energy 14->0 | block utility 22.50 | weekly-min reward 90.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -2934.79
+  12:00 | energy 14->2 | hour utility 15.00 | weekly-min reward 15.00 | cumulative -3017.29
+  13:00 | energy 2->0 | hour utility 7.50 | weekly-min reward 15.00 | cumulative -2994.79
+  14:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 15.00 | cumulative -2979.79
+  15:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 15.00 | cumulative -2964.79
+  16:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 15.00 | cumulative -2949.79
+  17:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 15.00 | cumulative -2934.79
+Monday 18:00-19:00 | Homework | energy 0->0 | block utility 0.00 | weekly-min reward 50.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -2884.79
+  18:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 50.00 | cumulative -2884.79
+Monday 19:00-20:00 | Dinner | energy 0->12 | block utility 1.00 | weekly-min reward 85.71 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -2798.07
+  19:00 | energy 0->12 | hour utility 1.00 | weekly-min reward 85.71 | cumulative -2798.07
+Monday 20:00-03:00 | Sleep | energy 12->95 | block utility 14.00 | weekly-min reward 71.43 | daily-min reward 83.33 | daily-min debt -200.00 | cumulative utility -2829.31
+  20:00 | energy 12->15 | hour utility 2.00 | cumulative -2796.07
+  21:00 | energy 15->20 | hour utility 2.00 | cumulative -2794.07
+  22:00 | energy 20->35 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -2761.12
+  23:00 | energy 35->50 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -2728.17
+  00:00 | energy 50->65 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | daily-min debt -200.00 | cumulative -2895.21
+  01:00 | energy 65->80 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -2862.26
+  02:00 | energy 80->95 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -2829.31
+Tuesday 03:00-06:00 | Homework | energy 95->63 | block utility 66.00 | weekly-min reward 150.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -2613.31
+  03:00 | energy 95->83 | hour utility 24.00 | weekly-min reward 50.00 | cumulative -2755.31
+  04:00 | energy 83->73 | hour utility 24.00 | weekly-min reward 50.00 | cumulative -2681.31
+  05:00 | energy 73->63 | hour utility 18.00 | weekly-min reward 50.00 | cumulative -2613.31
+Tuesday 06:00-07:00 | Showering | energy 63->75 | block utility 1.00 | weekly-min reward 200.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -2412.31
+  06:00 | energy 63->75 | hour utility 1.00 | weekly-min reward 200.00 | cumulative -2412.31
+Tuesday 07:00-08:00 | Homework | energy 75->63 | block utility 24.00 | weekly-min reward 50.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -2338.31
+  07:00 | energy 75->63 | hour utility 24.00 | weekly-min reward 50.00 | cumulative -2338.31
+Tuesday 08:00-12:00 | Office Work | energy 63->21 | block utility 69.38 | weekly-min reward 60.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -2208.93
+  08:00 | energy 63->51 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -2304.56
+  09:00 | energy 51->41 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -2270.81
+  10:00 | energy 41->31 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -2237.06
+  11:00 | energy 31->21 | hour utility 13.12 | weekly-min reward 15.00 | cumulative -2208.93
+Tuesday 12:00-13:00 | Lunch | energy 21->33 | block utility 1.00 | weekly-min reward 85.71 | daily-min reward 100.00 | daily-min debt 0.00 | cumulative utility -2022.22
+  12:00 | energy 21->33 | hour utility 1.00 | weekly-min reward 85.71 | daily-min reward 100.00 | cumulative -2022.22
+Tuesday 13:00-18:00 | Office Work | energy 33->0 | block utility 57.75 | weekly-min reward 75.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -1889.47
+  13:00 | energy 33->21 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -1988.47
+  14:00 | energy 21->11 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -1954.72
+  15:00 | energy 11->1 | hour utility 15.00 | weekly-min reward 15.00 | cumulative -1924.72
+  16:00 | energy 1->0 | hour utility 5.25 | weekly-min reward 15.00 | cumulative -1904.47
+  17:00 | energy 0->0 | hour utility 0.00 | weekly-min reward 15.00 | cumulative -1889.47
+Tuesday 18:00-19:00 | Dinner | energy 0->12 | block utility 1.00 | weekly-min reward 85.71 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -1802.76
+  18:00 | energy 0->12 | hour utility 1.00 | weekly-min reward 85.71 | cumulative -1802.76
+Tuesday 19:00-20:00 | Exam Review | energy 12->2 | block utility 7.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -1795.76
+  19:00 | energy 12->2 | hour utility 7.00 | cumulative -1795.76
+Tuesday 20:00-01:00 | Sleep | energy 2->55 | block utility 10.00 | weekly-min reward 42.86 | daily-min reward 50.00 | daily-min debt -200.00 | cumulative utility -1892.90
+  20:00 | energy 2->5 | hour utility 2.00 | cumulative -1793.76
+  21:00 | energy 5->10 | hour utility 2.00 | cumulative -1791.76
+  22:00 | energy 10->25 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -1758.80
+  23:00 | energy 25->40 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -1725.85
+  00:00 | energy 40->55 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | daily-min debt -200.00 | cumulative -1892.90
+Wednesday 01:00-02:00 | Homework | energy 55->43 | block utility 24.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -1868.90
+  01:00 | energy 55->43 | hour utility 24.00 | cumulative -1868.90
+Wednesday 02:00-07:00 | Sleep | energy 43->96 | block utility 10.00 | weekly-min reward 71.43 | daily-min reward 83.33 | daily-min debt 0.00 | cumulative utility -1704.14
+  02:00 | energy 43->56 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -1835.95
+  03:00 | energy 56->71 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -1802.99
+  04:00 | energy 71->86 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -1770.04
+  05:00 | energy 86->91 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -1737.09
+  06:00 | energy 91->96 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -1704.14
+Wednesday 07:00-08:00 | Showering | energy 96->98 | block utility 1.00 | weekly-min reward 200.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -1503.14
+  07:00 | energy 96->98 | hour utility 1.00 | weekly-min reward 200.00 | cumulative -1503.14
+Wednesday 08:00-12:00 | Office Work | energy 98->56 | block utility 69.38 | weekly-min reward 60.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -1373.76
+  08:00 | energy 98->86 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -1469.39
+  09:00 | energy 86->76 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -1435.64
+  10:00 | energy 76->66 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -1401.89
+  11:00 | energy 66->56 | hour utility 13.12 | weekly-min reward 15.00 | cumulative -1373.76
+Wednesday 12:00-13:00 | Lunch | energy 56->68 | block utility 1.00 | weekly-min reward 85.71 | daily-min reward 100.00 | daily-min debt 0.00 | cumulative utility -1187.05
+  12:00 | energy 56->68 | hour utility 1.00 | weekly-min reward 85.71 | daily-min reward 100.00 | cumulative -1187.05
+Wednesday 13:00-17:00 | Office Work | energy 68->26 | block utility 69.38 | weekly-min reward 60.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -1057.67
+  13:00 | energy 68->56 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -1153.30
+  14:00 | energy 56->46 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -1119.55
+  15:00 | energy 46->36 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -1085.80
+  16:00 | energy 36->26 | hour utility 13.12 | weekly-min reward 15.00 | cumulative -1057.67
+Wednesday 17:00-18:00 | Dinner | energy 26->36 | block utility 1.00 | weekly-min reward 85.71 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -970.96
+  17:00 | energy 26->36 | hour utility 1.00 | weekly-min reward 85.71 | cumulative -970.96
+Wednesday 18:00-19:00 | Family Call | energy 36->32 | block utility 9.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -961.96
+  18:00 | energy 36->32 | hour utility 9.00 | cumulative -961.96
+Wednesday 19:00-20:00 | Homework | energy 32->20 | block utility 24.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -937.96
+  19:00 | energy 32->20 | hour utility 24.00 | cumulative -937.96
+Wednesday 20:00-22:00 | Exam Review | energy 20->2 | block utility 21.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -916.96
+  20:00 | energy 20->10 | hour utility 14.00 | cumulative -923.96
+  21:00 | energy 10->2 | hour utility 7.00 | cumulative -916.96
+Wednesday 22:00-07:00 | Sleep | energy 2->100 | block utility 18.00 | weekly-min reward 128.57 | daily-min reward 100.00 | daily-min debt -200.00 | cumulative utility -870.39
+  22:00 | energy 2->15 | hour utility 2.00 | weekly-min reward 14.29 | cumulative -900.67
+  23:00 | energy 15->30 | hour utility 2.00 | weekly-min reward 14.29 | cumulative -884.39
+  00:00 | energy 30->45 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | daily-min debt -200.00 | cumulative -1051.43
+  01:00 | energy 45->60 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -1018.48
+  02:00 | energy 60->75 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -985.53
+  03:00 | energy 75->90 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -952.58
+  04:00 | energy 90->95 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -919.63
+  05:00 | energy 95->100 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -886.67
+  06:00 | energy 100->100 | hour utility 2.00 | weekly-min reward 14.29 | cumulative -870.39
+Thursday 07:00-12:00 | Office Work | energy 100->48 | block utility 76.88 | weekly-min reward 75.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -718.51
+  07:00 | energy 100->88 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -836.64
+  08:00 | energy 88->78 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -802.89
+  09:00 | energy 78->68 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -769.14
+  10:00 | energy 68->58 | hour utility 13.12 | weekly-min reward 15.00 | cumulative -741.01
+  11:00 | energy 58->48 | hour utility 7.50 | weekly-min reward 15.00 | cumulative -718.51
+Thursday 12:00-13:00 | Lunch | energy 48->60 | block utility 1.00 | weekly-min reward 85.71 | daily-min reward 100.00 | daily-min debt 0.00 | cumulative utility -531.80
+  12:00 | energy 48->60 | hour utility 1.00 | weekly-min reward 85.71 | daily-min reward 100.00 | cumulative -531.80
+Thursday 13:00-17:00 | Office Work | energy 60->18 | block utility 69.38 | weekly-min reward 60.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -402.42
+  13:00 | energy 60->48 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -498.05
+  14:00 | energy 48->38 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -464.30
+  15:00 | energy 38->28 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -430.55
+  16:00 | energy 28->18 | hour utility 13.12 | weekly-min reward 15.00 | cumulative -402.42
+Thursday 17:00-18:00 | Dinner | energy 18->28 | block utility 1.00 | weekly-min reward 85.71 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -315.71
+  17:00 | energy 18->28 | hour utility 1.00 | weekly-min reward 85.71 | cumulative -315.71
+Thursday 18:00-19:00 | Family Call | energy 28->24 | block utility 9.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -306.71
+  18:00 | energy 28->24 | hour utility 9.00 | cumulative -306.71
+Thursday 19:00-20:00 | Homework | energy 24->12 | block utility 24.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -282.71
+  19:00 | energy 24->12 | hour utility 24.00 | cumulative -282.71
+Thursday 20:00-21:00 | Stretching | energy 12->9 | block utility 5.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -277.71
+  20:00 | energy 12->9 | hour utility 5.00 | cumulative -277.71
+Thursday 21:00-22:00 | Chores | energy 9->1 | block utility 5.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -272.71
+  21:00 | energy 9->1 | hour utility 5.00 | cumulative -272.71
+Thursday 22:00-07:00 | Sleep | energy 1->100 | block utility 18.00 | weekly-min reward 128.57 | daily-min reward 100.00 | daily-min debt -200.00 | cumulative utility -226.14
+  22:00 | energy 1->15 | hour utility 2.00 | weekly-min reward 14.29 | cumulative -256.42
+  23:00 | energy 15->30 | hour utility 2.00 | weekly-min reward 14.29 | cumulative -240.14
+  00:00 | energy 30->45 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | daily-min debt -200.00 | cumulative -407.18
+  01:00 | energy 45->60 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -374.23
+  02:00 | energy 60->75 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -341.28
+  03:00 | energy 75->90 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -308.33
+  04:00 | energy 90->95 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -275.38
+  05:00 | energy 95->100 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative -242.42
+  06:00 | energy 100->100 | hour utility 2.00 | weekly-min reward 14.29 | cumulative -226.14
+Friday 07:00-11:00 | Office Work | energy 100->58 | block utility 69.38 | weekly-min reward 60.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility -96.76
+  07:00 | energy 100->88 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -192.39
+  08:00 | energy 88->78 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -158.64
+  09:00 | energy 78->68 | hour utility 18.75 | weekly-min reward 15.00 | cumulative -124.89
+  10:00 | energy 68->58 | hour utility 13.12 | weekly-min reward 15.00 | cumulative -96.76
+Friday 11:00-12:00 | Lunch | energy 58->70 | block utility 1.00 | weekly-min reward 85.71 | daily-min reward 100.00 | daily-min debt 0.00 | cumulative utility 89.95
+  11:00 | energy 58->70 | hour utility 1.00 | weekly-min reward 85.71 | daily-min reward 100.00 | cumulative 89.95
+Friday 12:00-16:00 | Office Work | energy 70->28 | block utility 69.38 | weekly-min reward 60.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 219.33
+  12:00 | energy 70->58 | hour utility 18.75 | weekly-min reward 15.00 | cumulative 123.70
+  13:00 | energy 58->48 | hour utility 18.75 | weekly-min reward 15.00 | cumulative 157.45
+  14:00 | energy 48->38 | hour utility 18.75 | weekly-min reward 15.00 | cumulative 191.20
+  15:00 | energy 38->28 | hour utility 13.12 | weekly-min reward 15.00 | cumulative 219.33
+Friday 16:00-17:00 | Studying | energy 28->18 | block utility 12.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 231.33
+  16:00 | energy 28->18 | hour utility 12.00 | cumulative 231.33
+Friday 17:00-18:00 | Dinner | energy 18->28 | block utility 1.00 | weekly-min reward 85.71 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 318.04
+  17:00 | energy 18->28 | hour utility 1.00 | weekly-min reward 85.71 | cumulative 318.04
+Friday 18:00-20:00 | Studying | energy 28->10 | block utility 24.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 342.04
+  18:00 | energy 28->18 | hour utility 12.00 | cumulative 330.04
+  19:00 | energy 18->10 | hour utility 12.00 | cumulative 342.04
+Friday 20:00-21:00 | Stretching | energy 10->7 | block utility 5.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 347.04
+  20:00 | energy 10->7 | hour utility 5.00 | cumulative 347.04
+Friday 21:00-22:00 | Grocery Shopping | energy 7->2 | block utility 5.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 352.04
+  21:00 | energy 7->2 | hour utility 5.00 | cumulative 352.04
+Friday 22:00-07:00 | Sleep | energy 2->100 | block utility 18.00 | weekly-min reward 128.57 | daily-min reward 100.00 | daily-min debt -200.00 | cumulative utility 398.61
+  22:00 | energy 2->15 | hour utility 2.00 | weekly-min reward 14.29 | cumulative 368.33
+  23:00 | energy 15->30 | hour utility 2.00 | weekly-min reward 14.29 | cumulative 384.61
+  00:00 | energy 30->45 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | daily-min debt -200.00 | cumulative 217.57
+  01:00 | energy 45->60 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative 250.52
+  02:00 | energy 60->75 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative 283.47
+  03:00 | energy 75->90 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative 316.42
+  04:00 | energy 90->95 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative 349.37
+  05:00 | energy 95->100 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative 382.33
+  06:00 | energy 100->100 | hour utility 2.00 | weekly-min reward 14.29 | cumulative 398.61
+Saturday 07:00-09:00 | Studying | energy 100->82 | block utility 24.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 422.61
+  07:00 | energy 100->90 | hour utility 12.00 | cumulative 410.61
+  08:00 | energy 90->82 | hour utility 12.00 | cumulative 422.61
+Saturday 09:00-10:00 | Gym Workout | energy 82->76 | block utility 8.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 430.61
+  09:00 | energy 82->76 | hour utility 8.00 | cumulative 430.61
+Saturday 10:00-12:00 | Studying | energy 76->58 | block utility 24.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 454.61
+  10:00 | energy 76->66 | hour utility 12.00 | cumulative 442.61
+  11:00 | energy 66->58 | hour utility 12.00 | cumulative 454.61
+Saturday 12:00-13:00 | Lunch | energy 58->70 | block utility 1.00 | weekly-min reward 85.71 | daily-min reward 100.00 | daily-min debt 0.00 | cumulative utility 641.33
+  12:00 | energy 58->70 | hour utility 1.00 | weekly-min reward 85.71 | daily-min reward 100.00 | cumulative 641.33
+Saturday 13:00-14:00 | Studying | energy 70->60 | block utility 12.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 653.33
+  13:00 | energy 70->60 | hour utility 12.00 | cumulative 653.33
+Saturday 14:00-17:00 | Outing with friends | energy 60->37 | block utility 18.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 671.33
+  14:00 | energy 60->51 | hour utility 7.50 | cumulative 660.83
+  15:00 | energy 51->44 | hour utility 6.00 | cumulative 666.83
+  16:00 | energy 44->37 | hour utility 4.50 | cumulative 671.33
+Saturday 17:00-18:00 | Dinner | energy 37->47 | block utility 1.00 | weekly-min reward 85.71 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 758.04
+  17:00 | energy 37->47 | hour utility 1.00 | weekly-min reward 85.71 | cumulative 758.04
+Saturday 18:00-21:00 | Outing with friends | energy 47->24 | block utility 18.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 776.04
+  18:00 | energy 47->38 | hour utility 7.50 | cumulative 765.54
+  19:00 | energy 38->31 | hour utility 6.00 | cumulative 771.54
+  20:00 | energy 31->24 | hour utility 4.50 | cumulative 776.04
+Saturday 21:00-00:00 | Professional Development | energy 24->7 | block utility 15.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 791.04
+  21:00 | energy 24->17 | hour utility 5.00 | cumulative 781.04
+  22:00 | energy 17->12 | hour utility 5.00 | cumulative 786.04
+  23:00 | energy 12->7 | hour utility 5.00 | cumulative 791.04
+Sunday 00:00-06:00 | Sleep | energy 7->95 | block utility 12.00 | weekly-min reward 28.57 | daily-min reward 100.00 | daily-min debt -200.00 | cumulative utility 731.61
+  00:00 | energy 7->20 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | daily-min debt -200.00 | cumulative 623.99
+  01:00 | energy 20->35 | hour utility 2.00 | weekly-min reward 14.29 | daily-min reward 16.67 | cumulative 656.95
+  02:00 | energy 35->50 | hour utility 2.00 | daily-min reward 16.67 | cumulative 675.61
+  03:00 | energy 50->65 | hour utility 2.00 | daily-min reward 16.67 | cumulative 694.28
+  04:00 | energy 65->80 | hour utility 2.00 | daily-min reward 16.67 | cumulative 712.95
+  05:00 | energy 80->95 | hour utility 2.00 | daily-min reward 16.67 | cumulative 731.61
+Sunday 06:00-08:00 | Studying | energy 95->77 | block utility 24.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 755.61
+  06:00 | energy 95->85 | hour utility 12.00 | cumulative 743.61
+  07:00 | energy 85->77 | hour utility 12.00 | cumulative 755.61
+Sunday 08:00-09:00 | Professional Development | energy 77->70 | block utility 5.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 760.61
+  08:00 | energy 77->70 | hour utility 5.00 | cumulative 760.61
+Sunday 09:00-10:00 | Gym Workout | energy 70->64 | block utility 8.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 768.61
+  09:00 | energy 70->64 | hour utility 8.00 | cumulative 768.61
+Sunday 10:00-11:00 | Chores | energy 64->56 | block utility 5.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 773.61
+  10:00 | energy 64->56 | hour utility 5.00 | cumulative 773.61
+Sunday 11:00-12:00 | Lunch | energy 56->68 | block utility 1.00 | weekly-min reward 85.71 | daily-min reward 100.00 | daily-min debt 0.00 | cumulative utility 960.33
+  11:00 | energy 56->68 | hour utility 1.00 | weekly-min reward 85.71 | daily-min reward 100.00 | cumulative 960.33
+Sunday 12:00-13:00 | Chores | energy 68->60 | block utility 5.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 965.33
+  12:00 | energy 68->60 | hour utility 5.00 | cumulative 965.33
+Sunday 13:00-16:00 | Outing with friends | energy 60->37 | block utility 18.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 983.33
+  13:00 | energy 60->51 | hour utility 7.50 | cumulative 972.83
+  14:00 | energy 51->44 | hour utility 6.00 | cumulative 978.83
+  15:00 | energy 44->37 | hour utility 4.50 | cumulative 983.33
+Sunday 16:00-18:00 | Hiking | energy 37->29 | block utility 10.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 993.33
+  16:00 | energy 37->32 | hour utility 5.00 | cumulative 988.33
+  17:00 | energy 32->29 | hour utility 5.00 | cumulative 993.33
+Sunday 18:00-19:00 | Dinner | energy 29->39 | block utility 1.00 | weekly-min reward 85.71 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1080.04
+  18:00 | energy 29->39 | hour utility 1.00 | weekly-min reward 85.71 | cumulative 1080.04
+Sunday 19:00-20:00 | Chores | energy 39->31 | block utility 5.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1085.04
+  19:00 | energy 39->31 | hour utility 5.00 | cumulative 1085.04
+Sunday 20:00-23:00 | Outing with friends | energy 31->8 | block utility 18.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1103.04
+  20:00 | energy 31->22 | hour utility 7.50 | cumulative 1092.54
+  21:00 | energy 22->15 | hour utility 6.00 | cumulative 1098.54
+  22:00 | energy 15->8 | hour utility 4.50 | cumulative 1103.04
+Sunday 23:00-00:00 | Chores | energy 8->0 | block utility 5.00 | weekly-min reward 0.00 | daily-min reward 0.00 | daily-min debt 0.00 | cumulative utility 1108.04
+  23:00 | energy 8->0 | hour utility 5.00 | cumulative 1108.04
 
 Weekly minimum misses:
 none
 
 Daily minimum misses:
-none
+Monday Sleep: 2/6 qualifying hour(s)
+Tuesday Sleep: 5/6 qualifying hour(s)
