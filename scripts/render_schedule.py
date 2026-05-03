@@ -97,7 +97,8 @@ def task_segments(task: Task) -> Iterable[tuple[int, int]]:
         return
 
     yield task.start, MINUTES_PER_DAY
-    yield 0, task.end
+    if task.end > 0:
+        yield 0, task.end
 
 
 def validate_no_overlaps(days: list[DaySchedule]) -> None:
