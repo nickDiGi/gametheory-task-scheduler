@@ -1,0 +1,266 @@
+Schedule debug log for examples\optimal-schedule.json
+Total utility after weekly penalties: -10901.50
+
+Task blocks:
+Monday 00:00-03:00 | Homework | energy 40->20 | block utility 60.00 | cumulative utility 60.00
+  00:00 | energy 40->32 | hour utility 20.00 | cumulative 20.00
+  01:00 | energy 32->26 | hour utility 20.00 | cumulative 40.00
+  02:00 | energy 26->20 | hour utility 20.00 | cumulative 60.00
+Monday 03:00-05:00 | Dinner | energy 20->28 | block utility 4.00 | cumulative utility 64.00
+  03:00 | energy 20->23 | hour utility 2.00 | cumulative 62.00
+  04:00 | energy 23->28 | hour utility 2.00 | cumulative 64.00
+Monday 05:00-08:00 | Homework | energy 28->8 | block utility 60.00 | cumulative utility 124.00
+  05:00 | energy 28->20 | hour utility 20.00 | cumulative 84.00
+  06:00 | energy 20->14 | hour utility 20.00 | cumulative 104.00
+  07:00 | energy 14->8 | hour utility 20.00 | cumulative 124.00
+Monday 08:00-09:00 | Showering | energy 8->16 | block utility 1.00 | cumulative utility 125.00
+  08:00 | energy 8->16 | hour utility 1.00 | cumulative 125.00
+Monday 09:00-10:00 | Gym Workout | energy 16->16 | block utility 8.00 | cumulative utility 133.00
+  09:00 | energy 16->16 | hour utility 8.00 | cumulative 133.00
+Monday 10:00-11:00 | Homework | energy 16->8 | block utility 20.00 | cumulative utility 153.00
+  10:00 | energy 16->8 | hour utility 20.00 | cumulative 153.00
+Monday 11:00-12:00 | Lunch | energy 8->16 | block utility 2.00 | cumulative utility 155.00
+  11:00 | energy 8->16 | hour utility 2.00 | cumulative 155.00
+Monday 12:00-13:00 | Homework | energy 16->8 | block utility 20.00 | cumulative utility 175.00
+  12:00 | energy 16->8 | hour utility 20.00 | cumulative 175.00
+Monday 13:00-17:00 | Hiking | energy 8->14 | block utility 28.00 | cumulative utility 203.00
+  13:00 | energy 8->8 | hour utility 7.00 | cumulative 182.00
+  14:00 | energy 8->10 | hour utility 7.00 | cumulative 189.00
+  15:00 | energy 10->12 | hour utility 7.00 | cumulative 196.00
+  16:00 | energy 12->14 | hour utility 7.00 | cumulative 203.00
+Monday 17:00-18:00 | Family Call | energy 14->9 | block utility 12.00 | cumulative utility 215.00
+  17:00 | energy 14->9 | hour utility 12.00 | cumulative 215.00
+Monday 18:00-21:00 | Creative Project | energy 9->13 | block utility 12.00 | cumulative utility 227.00
+  18:00 | energy 9->9 | hour utility 4.00 | cumulative 219.00
+  19:00 | energy 9->11 | hour utility 4.00 | cumulative 223.00
+  20:00 | energy 11->13 | hour utility 4.00 | cumulative 227.00
+Monday 21:00-22:00 | Grocery Shopping | energy 13->7 | block utility 8.00 | cumulative utility 235.00
+  21:00 | energy 13->7 | hour utility 8.00 | cumulative 235.00
+Monday 22:00-00:00 | Creative Project | energy 7->9 | block utility 8.00 | cumulative utility 243.00
+  22:00 | energy 7->7 | hour utility 4.00 | cumulative 239.00
+  23:00 | energy 7->9 | hour utility 4.00 | cumulative 243.00
+Tuesday 00:00-03:00 | Hiking | energy 9->13 | block utility 21.00 | cumulative utility 264.00
+  00:00 | energy 9->9 | hour utility 7.00 | cumulative 250.00
+  01:00 | energy 9->11 | hour utility 7.00 | cumulative 257.00
+  02:00 | energy 11->13 | hour utility 7.00 | cumulative 264.00
+Tuesday 03:00-05:00 | Creative Project | energy 13->15 | block utility 8.00 | cumulative utility 272.00
+  03:00 | energy 13->13 | hour utility 4.00 | cumulative 268.00
+  04:00 | energy 13->15 | hour utility 4.00 | cumulative 272.00
+Tuesday 05:00-06:00 | Homework | energy 15->7 | block utility 20.00 | cumulative utility 292.00
+  05:00 | energy 15->7 | hour utility 20.00 | cumulative 292.00
+Tuesday 06:00-07:00 | Showering | energy 7->15 | block utility 1.00 | cumulative utility 293.00
+  06:00 | energy 7->15 | hour utility 1.00 | cumulative 293.00
+Tuesday 07:00-08:00 | Homework | energy 15->7 | block utility 20.00 | cumulative utility 313.00
+  07:00 | energy 15->7 | hour utility 20.00 | cumulative 313.00
+Tuesday 08:00-10:00 | Dinner | energy 7->15 | block utility 4.00 | cumulative utility 317.00
+  08:00 | energy 7->10 | hour utility 2.00 | cumulative 315.00
+  09:00 | energy 10->15 | hour utility 2.00 | cumulative 317.00
+Tuesday 10:00-11:00 | Homework | energy 15->7 | block utility 20.00 | cumulative utility 337.00
+  10:00 | energy 15->7 | hour utility 20.00 | cumulative 337.00
+Tuesday 11:00-12:00 | Stretching | energy 7->7 | block utility 6.00 | cumulative utility 343.00
+  11:00 | energy 7->7 | hour utility 6.00 | cumulative 343.00
+Tuesday 12:00-13:00 | Lunch | energy 7->15 | block utility 2.00 | cumulative utility 345.00
+  12:00 | energy 7->15 | hour utility 2.00 | cumulative 345.00
+Tuesday 13:00-14:00 | Homework | energy 15->7 | block utility 20.00 | cumulative utility 365.00
+  13:00 | energy 15->7 | hour utility 20.00 | cumulative 365.00
+Tuesday 14:00-17:00 | Creative Project | energy 7->11 | block utility 12.00 | cumulative utility 377.00
+  14:00 | energy 7->7 | hour utility 4.00 | cumulative 369.00
+  15:00 | energy 7->9 | hour utility 4.00 | cumulative 373.00
+  16:00 | energy 9->11 | hour utility 4.00 | cumulative 377.00
+Tuesday 17:00-18:00 | Gym Workout | energy 11->11 | block utility 8.00 | cumulative utility 385.00
+  17:00 | energy 11->11 | hour utility 8.00 | cumulative 385.00
+Tuesday 18:00-19:00 | Family Call | energy 11->6 | block utility 12.00 | cumulative utility 397.00
+  18:00 | energy 11->6 | hour utility 12.00 | cumulative 397.00
+Tuesday 19:00-21:00 | Creative Project | energy 6->8 | block utility 8.00 | cumulative utility 405.00
+  19:00 | energy 6->6 | hour utility 4.00 | cumulative 401.00
+  20:00 | energy 6->8 | hour utility 4.00 | cumulative 405.00
+Tuesday 21:00-22:00 | Walking the dog | energy 8->8 | block utility 5.00 | cumulative utility 410.00
+  21:00 | energy 8->8 | hour utility 5.00 | cumulative 410.00
+Tuesday 22:00-23:00 | Creative Project | energy 8->8 | block utility 4.00 | cumulative utility 414.00
+  22:00 | energy 8->8 | hour utility 4.00 | cumulative 414.00
+Tuesday 23:00-00:00 | Homework | energy 8->0 | block utility 10.00 | cumulative utility 424.00
+  23:00 | energy 8->0 | hour utility 10.00 | cumulative 424.00
+Wednesday 00:00-01:00 | Chores | energy 0->-6 | block utility 4.00 | cumulative utility 428.00
+  00:00 | energy 0->-6 | hour utility 4.00 | cumulative 428.00
+Wednesday 01:00-02:00 | Grocery Shopping | energy -6->-12 | block utility 6.40 | cumulative utility 434.40
+  01:00 | energy -6->-12 | hour utility 6.40 | cumulative 434.40
+Wednesday 02:00-03:00 | Chores | energy -12->-18 | block utility 4.00 | cumulative utility 438.40
+  02:00 | energy -12->-18 | hour utility 4.00 | cumulative 438.40
+Wednesday 03:00-05:00 | Meal Prep | energy -18->-26 | block utility 9.60 | cumulative utility 448.00
+  03:00 | energy -18->-23 | hour utility 4.80 | cumulative 443.20
+  04:00 | energy -23->-26 | hour utility 4.80 | cumulative 448.00
+Wednesday 05:00-06:00 | Lunch | energy -26->0 | block utility 2.00 | cumulative utility 450.00
+  05:00 | energy -26->0 | hour utility 2.00 | cumulative 450.00
+Wednesday 06:00-07:00 | Showering | energy 0->8 | block utility 1.00 | cumulative utility 451.00
+  06:00 | energy 0->8 | hour utility 1.00 | cumulative 451.00
+Wednesday 07:00-09:00 | Creative Project | energy 8->10 | block utility 8.00 | cumulative utility 459.00
+  07:00 | energy 8->8 | hour utility 4.00 | cumulative 455.00
+  08:00 | energy 8->10 | hour utility 4.00 | cumulative 459.00
+Wednesday 09:00-10:00 | Gym Workout | energy 10->10 | block utility 8.00 | cumulative utility 467.00
+  09:00 | energy 10->10 | hour utility 8.00 | cumulative 467.00
+Wednesday 10:00-12:00 | Creative Project | energy 10->12 | block utility 8.00 | cumulative utility 475.00
+  10:00 | energy 10->10 | hour utility 4.00 | cumulative 471.00
+  11:00 | energy 10->12 | hour utility 4.00 | cumulative 475.00
+Wednesday 12:00-13:00 | Stretching | energy 12->12 | block utility 6.00 | cumulative utility 481.00
+  12:00 | energy 12->12 | hour utility 6.00 | cumulative 481.00
+Wednesday 13:00-16:00 | Office Work | energy 12->-5 | block utility 25.00 | cumulative utility 506.00
+  13:00 | energy 12->5 | hour utility 10.00 | cumulative 491.00
+  14:00 | energy 5->0 | hour utility 10.00 | cumulative 501.00
+  15:00 | energy 0->-5 | hour utility 5.00 | cumulative 506.00
+Wednesday 16:00-18:00 | Dinner | energy -5->10 | block utility 4.00 | cumulative utility 510.00
+  16:00 | energy -5->0 | hour utility 2.00 | cumulative 508.00
+  17:00 | energy 0->10 | hour utility 2.00 | cumulative 510.00
+Wednesday 18:00-21:00 | Creative Project | energy 10->14 | block utility 12.00 | cumulative utility 522.00
+  18:00 | energy 10->10 | hour utility 4.00 | cumulative 514.00
+  19:00 | energy 10->12 | hour utility 4.00 | cumulative 518.00
+  20:00 | energy 12->14 | hour utility 4.00 | cumulative 522.00
+Wednesday 21:00-22:00 | Walking the dog | energy 14->14 | block utility 5.00 | cumulative utility 527.00
+  21:00 | energy 14->14 | hour utility 5.00 | cumulative 527.00
+Wednesday 22:00-23:00 | Homework | energy 14->6 | block utility 10.00 | cumulative utility 537.00
+  22:00 | energy 14->6 | hour utility 10.00 | cumulative 537.00
+Wednesday 23:00-03:00 | Creative Project | energy 6->12 | block utility 16.00 | cumulative utility 553.00
+  23:00 | energy 6->6 | hour utility 4.00 | cumulative 541.00
+  00:00 | energy 6->8 | hour utility 4.00 | cumulative 545.00
+  01:00 | energy 8->10 | hour utility 4.00 | cumulative 549.00
+  02:00 | energy 10->12 | hour utility 4.00 | cumulative 553.00
+Thursday 03:00-04:00 | Gym Workout | energy 12->12 | block utility 8.00 | cumulative utility 561.00
+  03:00 | energy 12->12 | hour utility 8.00 | cumulative 561.00
+Thursday 04:00-05:00 | Lunch | energy 12->15 | block utility 2.00 | cumulative utility 563.00
+  04:00 | energy 12->15 | hour utility 2.00 | cumulative 563.00
+Thursday 05:00-06:00 | Homework | energy 15->7 | block utility 20.00 | cumulative utility 583.00
+  05:00 | energy 15->7 | hour utility 20.00 | cumulative 583.00
+Thursday 06:00-08:00 | Dinner | energy 7->15 | block utility 4.00 | cumulative utility 587.00
+  06:00 | energy 7->10 | hour utility 2.00 | cumulative 585.00
+  07:00 | energy 10->15 | hour utility 2.00 | cumulative 587.00
+Thursday 08:00-09:00 | Showering | energy 15->23 | block utility 1.00 | cumulative utility 588.00
+  08:00 | energy 15->23 | hour utility 1.00 | cumulative 588.00
+Thursday 09:00-13:00 | Office Work | energy 23->1 | block utility 54.00 | cumulative utility 642.00
+  09:00 | energy 23->16 | hour utility 15.00 | cumulative 603.00
+  10:00 | energy 16->11 | hour utility 15.00 | cumulative 618.00
+  11:00 | energy 11->6 | hour utility 15.00 | cumulative 633.00
+  12:00 | energy 6->1 | hour utility 9.00 | cumulative 642.00
+Thursday 13:00-16:00 | Sleep | energy 1->14 | block utility 3.00 | cumulative utility 645.00
+  13:00 | energy 1->4 | hour utility 1.00 | cumulative 643.00
+  14:00 | energy 4->9 | hour utility 1.00 | cumulative 644.00
+  15:00 | energy 9->14 | hour utility 1.00 | cumulative 645.00
+Thursday 16:00-19:00 | Office Work | energy 14->-3 | block utility 27.50 | cumulative utility 672.50
+  16:00 | energy 14->7 | hour utility 15.00 | cumulative 660.00
+  17:00 | energy 7->2 | hour utility 10.00 | cumulative 670.00
+  18:00 | energy 2->-3 | hour utility 2.50 | cumulative 672.50
+Thursday 19:00-20:00 | Chores | energy -3->-9 | block utility 4.00 | cumulative utility 676.50
+  19:00 | energy -3->-9 | hour utility 4.00 | cumulative 676.50
+Thursday 20:00-23:00 | Outing with friends | energy -9->-26 | block utility 9.00 | cumulative utility 685.50
+  20:00 | energy -9->-16 | hour utility 3.00 | cumulative 679.50
+  21:00 | energy -16->-21 | hour utility 3.00 | cumulative 682.50
+  22:00 | energy -21->-26 | hour utility 3.00 | cumulative 685.50
+Thursday 23:00-00:00 | Chores | energy -26->-32 | block utility 4.00 | cumulative utility 689.50
+  23:00 | energy -26->-32 | hour utility 4.00 | cumulative 689.50
+Friday 00:00-01:00 | Lunch | energy -32->0 | block utility 2.00 | cumulative utility 691.50
+  00:00 | energy -32->0 | hour utility 2.00 | cumulative 691.50
+Friday 01:00-03:00 | Dinner | energy 0->8 | block utility 4.00 | cumulative utility 695.50
+  01:00 | energy 0->3 | hour utility 2.00 | cumulative 693.50
+  02:00 | energy 3->8 | hour utility 2.00 | cumulative 695.50
+Friday 03:00-07:00 | Creative Project | energy 8->14 | block utility 16.00 | cumulative utility 711.50
+  03:00 | energy 8->8 | hour utility 4.00 | cumulative 699.50
+  04:00 | energy 8->10 | hour utility 4.00 | cumulative 703.50
+  05:00 | energy 10->12 | hour utility 4.00 | cumulative 707.50
+  06:00 | energy 12->14 | hour utility 4.00 | cumulative 711.50
+Friday 07:00-08:00 | Gym Workout | energy 14->14 | block utility 8.00 | cumulative utility 719.50
+  07:00 | energy 14->14 | hour utility 8.00 | cumulative 719.50
+Friday 08:00-09:00 | Showering | energy 14->22 | block utility 1.00 | cumulative utility 720.50
+  08:00 | energy 14->22 | hour utility 1.00 | cumulative 720.50
+Friday 09:00-10:00 | Stretching | energy 22->22 | block utility 6.00 | cumulative utility 726.50
+  09:00 | energy 22->22 | hour utility 6.00 | cumulative 726.50
+Friday 10:00-14:00 | Office Work | energy 22->0 | block utility 49.00 | cumulative utility 775.50
+  10:00 | energy 22->15 | hour utility 15.00 | cumulative 741.50
+  11:00 | energy 15->10 | hour utility 15.00 | cumulative 756.50
+  12:00 | energy 10->5 | hour utility 10.00 | cumulative 766.50
+  13:00 | energy 5->0 | hour utility 9.00 | cumulative 775.50
+Friday 14:00-15:00 | Chores | energy 0->-6 | block utility 4.00 | cumulative utility 779.50
+  14:00 | energy 0->-6 | hour utility 4.00 | cumulative 779.50
+Friday 15:00-18:00 | Office Work | energy -6->-23 | block utility 15.00 | cumulative utility 794.50
+  15:00 | energy -6->-13 | hour utility 5.00 | cumulative 784.50
+  16:00 | energy -13->-18 | hour utility 5.00 | cumulative 789.50
+  17:00 | energy -18->-23 | hour utility 5.00 | cumulative 794.50
+Friday 18:00-21:00 | Sleep | energy -23->10 | block utility 3.00 | cumulative utility 797.50
+  18:00 | energy -23->0 | hour utility 1.00 | cumulative 795.50
+  19:00 | energy 0->5 | hour utility 1.00 | cumulative 796.50
+  20:00 | energy 5->10 | hour utility 1.00 | cumulative 797.50
+Friday 21:00-22:00 | Walking the dog | energy 10->10 | block utility 5.00 | cumulative utility 802.50
+  21:00 | energy 10->10 | hour utility 5.00 | cumulative 802.50
+Friday 22:00-02:00 | Creative Project | energy 10->16 | block utility 16.00 | cumulative utility 818.50
+  22:00 | energy 10->10 | hour utility 4.00 | cumulative 806.50
+  23:00 | energy 10->12 | hour utility 4.00 | cumulative 810.50
+  00:00 | energy 12->14 | hour utility 4.00 | cumulative 814.50
+  01:00 | energy 14->16 | hour utility 4.00 | cumulative 818.50
+Saturday 02:00-03:00 | Stretching | energy 16->16 | block utility 6.00 | cumulative utility 824.50
+  02:00 | energy 16->16 | hour utility 6.00 | cumulative 824.50
+Saturday 03:00-06:00 | Creative Project | energy 16->20 | block utility 12.00 | cumulative utility 836.50
+  03:00 | energy 16->16 | hour utility 4.00 | cumulative 828.50
+  04:00 | energy 16->18 | hour utility 4.00 | cumulative 832.50
+  05:00 | energy 18->20 | hour utility 4.00 | cumulative 836.50
+Saturday 06:00-07:00 | Exam Review | energy 20->10 | block utility 16.00 | cumulative utility 852.50
+  06:00 | energy 20->10 | hour utility 16.00 | cumulative 852.50
+Saturday 07:00-08:00 | Showering | energy 10->18 | block utility 1.00 | cumulative utility 853.50
+  07:00 | energy 10->18 | hour utility 1.00 | cumulative 853.50
+Saturday 08:00-11:00 | Office Work | energy 18->1 | block utility 40.00 | cumulative utility 893.50
+  08:00 | energy 18->11 | hour utility 15.00 | cumulative 868.50
+  09:00 | energy 11->6 | hour utility 15.00 | cumulative 883.50
+  10:00 | energy 6->1 | hour utility 10.00 | cumulative 893.50
+Saturday 11:00-12:00 | Lunch | energy 1->9 | block utility 2.00 | cumulative utility 895.50
+  11:00 | energy 1->9 | hour utility 2.00 | cumulative 895.50
+Saturday 12:00-15:00 | Creative Project | energy 9->13 | block utility 12.00 | cumulative utility 907.50
+  12:00 | energy 9->9 | hour utility 4.00 | cumulative 899.50
+  13:00 | energy 9->11 | hour utility 4.00 | cumulative 903.50
+  14:00 | energy 11->13 | hour utility 4.00 | cumulative 907.50
+Saturday 15:00-18:00 | Office Work | energy 13->-4 | block utility 30.00 | cumulative utility 937.50
+  15:00 | energy 13->6 | hour utility 15.00 | cumulative 922.50
+  16:00 | energy 6->1 | hour utility 10.00 | cumulative 932.50
+  17:00 | energy 1->-4 | hour utility 5.00 | cumulative 937.50
+Saturday 18:00-20:00 | Dinner | energy -4->14 | block utility 4.00 | cumulative utility 941.50
+  18:00 | energy -4->4 | hour utility 2.00 | cumulative 939.50
+  19:00 | energy 4->14 | hour utility 2.00 | cumulative 941.50
+Saturday 20:00-21:00 | Walking the dog | energy 14->14 | block utility 5.00 | cumulative utility 946.50
+  20:00 | energy 14->14 | hour utility 5.00 | cumulative 946.50
+Saturday 21:00-22:00 | Exam Review | energy 14->4 | block utility 8.00 | cumulative utility 954.50
+  21:00 | energy 14->4 | hour utility 8.00 | cumulative 954.50
+Saturday 22:00-00:00 | Reading a Book | energy 4->6 | block utility 4.00 | cumulative utility 958.50
+  22:00 | energy 4->4 | hour utility 2.00 | cumulative 956.50
+  23:00 | energy 4->6 | hour utility 2.00 | cumulative 958.50
+Sunday 00:00-04:00 | Creative Project | energy 6->12 | block utility 16.00 | cumulative utility 974.50
+  00:00 | energy 6->6 | hour utility 4.00 | cumulative 962.50
+  01:00 | energy 6->8 | hour utility 4.00 | cumulative 966.50
+  02:00 | energy 8->10 | hour utility 4.00 | cumulative 970.50
+  03:00 | energy 10->12 | hour utility 4.00 | cumulative 974.50
+Sunday 04:00-05:00 | Stretching | energy 12->12 | block utility 6.00 | cumulative utility 980.50
+  04:00 | energy 12->12 | hour utility 6.00 | cumulative 980.50
+Sunday 05:00-09:00 | Creative Project | energy 12->18 | block utility 16.00 | cumulative utility 996.50
+  05:00 | energy 12->12 | hour utility 4.00 | cumulative 984.50
+  06:00 | energy 12->14 | hour utility 4.00 | cumulative 988.50
+  07:00 | energy 14->16 | hour utility 4.00 | cumulative 992.50
+  08:00 | energy 16->18 | hour utility 4.00 | cumulative 996.50
+Sunday 09:00-12:00 | Office Work | energy 18->1 | block utility 40.00 | cumulative utility 1036.50
+  09:00 | energy 18->11 | hour utility 15.00 | cumulative 1011.50
+  10:00 | energy 11->6 | hour utility 15.00 | cumulative 1026.50
+  11:00 | energy 6->1 | hour utility 10.00 | cumulative 1036.50
+Sunday 12:00-13:00 | Lunch | energy 1->9 | block utility 2.00 | cumulative utility 1038.50
+  12:00 | energy 1->9 | hour utility 2.00 | cumulative 1038.50
+Sunday 13:00-15:00 | Dinner | energy 9->17 | block utility 4.00 | cumulative utility 1042.50
+  13:00 | energy 9->12 | hour utility 2.00 | cumulative 1040.50
+  14:00 | energy 12->17 | hour utility 2.00 | cumulative 1042.50
+Sunday 15:00-18:00 | Office Work | energy 17->0 | block utility 35.00 | cumulative utility 1077.50
+  15:00 | energy 17->10 | hour utility 15.00 | cumulative 1057.50
+  16:00 | energy 10->5 | hour utility 10.00 | cumulative 1067.50
+  17:00 | energy 5->0 | hour utility 10.00 | cumulative 1077.50
+Sunday 18:00-21:00 | Sleep | energy 0->13 | block utility 3.00 | cumulative utility 1080.50
+  18:00 | energy 0->3 | hour utility 1.00 | cumulative 1078.50
+  19:00 | energy 3->8 | hour utility 1.00 | cumulative 1079.50
+  20:00 | energy 8->13 | hour utility 1.00 | cumulative 1080.50
+Sunday 21:00-00:00 | Outing with friends | energy 13->-4 | block utility 18.00 | cumulative utility 1098.50
+  21:00 | energy 13->6 | hour utility 9.00 | cumulative 1089.50
+  22:00 | energy 6->1 | hour utility 6.00 | cumulative 1095.50
+  23:00 | energy 1->-4 | hour utility 3.00 | cumulative 1098.50
+
+Weekly minimum misses:
+Office Work: 29/40 hour(s)
+Sleep: 9/42 hour(s)

@@ -6,9 +6,9 @@
       "max_duration": 3,
       "max_daily_hours": 5,
       "max_weekly_hours": 10,
-      "min_weekly_hours": 3,
+      "min_weekly_hours": null,
       "deadline": null,
-      "ideal_schedule_time": "19:00",
+      "ideal_schedule_time": null,
       "energy_demand": 8,
       "base_utility": 6
     },
@@ -18,10 +18,10 @@
       "max_duration": 6,
       "max_daily_hours": 8,
       "max_weekly_hours": 15,
-      "min_weekly_hours": 15,
+      "min_weekly_hours": 12,
       "deadline": "Friday 23:00",
-      "ideal_schedule_time": "20:00",
-      "energy_demand": 10,
+      "ideal_schedule_time": null,
+      "energy_demand": 6,
       "base_utility": 10
     },
     {
@@ -30,9 +30,9 @@
       "max_duration": 3,
       "max_daily_hours": 6,
       "max_weekly_hours": 6,
-      "min_weekly_hours": 3,
+      "min_weekly_hours": null,
       "deadline": "Sunday 22:00",
-      "ideal_schedule_time": "10:00",
+      "ideal_schedule_time": null,
       "energy_demand": 8,
       "base_utility": 8
     }
@@ -46,8 +46,8 @@
       "max_weekly_hours": 50,
       "min_weekly_hours": 40,
       "deadline": null,
-      "ideal_schedule_time": "09:00",
-      "energy_demand": 8,
+      "ideal_schedule_time": "07:00-18:00",
+      "energy_demand": 5,
       "base_utility": 10
     },
     {
@@ -58,8 +58,8 @@
       "max_weekly_hours": 4,
       "min_weekly_hours": null,
       "deadline": null,
-      "ideal_schedule_time": "15:00",
-      "energy_demand": 6,
+      "ideal_schedule_time": null,
+      "energy_demand": 5,
       "base_utility": 4
     },
     {
@@ -70,8 +70,8 @@
       "max_weekly_hours": 2,
       "min_weekly_hours": null,
       "deadline": "Thursday 17:00",
-      "ideal_schedule_time": "11:00",
-      "energy_demand": 6,
+      "ideal_schedule_time": null,
+      "energy_demand": 5,
       "base_utility": 2
     }
   ],
@@ -84,7 +84,7 @@
       "max_weekly_hours": 10,
       "min_weekly_hours": 2,
       "deadline": null,
-      "ideal_schedule_time": "17:00",
+      "ideal_schedule_time": null,
       "energy_demand": 4,
       "base_utility": 5
     },
@@ -96,7 +96,7 @@
       "max_weekly_hours": 2,
       "min_weekly_hours": 1,
       "deadline": "Saturday 18:00",
-      "ideal_schedule_time": "10:00",
+      "ideal_schedule_time": null,
       "energy_demand": 4,
       "base_utility": 8
     },
@@ -108,8 +108,8 @@
       "max_weekly_hours": 2,
       "min_weekly_hours": null,
       "deadline": "Sunday 20:00",
-      "ideal_schedule_time": "14:00",
-      "energy_demand": 5,
+      "ideal_schedule_time": null,
+      "energy_demand": 3,
       "base_utility": 6
     }
   ],
@@ -122,7 +122,7 @@
       "max_weekly_hours": 20,
       "min_weekly_hours": null,
       "deadline": null,
-      "ideal_schedule_time": "19:00",
+      "ideal_schedule_time": null,
       "energy_demand": 5,
       "base_utility": 6
     },
@@ -134,7 +134,7 @@
       "max_weekly_hours": 2,
       "min_weekly_hours": null,
       "deadline": null,
-      "ideal_schedule_time": "18:00",
+      "ideal_schedule_time": null,
       "energy_demand": 3,
       "base_utility": 8
     },
@@ -146,7 +146,7 @@
       "max_weekly_hours": 3,
       "min_weekly_hours": null,
       "deadline": "Wednesday 19:00",
-      "ideal_schedule_time": "18:00",
+      "ideal_schedule_time": "17:00-21:00",
       "energy_demand": 7,
       "base_utility": 2
     }
@@ -184,8 +184,8 @@
       "max_daily_hours": 8,
       "max_weekly_hours": null,
       "min_weekly_hours": null,
-      "ideal_schedule_time": "16:00",
-      "energy_demand": 4,
+      "ideal_schedule_time": null,
+      "energy_demand": 5,
       "base_utility": 4
     }
   ],
@@ -198,8 +198,8 @@
       "max_daily_hours": 1,
       "max_weekly_hours": 5,
       "min_weekly_hours": null,
-      "ideal_schedule_time": "18:00",
-      "energy_demand": 8,
+      "ideal_schedule_time": null,
+      "energy_demand": 6,
       "base_utility": 8
     },
     {
@@ -222,9 +222,9 @@
       "max_daily_hours": 4,
       "max_weekly_hours": 7,
       "min_weekly_hours": null,
-      "ideal_schedule_time": "09:00",
+      "ideal_schedule_time": null,
       "energy_demand": 7,
-      "base_utility": 4
+      "base_utility": 7
     },
     {
       "name": "Walking the dog",
@@ -234,21 +234,21 @@
       "max_daily_hours": 1,
       "max_weekly_hours": 7,
       "min_weekly_hours": null,
-      "ideal_schedule_time": "08:00",
-      "energy_demand": 4,
-      "base_utility": 2
+      "ideal_schedule_time": "17:00-22:00",
+      "energy_demand": 2,
+      "base_utility": 5
     }
   ],
   "rest": [
     {
       "name": "Sleep",
-      "min_duration": 6,
-      "max_duration": 8,
+      "min_duration": 3,
+      "max_duration": 9,
       "max_daily_hours": 9,
       "max_weekly_hours": 56,
       "min_weekly_hours": 42,
       "deadline": null,
-      "ideal_schedule_time": "22:00",
+      "ideal_schedule_time": "22:00-07:00",
       "energy_demand": 0,
       "base_utility": 1
     },
@@ -260,7 +260,7 @@
       "max_weekly_hours": 7,
       "min_weekly_hours": null,
       "deadline": null,
-      "ideal_schedule_time": "12:00",
+      "ideal_schedule_time": "11:00-14:00",
       "energy_demand": 1,
       "base_utility": 2
     },
@@ -270,9 +270,9 @@
       "max_duration": 2,
       "max_daily_hours": 2,
       "max_weekly_hours": 14,
-      "min_weekly_hours": 14,
+      "min_weekly_hours": 7,
       "deadline": null,
-      "ideal_schedule_time": "18:00",
+      "ideal_schedule_time": "17:00-20:00",
       "energy_demand": 3,
       "base_utility": 2
     },
@@ -284,9 +284,9 @@
       "max_weekly_hours": 7,
       "min_weekly_hours": 3,
       "deadline": null,
-      "ideal_schedule_time": "07:00",
+      "ideal_schedule_time": "06:00-09:00",
       "energy_demand": 1,
-      "base_utility": 2
+      "base_utility": 1
     }
   ]
 }

@@ -6,81 +6,66 @@
         {
           "name": "Homework",
           "start": "00:00",
-          "end": "02:00"
+          "end": "03:00"
         },
         {
           "name": "Dinner",
-          "start": "02:00",
-          "end": "04:00"
+          "start": "03:00",
+          "end": "05:00"
         },
         {
           "name": "Homework",
-          "start": "04:00",
-          "end": "06:00"
-        },
-        {
-          "name": "Stretching",
-          "start": "06:00",
-          "end": "07:00"
-        },
-        {
-          "name": "Lunch",
-          "start": "07:00",
+          "start": "05:00",
           "end": "08:00"
         },
         {
-          "name": "Homework",
+          "name": "Showering",
           "start": "08:00",
           "end": "09:00"
         },
         {
-          "name": "Showering",
+          "name": "Gym Workout",
           "start": "09:00",
           "end": "10:00"
         },
         {
-          "name": "Exam Review",
+          "name": "Homework",
           "start": "10:00",
           "end": "11:00"
         },
         {
-          "name": "Gym Workout",
+          "name": "Lunch",
           "start": "11:00",
           "end": "12:00"
         },
         {
-          "name": "Hiking",
+          "name": "Homework",
           "start": "12:00",
-          "end": "14:00"
-        },
-        {
-          "name": "Family Call",
-          "start": "14:00",
-          "end": "15:00"
+          "end": "13:00"
         },
         {
           "name": "Hiking",
-          "start": "15:00",
+          "start": "13:00",
           "end": "17:00"
         },
         {
-          "name": "Exam Review",
+          "name": "Family Call",
           "start": "17:00",
           "end": "18:00"
         },
         {
           "name": "Creative Project",
           "start": "18:00",
+          "end": "21:00"
+        },
+        {
+          "name": "Grocery Shopping",
+          "start": "21:00",
           "end": "22:00"
         },
         {
-          "name": "Exam Review",
-          "start": "22:00",
-          "end": "23:00"
-        },
-        {
           "name": "Creative Project",
-          "start": "23:00",
+          "start": "22:00",
           "end": "00:00"
         }
       ]
@@ -89,32 +74,22 @@
       "day": "Tuesday",
       "tasks": [
         {
-          "name": "Family Call",
+          "name": "Hiking",
           "start": "00:00",
-          "end": "01:00"
-        },
-        {
-          "name": "Dinner",
-          "start": "01:00",
           "end": "03:00"
         },
         {
-          "name": "Homework",
+          "name": "Creative Project",
           "start": "03:00",
-          "end": "04:00"
-        },
-        {
-          "name": "Gym Workout",
-          "start": "04:00",
           "end": "05:00"
         },
         {
-          "name": "Stretching",
+          "name": "Homework",
           "start": "05:00",
           "end": "06:00"
         },
         {
-          "name": "Lunch",
+          "name": "Showering",
           "start": "06:00",
           "end": "07:00"
         },
@@ -124,42 +99,62 @@
           "end": "08:00"
         },
         {
-          "name": "Showering",
+          "name": "Dinner",
           "start": "08:00",
-          "end": "09:00"
-        },
-        {
-          "name": "Exam Review",
-          "start": "09:00",
           "end": "10:00"
         },
         {
-          "name": "Hiking",
+          "name": "Homework",
           "start": "10:00",
+          "end": "11:00"
+        },
+        {
+          "name": "Stretching",
+          "start": "11:00",
+          "end": "12:00"
+        },
+        {
+          "name": "Lunch",
+          "start": "12:00",
           "end": "13:00"
         },
         {
-          "name": "Exam Review",
+          "name": "Homework",
           "start": "13:00",
           "end": "14:00"
         },
         {
           "name": "Creative Project",
           "start": "14:00",
+          "end": "17:00"
+        },
+        {
+          "name": "Gym Workout",
+          "start": "17:00",
           "end": "18:00"
         },
         {
-          "name": "Exam Review",
+          "name": "Family Call",
           "start": "18:00",
           "end": "19:00"
         },
         {
           "name": "Creative Project",
           "start": "19:00",
+          "end": "21:00"
+        },
+        {
+          "name": "Walking the dog",
+          "start": "21:00",
+          "end": "22:00"
+        },
+        {
+          "name": "Creative Project",
+          "start": "22:00",
           "end": "23:00"
         },
         {
-          "name": "Studying",
+          "name": "Homework",
           "start": "23:00",
           "end": "00:00"
         }
@@ -169,47 +164,52 @@
       "day": "Wednesday",
       "tasks": [
         {
-          "name": "Stretching",
+          "name": "Chores",
           "start": "00:00",
           "end": "01:00"
         },
         {
-          "name": "Lunch",
+          "name": "Grocery Shopping",
           "start": "01:00",
           "end": "02:00"
         },
         {
-          "name": "Studying",
+          "name": "Chores",
           "start": "02:00",
           "end": "03:00"
         },
         {
-          "name": "Showering",
+          "name": "Meal Prep",
           "start": "03:00",
-          "end": "04:00"
-        },
-        {
-          "name": "Gym Workout",
-          "start": "04:00",
           "end": "05:00"
         },
         {
-          "name": "Office Work",
+          "name": "Lunch",
           "start": "05:00",
-          "end": "08:00"
+          "end": "06:00"
         },
         {
-          "name": "Grocery Shopping",
-          "start": "08:00",
+          "name": "Showering",
+          "start": "06:00",
+          "end": "07:00"
+        },
+        {
+          "name": "Creative Project",
+          "start": "07:00",
           "end": "09:00"
         },
         {
-          "name": "Office Work",
+          "name": "Gym Workout",
           "start": "09:00",
+          "end": "10:00"
+        },
+        {
+          "name": "Creative Project",
+          "start": "10:00",
           "end": "12:00"
         },
         {
-          "name": "Grocery Shopping",
+          "name": "Stretching",
           "start": "12:00",
           "end": "13:00"
         },
@@ -219,18 +219,23 @@
           "end": "16:00"
         },
         {
-          "name": "Meal Prep",
+          "name": "Dinner",
           "start": "16:00",
           "end": "18:00"
         },
         {
-          "name": "Office Work",
+          "name": "Creative Project",
           "start": "18:00",
           "end": "21:00"
         },
         {
-          "name": "Dinner",
+          "name": "Walking the dog",
           "start": "21:00",
+          "end": "22:00"
+        },
+        {
+          "name": "Homework",
+          "start": "22:00",
           "end": "23:00"
         },
         {
@@ -244,63 +249,63 @@
       "day": "Thursday",
       "tasks": [
         {
-          "name": "Gym Workout",
+          "name": "Creative Project",
           "start": "00:00",
-          "end": "01:00"
-        },
-        {
-          "name": "Stretching",
-          "start": "01:00",
-          "end": "02:00"
-        },
-        {
-          "name": "Lunch",
-          "start": "02:00",
           "end": "03:00"
         },
         {
-          "name": "Homework",
+          "name": "Gym Workout",
           "start": "03:00",
           "end": "04:00"
         },
         {
-          "name": "Dinner",
+          "name": "Lunch",
           "start": "04:00",
-          "end": "06:00"
-        },
-        {
-          "name": "Showering",
-          "start": "06:00",
-          "end": "07:00"
+          "end": "05:00"
         },
         {
           "name": "Homework",
-          "start": "07:00",
+          "start": "05:00",
+          "end": "06:00"
+        },
+        {
+          "name": "Dinner",
+          "start": "06:00",
+          "end": "08:00"
+        },
+        {
+          "name": "Showering",
+          "start": "08:00",
           "end": "09:00"
         },
         {
-          "name": "Creative Project",
+          "name": "Office Work",
           "start": "09:00",
           "end": "13:00"
         },
         {
-          "name": "Homework",
+          "name": "Sleep",
           "start": "13:00",
-          "end": "14:00"
-        },
-        {
-          "name": "Creative Project",
-          "start": "14:00",
-          "end": "18:00"
-        },
-        {
-          "name": "Homework",
-          "start": "18:00",
-          "end": "20:00"
+          "end": "16:00"
         },
         {
           "name": "Office Work",
+          "start": "16:00",
+          "end": "19:00"
+        },
+        {
+          "name": "Chores",
+          "start": "19:00",
+          "end": "20:00"
+        },
+        {
+          "name": "Outing with friends",
           "start": "20:00",
+          "end": "23:00"
+        },
+        {
+          "name": "Chores",
+          "start": "23:00",
           "end": "00:00"
         }
       ]
@@ -319,92 +324,12 @@
           "end": "03:00"
         },
         {
-          "name": "Stretching",
-          "start": "03:00",
-          "end": "04:00"
-        },
-        {
-          "name": "Studying",
-          "start": "04:00",
-          "end": "05:00"
-        },
-        {
           "name": "Creative Project",
-          "start": "05:00",
-          "end": "06:00"
+          "start": "03:00",
+          "end": "07:00"
         },
         {
           "name": "Gym Workout",
-          "start": "06:00",
-          "end": "07:00"
-        },
-        {
-          "name": "Showering",
-          "start": "07:00",
-          "end": "08:00"
-        },
-        {
-          "name": "Office Work",
-          "start": "08:00",
-          "end": "11:00"
-        },
-        {
-          "name": "Chores",
-          "start": "11:00",
-          "end": "12:00"
-        },
-        {
-          "name": "Office Work",
-          "start": "12:00",
-          "end": "15:00"
-        },
-        {
-          "name": "Chores",
-          "start": "15:00",
-          "end": "16:00"
-        },
-        {
-          "name": "Office Work",
-          "start": "16:00",
-          "end": "19:00"
-        },
-        {
-          "name": "Chores",
-          "start": "19:00",
-          "end": "20:00"
-        },
-        {
-          "name": "Office Work",
-          "start": "20:00",
-          "end": "23:00"
-        },
-        {
-          "name": "Chores",
-          "start": "23:00",
-          "end": "00:00"
-        }
-      ]
-    },
-    {
-      "day": "Saturday",
-      "tasks": [
-        {
-          "name": "Office Work",
-          "start": "00:00",
-          "end": "03:00"
-        },
-        {
-          "name": "Chores",
-          "start": "03:00",
-          "end": "04:00"
-        },
-        {
-          "name": "Office Work",
-          "start": "04:00",
-          "end": "07:00"
-        },
-        {
-          "name": "Lunch",
           "start": "07:00",
           "end": "08:00"
         },
@@ -421,31 +346,101 @@
         {
           "name": "Office Work",
           "start": "10:00",
-          "end": "13:00"
-        },
-        {
-          "name": "Chores",
-          "start": "13:00",
           "end": "14:00"
         },
         {
-          "name": "Office Work",
+          "name": "Chores",
           "start": "14:00",
-          "end": "17:00"
+          "end": "15:00"
         },
         {
-          "name": "Dinner",
-          "start": "17:00",
-          "end": "19:00"
+          "name": "Office Work",
+          "start": "15:00",
+          "end": "18:00"
+        },
+        {
+          "name": "Sleep",
+          "start": "18:00",
+          "end": "21:00"
+        },
+        {
+          "name": "Walking the dog",
+          "start": "21:00",
+          "end": "22:00"
         },
         {
           "name": "Creative Project",
-          "start": "19:00",
-          "end": "23:00"
+          "start": "22:00",
+          "end": "00:00"
+        }
+      ]
+    },
+    {
+      "day": "Saturday",
+      "tasks": [
+        {
+          "name": "Creative Project",
+          "start": "00:00",
+          "end": "02:00"
         },
         {
-          "name": "Studying",
-          "start": "23:00",
+          "name": "Stretching",
+          "start": "02:00",
+          "end": "03:00"
+        },
+        {
+          "name": "Creative Project",
+          "start": "03:00",
+          "end": "06:00"
+        },
+        {
+          "name": "Exam Review",
+          "start": "06:00",
+          "end": "07:00"
+        },
+        {
+          "name": "Showering",
+          "start": "07:00",
+          "end": "08:00"
+        },
+        {
+          "name": "Office Work",
+          "start": "08:00",
+          "end": "11:00"
+        },
+        {
+          "name": "Lunch",
+          "start": "11:00",
+          "end": "12:00"
+        },
+        {
+          "name": "Creative Project",
+          "start": "12:00",
+          "end": "15:00"
+        },
+        {
+          "name": "Office Work",
+          "start": "15:00",
+          "end": "18:00"
+        },
+        {
+          "name": "Dinner",
+          "start": "18:00",
+          "end": "20:00"
+        },
+        {
+          "name": "Walking the dog",
+          "start": "20:00",
+          "end": "21:00"
+        },
+        {
+          "name": "Exam Review",
+          "start": "21:00",
+          "end": "22:00"
+        },
+        {
+          "name": "Reading a Book",
+          "start": "22:00",
           "end": "00:00"
         }
       ]
@@ -454,58 +449,48 @@
       "day": "Sunday",
       "tasks": [
         {
-          "name": "Stretching",
+          "name": "Creative Project",
           "start": "00:00",
-          "end": "01:00"
+          "end": "04:00"
         },
         {
-          "name": "Lunch",
-          "start": "01:00",
-          "end": "02:00"
-        },
-        {
-          "name": "Studying",
-          "start": "02:00",
-          "end": "03:00"
-        },
-        {
-          "name": "Dinner",
-          "start": "03:00",
+          "name": "Stretching",
+          "start": "04:00",
           "end": "05:00"
         },
         {
-          "name": "Office Work",
+          "name": "Creative Project",
           "start": "05:00",
-          "end": "08:00"
-        },
-        {
-          "name": "Showering",
-          "start": "08:00",
           "end": "09:00"
         },
         {
-          "name": "Creative Project",
+          "name": "Office Work",
           "start": "09:00",
+          "end": "12:00"
+        },
+        {
+          "name": "Lunch",
+          "start": "12:00",
           "end": "13:00"
         },
         {
-          "name": "Studying",
+          "name": "Dinner",
           "start": "13:00",
-          "end": "14:00"
-        },
-        {
-          "name": "Creative Project",
-          "start": "14:00",
-          "end": "18:00"
+          "end": "15:00"
         },
         {
           "name": "Office Work",
-          "start": "18:00",
-          "end": "22:00"
+          "start": "15:00",
+          "end": "18:00"
         },
         {
-          "name": "Homework",
-          "start": "22:00",
+          "name": "Sleep",
+          "start": "18:00",
+          "end": "21:00"
+        },
+        {
+          "name": "Outing with friends",
+          "start": "21:00",
           "end": "00:00"
         }
       ]
