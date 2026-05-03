@@ -25,7 +25,7 @@
         { "name": "Office Work", "start": "14:00", "end": "18:00" },
         { "name": "Dinner", "start": "18:00", "end": "19:00" },
         { "name": "Homework", "start": "19:00", "end": "21:00" },
-        { "name": "Reading a book", "start": "21:00", "end": "23:00" }
+        { "name": "Reading a Book", "start": "21:00", "end": "23:00" }
       ]
     },
     {
@@ -81,7 +81,7 @@
         { "name": "Homework", "start": "14:00", "end": "17:00" },
         { "name": "Walking the dog", "start": "17:00", "end": "18:00" },
         { "name": "Dinner", "start": "18:00", "end": "19:00" },
-        { "name": "Reading a book", "start": "20:00", "end": "23:00" }
+        { "name": "Reading a Book", "start": "20:00", "end": "23:00" }
       ]
     },
     {
@@ -95,7 +95,7 @@
         { "name": "Studying", "start": "13:00", "end": "17:00" },
         { "name": "Showering", "start": "17:00", "end": "18:00" },
         { "name": "Dinner", "start": "18:00", "end": "19:00" },
-        { "name": "Reading a book", "start": "20:00", "end": "23:00" }
+        { "name": "Reading a Book", "start": "20:00", "end": "23:00" }
       ]
     }
   ]

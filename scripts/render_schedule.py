@@ -133,7 +133,7 @@ def task_color(name: str) -> str:
         "Showering": "#0284c7",
         "Chores": "#64748b",
         "Outing with friends": "#dc2626",
-        "Reading a book": "#0f766e",
+        "Reading a Book": "#0f766e",
     }
     return palette.get(name, "#475569")
 
