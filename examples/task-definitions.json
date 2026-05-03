@@ -22,7 +22,7 @@
       "deadline": "Friday 23:00",
       "ideal_schedule_time": null,
       "energy_demand": 8,
-      "base_utility": 10
+      "base_utility": 12
     },
     {
       "name": "Exam Review",
@@ -48,7 +48,7 @@
       "deadline": null,
       "ideal_schedule_time": "07:00-18:00",
       "energy_demand": 7,
-      "base_utility": 10
+      "base_utility": 15
     },
     {
       "name": "Professional Development",

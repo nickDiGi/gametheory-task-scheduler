@@ -15,6 +15,7 @@ DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sun
 HOURS_PER_DAY = 24
 DEFAULT_HORIZON_HOURS = len(DAYS) * HOURS_PER_DAY
 WEEKLY_MINIMUM_PENALTY = 6000.0
+DAILY_MINIMUM_PENALTY = 6000.0
 
 State: TypeAlias = tuple[int, int, int, int, int, tuple[int, ...], tuple[int, ...]]
 
@@ -30,6 +31,7 @@ class TaskDefinition:
     ideal_schedule_window: tuple[int, int] | None
     energy_demand: int
     base_utility: int
+    min_daily_hours: int
     max_daily_hours: int | None
     min_weekly_hours: int
     max_weekly_hours: int | None
@@ -49,6 +51,8 @@ class DebugHour:
     task_index: int
     utility: float
     weekly_minimum_reward: float
+    daily_minimum_reward: float
+    daily_minimum_debt: float
     cumulative_utility: float
     starting_energy: int
     ending_energy: int
@@ -117,6 +121,7 @@ def load_task_definitions(path: Path) -> list[TaskDefinition]:
             ideal_schedule_time = raw_task.get("ideal_schedule_time")
             energy_demand = raw_task.get("energy_demand")
             base_utility = raw_task.get("base_utility")
+            min_daily_hours = raw_task.get("min_daily_hours")
             max_daily_hours = raw_task.get("max_daily_hours")
             min_weekly_hours = raw_task.get("min_weekly_hours")
             max_weekly_hours = raw_task.get("max_weekly_hours")
@@ -131,12 +136,18 @@ def load_task_definitions(path: Path) -> list[TaskDefinition]:
                 raise ValueError(f"{name}: deadline must be null or a string like 'Friday 17:00'")
             if ideal_schedule_time is not None and not isinstance(ideal_schedule_time, str):
                 raise ValueError(f"{name}: ideal_schedule_time must be null or a string like '18:00'")
-            if not isinstance(energy_demand, int) or energy_demand < 0:
-                raise ValueError(f"{name}: energy_demand must be an integer >= 0")
-            if not isinstance(base_utility, int) or not 0 <= base_utility <= 10:
-                raise ValueError(f"{name}: base_utility must be an integer from 0 to 10")
+            if not isinstance(energy_demand, int) or not 0 <= energy_demand <= 20:
+                raise ValueError(f"{name}: energy_demand must be an integer from 0 to 20")
+            if not isinstance(base_utility, int) or not 0 <= base_utility <= 20:
+                raise ValueError(f"{name}: base_utility must be an integer from 0 to 20")
+            if min_daily_hours is None:
+                min_daily_hours = 0
+            if not isinstance(min_daily_hours, int) or min_daily_hours < 0:
+                raise ValueError(f"{name}: min_daily_hours must be null or an integer >= 0")
             if max_daily_hours is not None and (not isinstance(max_daily_hours, int) or max_daily_hours < 0):
                 raise ValueError(f"{name}: max_daily_hours must be null or an integer >= 0")
+            if max_daily_hours is not None and min_daily_hours > max_daily_hours:
+                raise ValueError(f"{name}: min_daily_hours cannot exceed max_daily_hours")
             if min_weekly_hours is None:
                 min_weekly_hours = 0
             if not isinstance(min_weekly_hours, int) or min_weekly_hours < 0:
@@ -147,7 +158,7 @@ def load_task_definitions(path: Path) -> list[TaskDefinition]:
                 raise ValueError(f"{name}: min_weekly_hours cannot exceed max_weekly_hours")
 
             weekly_count_cap = max(min_weekly_hours, max_weekly_hours or 0)
-            daily_count_cap = max_daily_hours or 0
+            daily_count_cap = max(min_daily_hours, max_daily_hours or 0)
 
             tasks.append(
                 TaskDefinition(
@@ -160,6 +171,7 @@ def load_task_definitions(path: Path) -> list[TaskDefinition]:
                     ideal_schedule_window=parse_optional_window(ideal_schedule_time),
                     energy_demand=energy_demand,
                     base_utility=base_utility,
+                    min_daily_hours=min_daily_hours,
                     max_daily_hours=max_daily_hours,
                     min_weekly_hours=min_weekly_hours,
                     max_weekly_hours=max_weekly_hours,
@@ -320,13 +332,17 @@ def is_inside_ideal_window(task: TaskDefinition, hour: int) -> bool:
 def transition(
     state: State,
     task: TaskDefinition,
+    tasks: list[TaskDefinition],
     hour: int,
     horizon_hours: int,
     max_energy: int,
-) -> tuple[State, float] | None:
+) -> tuple[State, float, float, float, float] | None:
     energy, last_task_index, streak, locked_task_index, locked_remaining, weekly_counts, daily_counts = state
+    daily_minimum_debt = 0.0
     if hour % HOURS_PER_DAY == 0:
         daily_counts = tuple(0 for _ in daily_counts)
+        if hour > 0:
+            daily_minimum_debt = daily_minimum_penalty(tasks, daily_counts)
 
     if locked_remaining > 0 and task.index != locked_task_index:
         return None
@@ -371,6 +387,8 @@ def transition(
 
     next_weekly_counts = increment_weekly_count(weekly_counts, task)
     next_daily_counts = increment_daily_count(daily_counts, task)
+    weekly_reward = weekly_minimum_reward(weekly_counts[task.index], next_weekly_counts[task.index], task)
+    daily_reward = daily_minimum_reward(daily_counts[task.index], next_daily_counts[task.index], task)
     next_state = (
         next_energy,
         task.index,
@@ -380,7 +398,7 @@ def transition(
         next_weekly_counts,
         next_daily_counts,
     )
-    return next_state, utility
+    return next_state, utility, weekly_reward, daily_reward, daily_minimum_debt
 
 
 def increment_weekly_count(counts: tuple[int, ...], task: TaskDefinition) -> tuple[int, ...]:
@@ -392,12 +410,24 @@ def increment_weekly_count(counts: tuple[int, ...], task: TaskDefinition) -> tup
     return tuple(next_counts)
 
 
-def weekly_minimum_reward(previous_count: int, next_count: int, task: TaskDefinition) -> float:
-    if task.min_weekly_hours == 0:
+def minimum_progress_reward(previous_count: int, next_count: int, minimum_hours: int, penalty: float) -> float:
+    if minimum_hours == 0 or next_count <= previous_count:
         return 0.0
-    if previous_count < task.min_weekly_hours <= next_count:
-        return WEEKLY_MINIMUM_PENALTY
-    return 0.0
+
+    previous_progress = min(previous_count, minimum_hours)
+    next_progress = min(next_count, minimum_hours)
+    if next_progress <= previous_progress:
+        return 0.0
+
+    return (next_progress - previous_progress) * (penalty / minimum_hours)
+
+
+def weekly_minimum_reward(previous_count: int, next_count: int, task: TaskDefinition) -> float:
+    return minimum_progress_reward(previous_count, next_count, task.min_weekly_hours, WEEKLY_MINIMUM_PENALTY)
+
+
+def daily_minimum_reward(previous_count: int, next_count: int, task: TaskDefinition) -> float:
+    return minimum_progress_reward(previous_count, next_count, task.min_daily_hours, DAILY_MINIMUM_PENALTY)
 
 
 def increment_daily_count(counts: tuple[int, ...], task: TaskDefinition) -> tuple[int, ...]:
@@ -435,7 +465,10 @@ def optimize_schedule(
         initial_weekly_counts,
         initial_daily_counts,
     )
-    scores: dict[State, float] = {initial_state: weekly_minimum_penalty(tasks, initial_weekly_counts)}
+    scores: dict[State, float] = {
+        initial_state: weekly_minimum_penalty(tasks, initial_weekly_counts)
+        + daily_minimum_penalty(tasks, initial_daily_counts)
+    }
     backpointers: list[dict[State, Step]] = []
 
     for hour in range(horizon_hours):
@@ -444,13 +477,12 @@ def optimize_schedule(
 
         for state, score in scores.items():
             for task in tasks:
-                result = transition(state, task, hour, horizon_hours, max_energy)
+                result = transition(state, task, tasks, hour, horizon_hours, max_energy)
                 if result is None:
                     continue
 
-                next_state, utility = result
-                reward = weekly_minimum_reward(state[5][task.index], next_state[5][task.index], task)
-                next_score = score + utility + reward
+                next_state, utility, weekly_reward, daily_reward, daily_debt = result
+                next_score = score + utility + weekly_reward + daily_reward + daily_debt
                 if next_score > next_scores.get(next_state, float("-inf")):
                     next_scores[next_state] = next_score
                     next_backpointers[next_state] = Step(previous=state, task_index=task.index)
@@ -489,6 +521,14 @@ def weekly_minimum_penalty(tasks: list[TaskDefinition], counts: tuple[int, ...])
     return penalty
 
 
+def daily_minimum_penalty(tasks: list[TaskDefinition], counts: tuple[int, ...]) -> float:
+    penalty = 0.0
+    for task in tasks:
+        if counts[task.index] < task.min_daily_hours:
+            penalty -= DAILY_MINIMUM_PENALTY
+    return penalty
+
+
 def replay_schedule(
     task_indices: list[int],
     tasks: list[TaskDefinition],
@@ -507,23 +547,27 @@ def replay_schedule(
         initial_daily_counts,
     )
     debug_hours: list[DebugHour] = []
-    cumulative_utility = weekly_minimum_penalty(tasks, initial_weekly_counts)
+    cumulative_utility = (
+        weekly_minimum_penalty(tasks, initial_weekly_counts)
+        + daily_minimum_penalty(tasks, initial_daily_counts)
+    )
 
     for hour, task_index in enumerate(task_indices):
         starting_energy = state[0]
-        result = transition(state, tasks[task_index], hour, len(task_indices), max_energy)
+        result = transition(state, tasks[task_index], tasks, hour, len(task_indices), max_energy)
         if result is None:
             raise ValueError(f"Schedule cannot transition into {tasks[task_index].name} at hour {hour}")
 
-        next_state, utility = result
-        reward = weekly_minimum_reward(state[5][tasks[task_index].index], next_state[5][tasks[task_index].index], tasks[task_index])
-        cumulative_utility += utility + reward
+        next_state, utility, weekly_reward, daily_reward, daily_debt = result
+        cumulative_utility += utility + weekly_reward + daily_reward + daily_debt
         debug_hours.append(
             DebugHour(
                 absolute_hour=hour,
                 task_index=task_index,
                 utility=utility,
-                weekly_minimum_reward=reward,
+                weekly_minimum_reward=weekly_reward,
+                daily_minimum_reward=daily_reward,
+                daily_minimum_debt=daily_debt,
                 cumulative_utility=cumulative_utility,
                 starting_energy=starting_energy,
                 ending_energy=next_state[0],
@@ -559,20 +603,30 @@ def write_debug_log(
         first = debug_hours[block_start]
         last = debug_hours[block_end - 1]
         block_utility = sum(hour.utility for hour in debug_hours[block_start:block_end])
-        block_reward = sum(hour.weekly_minimum_reward for hour in debug_hours[block_start:block_end])
+        block_weekly_reward = sum(hour.weekly_minimum_reward for hour in debug_hours[block_start:block_end])
+        block_daily_reward = sum(hour.daily_minimum_reward for hour in debug_hours[block_start:block_end])
+        block_daily_debt = sum(hour.daily_minimum_debt for hour in debug_hours[block_start:block_end])
         task = tasks[block_task_index]
         day = DAYS[first.absolute_hour // HOURS_PER_DAY]
         lines.append(
             f"{day} {format_hour(first.absolute_hour)}-{format_hour(last.absolute_hour + 1)} | "
             f"{task.name} | energy {first.starting_energy}->{last.ending_energy} | "
-            f"block utility {block_utility:.2f} | weekly-min reward {block_reward:.2f} | "
+            f"block utility {block_utility:.2f} | weekly-min reward {block_weekly_reward:.2f} | "
+            f"daily-min reward {block_daily_reward:.2f} | daily-min debt {block_daily_debt:.2f} | "
             f"cumulative utility {last.cumulative_utility:.2f}"
         )
 
         for hour in debug_hours[block_start:block_end]:
-            reward_text = ""
+            reward_parts = []
             if hour.weekly_minimum_reward:
-                reward_text = f" | weekly-min reward {hour.weekly_minimum_reward:.2f}"
+                reward_parts.append(f"weekly-min reward {hour.weekly_minimum_reward:.2f}")
+            if hour.daily_minimum_reward:
+                reward_parts.append(f"daily-min reward {hour.daily_minimum_reward:.2f}")
+            if hour.daily_minimum_debt:
+                reward_parts.append(f"daily-min debt {hour.daily_minimum_debt:.2f}")
+            reward_text = ""
+            if reward_parts:
+                reward_text = " | " + " | ".join(reward_parts)
             lines.append(
                 f"  {format_hour(hour.absolute_hour)} | energy {hour.starting_energy}->{hour.ending_energy} | "
                 f"hour utility {hour.utility:.2f}{reward_text} | cumulative {hour.cumulative_utility:.2f}"
@@ -588,6 +642,22 @@ def write_debug_log(
     ]
     if misses:
         lines.extend(misses)
+    else:
+        lines.append("none")
+
+    lines.extend(["", "Daily minimum misses:"])
+    daily_misses = []
+    for day_index, day in enumerate(DAYS):
+        day_hours = [0 for _ in tasks]
+        day_start = day_index * HOURS_PER_DAY
+        day_end = day_start + HOURS_PER_DAY
+        for hour in debug_hours[day_start:day_end]:
+            day_hours[hour.task_index] += 1
+        for task in tasks:
+            if day_hours[task.index] < task.min_daily_hours:
+                daily_misses.append(f"{day} {task.name}: {day_hours[task.index]}/{task.min_daily_hours} hour(s)")
+    if daily_misses:
+        lines.extend(daily_misses)
     else:
         lines.append("none")
 
