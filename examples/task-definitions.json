@@ -3,58 +3,70 @@
     {
       "name": "Studying",
       "min_duration": 1,
-      "max_duration": 4,
+      "max_duration": 3,
+      "max_weekly_hours": 10,
+      "min_weekly_hours": 3,
       "deadline": null,
       "ideal_schedule_time": "19:00",
-      "energy_demand": 6,
-      "base_utility": 8
+      "energy_demand": 8,
+      "base_utility": 6
     },
     {
       "name": "Homework",
       "min_duration": 1,
-      "max_duration": 3,
+      "max_duration": 6,
+      "max_weekly_hours": 15,
+      "min_weekly_hours": 15,
       "deadline": "Friday 23:00",
       "ideal_schedule_time": "20:00",
-      "energy_demand": 7,
-      "base_utility": 9
+      "energy_demand": 10,
+      "base_utility": 10
     },
     {
       "name": "Exam Review",
-      "min_duration": 2,
-      "max_duration": 5,
+      "min_duration": 1,
+      "max_duration": 3,
+      "max_weekly_hours": 6,
+      "min_weekly_hours": 3,
       "deadline": "Sunday 22:00",
       "ideal_schedule_time": "10:00",
       "energy_demand": 8,
-      "base_utility": 10
+      "base_utility": 8
     }
   ],
   "career": [
     {
       "name": "Office Work",
-      "min_duration": 8,
+      "min_duration": 3,
       "max_duration": 12,
+      "max_weekly_hours": 50,
+      "min_weekly_hours": 40,
       "deadline": null,
       "ideal_schedule_time": "09:00",
-      "energy_demand": 7,
-      "base_utility": 9
+      "energy_demand": 8,
+      "base_utility": 10
     },
     {
       "name": "Professional Development",
       "min_duration": 1,
       "max_duration": 3,
+      "max_weekly_hours": 4,
+      "min_weekly_hours": null,
       "deadline": null,
       "ideal_schedule_time": "15:00",
       "energy_demand": 6,
-      "base_utility": 7
+      "base_utility": 4
     },
     {
       "name": "Job Applications",
       "min_duration": 1,
       "max_duration": 2,
+      "max_weekly_hours": 2,
+      "min_weekly_hours": null,
       "deadline": "Thursday 17:00",
       "ideal_schedule_time": "11:00",
       "energy_demand": 6,
-      "base_utility": 8
+      "base_utility": 2
     }
   ],
   "chores": [
@@ -62,57 +74,69 @@
       "name": "Chores",
       "min_duration": 1,
       "max_duration": 1,
+      "max_weekly_hours": 10,
+      "min_weekly_hours": 2,
       "deadline": null,
       "ideal_schedule_time": "17:00",
       "energy_demand": 4,
-      "base_utility": 6
+      "base_utility": 5
     },
     {
       "name": "Grocery Shopping",
       "min_duration": 1,
       "max_duration": 2,
+      "max_weekly_hours": 2,
+      "min_weekly_hours": 1,
       "deadline": "Saturday 18:00",
       "ideal_schedule_time": "10:00",
       "energy_demand": 4,
-      "base_utility": 7
+      "base_utility": 8
     },
     {
       "name": "Meal Prep",
       "min_duration": 2,
       "max_duration": 3,
+      "max_weekly_hours": 2,
+      "min_weekly_hours": null,
       "deadline": "Sunday 20:00",
       "ideal_schedule_time": "14:00",
       "energy_demand": 5,
-      "base_utility": 8
+      "base_utility": 6
     }
   ],
   "social": [
     {
       "name": "Outing with friends",
-      "min_duration": 2,
-      "max_duration": 5,
+      "min_duration": 3,
+      "max_duration": 6,
+      "max_weekly_hours": 20,
+      "min_weekly_hours": null,
       "deadline": null,
       "ideal_schedule_time": "19:00",
       "energy_demand": 5,
-      "base_utility": 8
+      "base_utility": 6
     },
     {
       "name": "Family Call",
       "min_duration": 1,
       "max_duration": 1,
+      "max_weekly_hours": 2,
+      "min_weekly_hours": null,
       "deadline": null,
       "ideal_schedule_time": "18:00",
       "energy_demand": 3,
-      "base_utility": 7
+      "base_utility": 8
     },
     {
       "name": "Club Meeting",
       "min_duration": 1,
-      "max_duration": 2,
+      "max_duration": 3,
+      "max_weekly_hours": 3,
+      "min_weekly_hours": null,
       "deadline": "Wednesday 19:00",
       "ideal_schedule_time": "18:00",
-      "energy_demand": 5,
-      "base_utility": 6
+      "energy_demand": 7,
+      "base_utility": 2
     }
   ],
   "hobbies": [
@@ -120,28 +144,34 @@
       "name": "Reading a Book",
       "min_duration": 1,
       "max_duration": null,
+      "max_weekly_hours": null,
+      "min_weekly_hours": null,
       "deadline": null,
       "ideal_schedule_time": null,
       "energy_demand": 3,
-      "base_utility": 6
+      "base_utility": 2
     },
     {
       "name": "Fishing",
       "min_duration": 3,
       "max_duration": null,
+      "max_weekly_hours": 2,
+      "min_weekly_hours": null,
       "deadline": null,
       "ideal_schedule_time": null,
-      "energy_demand": 5,
-      "base_utility": 7
+      "energy_demand": 3,
+      "base_utility": 3
     },
     {
       "name": "Creative Project",
       "min_duration": 1,
       "max_duration": 4,
       "deadline": null,
+      "max_weekly_hours": null,
+      "min_weekly_hours": null,
       "ideal_schedule_time": "16:00",
-      "energy_demand": 5,
-      "base_utility": 8
+      "energy_demand": 4,
+      "base_utility": 4
     }
   ],
   "health": [
@@ -150,8 +180,10 @@
       "min_duration": 1,
       "max_duration": 1,
       "deadline": null,
+      "max_weekly_hours": 5,
+      "min_weekly_hours": null,
       "ideal_schedule_time": "18:00",
-      "energy_demand": 7,
+      "energy_demand": 8,
       "base_utility": 8
     },
     {
@@ -159,8 +191,10 @@
       "min_duration": 1,
       "max_duration": 1,
       "deadline": null,
+      "max_weekly_hours": 7,
+      "min_weekly_hours": null,
       "ideal_schedule_time": null,
-      "energy_demand": 4,
+      "energy_demand": 5,
       "base_utility": 6
     },
     {
@@ -168,18 +202,22 @@
       "min_duration": 2,
       "max_duration": 4,
       "deadline": null,
+      "max_weekly_hours": 7,
+      "min_weekly_hours": null,
       "ideal_schedule_time": "09:00",
       "energy_demand": 7,
-      "base_utility": 10
+      "base_utility": 4
     },
     {
       "name": "Walking the dog",
       "min_duration": 1,
       "max_duration": 1,
       "deadline": null,
+      "max_weekly_hours": 7,
+      "min_weekly_hours": null,
       "ideal_schedule_time": "08:00",
-      "energy_demand": 3,
-      "base_utility": 7
+      "energy_demand": 4,
+      "base_utility": 2
     }
   ],
   "rest": [
@@ -187,37 +225,45 @@
       "name": "Sleep",
       "min_duration": 6,
       "max_duration": 8,
+      "max_weekly_hours": 56,
+      "min_weekly_hours": 42,
       "deadline": null,
       "ideal_schedule_time": "22:00",
       "energy_demand": 0,
-      "base_utility": 10
+      "base_utility": 0
     },
     {
       "name": "Lunch",
       "min_duration": 1,
       "max_duration": 1,
+      "max_weekly_hours": 7,
+      "min_weekly_hours": null,
       "deadline": null,
       "ideal_schedule_time": "12:00",
       "energy_demand": 1,
-      "base_utility": 5
+      "base_utility": 2
     },
     {
       "name": "Dinner",
       "min_duration": 1,
       "max_duration": 2,
+      "max_weekly_hours": 14,
+      "min_weekly_hours": 7,
       "deadline": null,
       "ideal_schedule_time": "18:00",
       "energy_demand": 3,
-      "base_utility": 6
+      "base_utility": 4
     },
     {
       "name": "Showering",
       "min_duration": 1,
       "max_duration": 1,
+      "max_weekly_hours": 7,
+      "min_weekly_hours": 3,
       "deadline": null,
       "ideal_schedule_time": "07:00",
-      "energy_demand": 2,
-      "base_utility": 5
+      "energy_demand": 1,
+      "base_utility": 4
     }
   ]
 }

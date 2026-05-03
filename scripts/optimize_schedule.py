@@ -15,7 +15,7 @@ DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sun
 HOURS_PER_DAY = 24
 DEFAULT_HORIZON_HOURS = len(DAYS) * HOURS_PER_DAY
 
-State: TypeAlias = tuple[int, int, int, int, int]
+State: TypeAlias = tuple[int, int, int, int, int, tuple[int, ...]]
 
 
 @dataclass(frozen=True)
@@ -29,6 +29,9 @@ class TaskDefinition:
     ideal_schedule_hour: int | None
     energy_demand: int
     base_utility: int
+    min_weekly_hours: int
+    max_weekly_hours: int | None
+    count_cap: int
 
 
 @dataclass(frozen=True)
@@ -95,6 +98,8 @@ def load_task_definitions(path: Path) -> list[TaskDefinition]:
             ideal_schedule_time = raw_task.get("ideal_schedule_time")
             energy_demand = raw_task.get("energy_demand")
             base_utility = raw_task.get("base_utility")
+            min_weekly_hours = raw_task.get("min_weekly_hours")
+            max_weekly_hours = raw_task.get("max_weekly_hours")
 
             if not isinstance(name, str):
                 raise ValueError(f"Domain {domain!r} contains a task without a string name")
@@ -108,8 +113,18 @@ def load_task_definitions(path: Path) -> list[TaskDefinition]:
                 raise ValueError(f"{name}: ideal_schedule_time must be null or a string like '18:00'")
             if not isinstance(energy_demand, int) or energy_demand < 0:
                 raise ValueError(f"{name}: energy_demand must be an integer >= 0")
-            if not isinstance(base_utility, int) or not 1 <= base_utility <= 10:
-                raise ValueError(f"{name}: base_utility must be an integer from 1 to 10")
+            if not isinstance(base_utility, int) or not 0 <= base_utility <= 10:
+                raise ValueError(f"{name}: base_utility must be an integer from 0 to 10")
+            if min_weekly_hours is None:
+                min_weekly_hours = 0
+            if not isinstance(min_weekly_hours, int) or min_weekly_hours < 0:
+                raise ValueError(f"{name}: min_weekly_hours must be null or an integer >= 0")
+            if max_weekly_hours is not None and (not isinstance(max_weekly_hours, int) or max_weekly_hours < 0):
+                raise ValueError(f"{name}: max_weekly_hours must be null or an integer >= 0")
+            if max_weekly_hours is not None and min_weekly_hours > max_weekly_hours:
+                raise ValueError(f"{name}: min_weekly_hours cannot exceed max_weekly_hours")
+
+            count_cap = max(min_weekly_hours, max_weekly_hours or 0)
 
             tasks.append(
                 TaskDefinition(
@@ -122,6 +137,9 @@ def load_task_definitions(path: Path) -> list[TaskDefinition]:
                     ideal_schedule_hour=parse_optional_hour(ideal_schedule_time),
                     energy_demand=energy_demand,
                     base_utility=base_utility,
+                    min_weekly_hours=min_weekly_hours,
+                    max_weekly_hours=max_weekly_hours,
+                    count_cap=count_cap,
                 )
             )
 
@@ -151,7 +169,7 @@ def utility_and_energy(task: TaskDefinition, hour: int, energy: int, consecutive
     energy_ratio = ratio(energy, task.energy_demand)
     fatigue_modifier = 1.0
     energy_modifier = 1.0
-    next_energy = energy
+    next_energy = energy - task.energy_demand
 
     if task.domain == "career":
         fatigue_modifier = max(0.0, 1.0 - 0.1 * (consecutive_duration - 1))
@@ -199,10 +217,12 @@ def transition(
     horizon_hours: int,
     max_energy: int,
 ) -> tuple[State, float] | None:
-    energy, last_task_index, streak, locked_task_index, locked_remaining = state
+    energy, last_task_index, streak, locked_task_index, locked_remaining, counts = state
 
     if locked_remaining > 0 and task.index != locked_task_index:
         return None
+
+    current_weekly_count = counts[task.index]
 
     if task.index == last_task_index:
         consecutive_duration = streak + 1
@@ -217,6 +237,8 @@ def transition(
         return None
 
     utility, next_energy = utility_and_energy(task, hour, energy, consecutive_duration, max_energy)
+    if task.max_weekly_hours is not None and current_weekly_count >= task.max_weekly_hours:
+        utility = 0.0
 
     if locked_remaining > 0:
         next_locked_task_index = locked_task_index
@@ -231,14 +253,25 @@ def transition(
     if next_locked_remaining == 0:
         next_locked_task_index = -1
 
+    next_counts = increment_count(counts, task)
     next_state = (
         next_energy,
         task.index,
         capped_streak(task, consecutive_duration, horizon_hours),
         next_locked_task_index,
         next_locked_remaining,
+        next_counts,
     )
     return next_state, utility
+
+
+def increment_count(counts: tuple[int, ...], task: TaskDefinition) -> tuple[int, ...]:
+    if task.count_cap == 0 or counts[task.index] >= task.count_cap:
+        return counts
+
+    next_counts = list(counts)
+    next_counts[task.index] += 1
+    return tuple(next_counts)
 
 
 def capped_streak(task: TaskDefinition, streak: int, horizon_hours: int) -> int:
@@ -254,8 +287,10 @@ def optimize_schedule(
     horizon_hours: int,
     initial_energy: int,
     max_energy: int,
+    state_limit: int | None,
 ) -> tuple[list[int], float]:
-    initial_state: State = (bounded_energy(initial_energy, max_energy), -1, 0, -1, 0)
+    initial_counts = tuple(0 for _ in tasks)
+    initial_state: State = (bounded_energy(initial_energy, max_energy), -1, 0, -1, 0, initial_counts)
     scores: dict[State, float] = {initial_state: 0.0}
     backpointers: list[dict[State, Step]] = []
 
@@ -278,10 +313,22 @@ def optimize_schedule(
         if not next_scores:
             raise RuntimeError(f"No feasible schedule states remain at hour {hour}")
 
+        if state_limit is not None and len(next_scores) > state_limit:
+            keep_states = {
+                state
+                for state, _score in sorted(next_scores.items(), key=lambda item: item[1], reverse=True)[:state_limit]
+            }
+            next_scores = {state: score for state, score in next_scores.items() if state in keep_states}
+            next_backpointers = {state: step for state, step in next_backpointers.items() if state in keep_states}
+
         scores = next_scores
         backpointers.append(next_backpointers)
 
-    best_state, best_score = max(scores.items(), key=lambda item: item[1])
+    best_state, best_score = max(
+        scores.items(),
+        key=lambda item: item[1] + weekly_minimum_penalty(tasks, item[0][-1]),
+    )
+    best_score += weekly_minimum_penalty(tasks, best_state[-1])
     task_indices: list[int] = []
     current_state = best_state
     for hour in range(horizon_hours - 1, -1, -1):
@@ -291,6 +338,14 @@ def optimize_schedule(
 
     task_indices.reverse()
     return task_indices, best_score
+
+
+def weekly_minimum_penalty(tasks: list[TaskDefinition], counts: tuple[int, ...]) -> float:
+    penalty = 0.0
+    for task in tasks:
+        if counts[task.index] < task.min_weekly_hours:
+            penalty -= 600.0
+    return penalty
 
 
 def format_hour(hour: int) -> str:
@@ -335,15 +390,23 @@ def main() -> None:
         default=Path("optimal-schedule.json"),
         help="Path for the generated schedule JSON file",
     )
-    parser.add_argument("--initial-energy", type=int, default=10, help="Starting energy level")
-    parser.add_argument("--max-energy", type=int, default=30, help="Maximum tracked energy level")
+    parser.add_argument("--initial-energy", type=int, default=40, help="Starting energy level")
+    parser.add_argument("--max-energy", type=int, default=80, help="Maximum tracked energy level")
     parser.add_argument("--hours", type=int, default=DEFAULT_HORIZON_HOURS, help="Number of hours to schedule")
+    parser.add_argument(
+        "--state-limit",
+        type=int,
+        default=5000,
+        help="Maximum DP states retained per hour. Use 0 for exhaustive search.",
+    )
     args = parser.parse_args()
 
     if args.hours < 1 or args.hours > DEFAULT_HORIZON_HOURS:
         raise ValueError(f"--hours must be between 1 and {DEFAULT_HORIZON_HOURS}")
     if args.max_energy < 1:
         raise ValueError("--max-energy must be at least 1")
+    if args.state_limit < 0:
+        raise ValueError("--state-limit must be >= 0")
 
     tasks = load_task_definitions(args.input)
     task_indices, score = optimize_schedule(
@@ -351,6 +414,7 @@ def main() -> None:
         horizon_hours=args.hours,
         initial_energy=args.initial_energy,
         max_energy=args.max_energy,
+        state_limit=args.state_limit or None,
     )
     schedule = build_week_json(task_indices, tasks)
     args.output.write_text(json.dumps(schedule, indent=2) + "\n", encoding="utf-8")
