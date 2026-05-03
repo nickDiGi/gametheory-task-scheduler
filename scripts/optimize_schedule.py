@@ -180,13 +180,13 @@ def utility_and_energy(task: TaskDefinition, hour: int, energy: int, consecutive
     next_energy = energy - task.energy_demand
 
     if task.domain == "career":
-        fatigue_modifier = max(0.0, 1.0 - 0.1 * (consecutive_duration - 1))
+        fatigue_modifier = max(0.0, 1.0 - 0.1 * max(0, consecutive_duration - 3))
         if energy_ratio < 1:
             energy_modifier = 0.5
         elif energy_ratio > 2:
             energy_modifier = 1.5
     elif task.domain == "study":
-        fatigue_modifier = max(0.0, 1.0 - 0.25 * (consecutive_duration - 1))
+        fatigue_modifier = max(0.0, 1.0 - 0.25 * max(0, consecutive_duration - 3))
         if energy_ratio < 1:
             energy_modifier = 0.25
         elif energy_ratio > 2:
@@ -195,7 +195,7 @@ def utility_and_energy(task: TaskDefinition, hour: int, energy: int, consecutive
         if energy_ratio < 1:
             energy_modifier = 0.8
     elif task.domain == "social":
-        fatigue_modifier = max(0.0, 1.0 - 0.1 * (consecutive_duration - 1))
+        fatigue_modifier = max(0.0, 1.0 - 0.1 * max(0, consecutive_duration - 3))
         if energy_ratio < 1:
             energy_modifier = 0.5
         elif energy_ratio > 2:
@@ -204,12 +204,12 @@ def utility_and_energy(task: TaskDefinition, hour: int, energy: int, consecutive
         if energy_ratio < 1:
             energy_modifier = 0.0
         else:
-            next_energy = bounded_energy(energy + 5, max_energy)
+            next_energy = bounded_energy(energy + 3, max_energy)
     elif task.domain == "health":
         if energy_ratio < 1:
             energy_modifier = 0.0
         else:
-            next_energy = bounded_energy(energy + 7, max_energy)
+            next_energy = bounded_energy(energy + 4, max_energy)
     elif task.domain == "rest":
         next_energy = bounded_energy(energy + 10, max_energy)
     else:
@@ -239,6 +239,7 @@ def transition(
         consecutive_duration = streak + 1
     else:
         consecutive_duration = 1
+        energy -= 2
 
     remaining_horizon = horizon_hours - hour
     if task.index != last_task_index and task.min_duration > remaining_horizon:

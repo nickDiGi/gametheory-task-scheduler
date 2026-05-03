@@ -161,7 +161,7 @@
       "min_weekly_hours": null,
       "deadline": null,
       "ideal_schedule_time": null,
-      "energy_demand": 3,
+      "energy_demand": 1,
       "base_utility": 2
     },
     {
@@ -250,7 +250,7 @@
       "deadline": null,
       "ideal_schedule_time": "22:00",
       "energy_demand": 0,
-      "base_utility": 0
+      "base_utility": 1
     },
     {
       "name": "Lunch",
@@ -274,7 +274,7 @@
       "deadline": null,
       "ideal_schedule_time": "18:00",
       "energy_demand": 3,
-      "base_utility": 4
+      "base_utility": 2
     },
     {
       "name": "Showering",
@@ -286,7 +286,7 @@
       "deadline": null,
       "ideal_schedule_time": "07:00",
       "energy_demand": 1,
-      "base_utility": 4
+      "base_utility": 2
     }
   ]
 }
