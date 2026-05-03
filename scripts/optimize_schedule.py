@@ -204,18 +204,26 @@ def utility_and_energy(task: TaskDefinition, hour: int, energy: int, consecutive
         if energy_ratio < 1:
             energy_modifier = 0.0
         else:
-            next_energy = bounded_energy(energy + 3, max_energy)
+            next_energy = bounded_energy(energy + 2, max_energy)
     elif task.domain == "health":
         if energy_ratio < 1:
             energy_modifier = 0.0
         else:
-            next_energy = bounded_energy(energy + 4, max_energy)
+            next_energy = bounded_energy(energy + 2, max_energy)
     elif task.domain == "rest":
         next_energy = bounded_energy(energy + 10, max_energy)
     else:
         raise ValueError(f"Unsupported task domain {task.domain!r}")
 
     return task.base_utility * fatigue_modifier * energy_modifier, next_energy
+
+
+def is_over_hour_cap(task: TaskDefinition, weekly_count: int, daily_count: int) -> bool:
+    if task.max_weekly_hours is not None and weekly_count >= task.max_weekly_hours:
+        return True
+    if task.max_daily_hours is not None and daily_count >= task.max_daily_hours:
+        return True
+    return False
 
 
 def transition(
@@ -248,11 +256,11 @@ def transition(
     if task.max_duration is not None and consecutive_duration > task.max_duration:
         return None
 
-    utility, next_energy = utility_and_energy(task, hour, energy, consecutive_duration, max_energy)
-    if task.max_weekly_hours is not None and current_weekly_count >= task.max_weekly_hours:
+    if is_over_hour_cap(task, current_weekly_count, current_daily_count):
         utility = 0.0
-    if task.max_daily_hours is not None and current_daily_count >= task.max_daily_hours:
-        utility = 0.0
+        next_energy = energy - task.energy_demand
+    else:
+        utility, next_energy = utility_and_energy(task, hour, energy, consecutive_duration, max_energy)
 
     if locked_remaining > 0:
         next_locked_task_index = locked_task_index

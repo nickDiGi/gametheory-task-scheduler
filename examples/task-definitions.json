@@ -161,7 +161,7 @@
       "min_weekly_hours": null,
       "deadline": null,
       "ideal_schedule_time": null,
-      "energy_demand": 1,
+      "energy_demand": 2,
       "base_utility": 2
     },
     {
