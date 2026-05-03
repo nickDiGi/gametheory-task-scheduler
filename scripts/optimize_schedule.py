@@ -231,6 +231,9 @@ def utility_and_energy(task: TaskDefinition, consecutive_duration: int, ideal_ti
     if task.max_duration is not None and consecutive_duration > task.max_duration:
         return 0.0, bounded_energy(energy - task.energy_demand, max_energy)
 
+    if task.domain != "rest" and energy <= 0:
+        return 0.0, bounded_energy(energy - task.energy_demand, max_energy)
+
     energy_ratio = ratio(energy, task.energy_demand)
     fatigue_modifier = 1.0
     energy_modifier = 1.0
@@ -243,8 +246,6 @@ def utility_and_energy(task: TaskDefinition, consecutive_duration: int, ideal_ti
             energy_modifier = 0.5
         elif energy_ratio > 2:
             energy_modifier = 1.5
-        elif energy_ratio == 0:
-            energy_modifier = 0
         if not ideal_time_window:
             time_window_modifier = 0.5
 
@@ -254,14 +255,10 @@ def utility_and_energy(task: TaskDefinition, consecutive_duration: int, ideal_ti
             energy_modifier = 0.25
         elif energy_ratio > 2:
             energy_modifier = 2.0
-        elif energy_ratio == 0:
-            energy_modifier = 0
 
     elif task.domain == "chores":
         if energy_ratio < 1:
             energy_modifier = 0.8
-        elif energy_ratio == 0:
-            energy_modifier = 0
 
     elif task.domain == "social":
         fatigue_modifier = max(0.0, 1.0 - 0.1 * max(0, consecutive_duration - 3))
@@ -269,8 +266,6 @@ def utility_and_energy(task: TaskDefinition, consecutive_duration: int, ideal_ti
             energy_modifier = 0.5
         elif energy_ratio > 2:
             energy_modifier = 1.5
-        elif energy_ratio == 0:
-            energy_modifier = 0
 
         if not ideal_time_window:
             time_window_modifier = 0.25
@@ -278,26 +273,22 @@ def utility_and_energy(task: TaskDefinition, consecutive_duration: int, ideal_ti
     elif task.domain == "hobbies":
         if energy_ratio < 1:
             energy_modifier = 0.5
-        elif energy_ratio == 0:
-            energy_modifier = 0
         else:
-            next_energy = bounded_energy(energy + 2, max_energy)
+            next_energy = bounded_energy(energy + 1, max_energy)
 
     elif task.domain == "health":
         if energy_ratio < 1:
             energy_modifier = 0.25
-        elif energy_ratio == 0:
-            energy_modifier = 0
         else:
-            next_energy = bounded_energy(energy + 2, max_energy)
+            next_energy = bounded_energy(energy + 1, max_energy)
         if not ideal_time_window:
             time_window_modifier = 0.5
 
     elif task.domain == "rest":
         if not ideal_time_window or energy > 80:
-            next_energy = bounded_energy(energy + 5, max_energy)
+            next_energy = bounded_energy(energy + 3, max_energy)
         else:
-            next_energy = bounded_energy(energy + 10, max_energy)
+            next_energy = bounded_energy(energy + 7, max_energy)
 
     else:
         raise ValueError(f"Unsupported task domain {task.domain!r}")

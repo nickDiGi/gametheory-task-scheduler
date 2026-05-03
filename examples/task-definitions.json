@@ -21,7 +21,7 @@
       "min_weekly_hours": 12,
       "deadline": "Friday 23:00",
       "ideal_schedule_time": null,
-      "energy_demand": 6,
+      "energy_demand": 8,
       "base_utility": 10
     },
     {
@@ -34,7 +34,7 @@
       "deadline": "Sunday 22:00",
       "ideal_schedule_time": null,
       "energy_demand": 8,
-      "base_utility": 8
+      "base_utility": 7
     }
   ],
   "career": [
@@ -47,7 +47,7 @@
       "min_weekly_hours": 40,
       "deadline": null,
       "ideal_schedule_time": "07:00-18:00",
-      "energy_demand": 5,
+      "energy_demand": 7,
       "base_utility": 10
     },
     {
@@ -85,7 +85,7 @@
       "min_weekly_hours": 2,
       "deadline": null,
       "ideal_schedule_time": null,
-      "energy_demand": 4,
+      "energy_demand": 6,
       "base_utility": 5
     },
     {
@@ -97,8 +97,8 @@
       "min_weekly_hours": 1,
       "deadline": "Saturday 18:00",
       "ideal_schedule_time": null,
-      "energy_demand": 4,
-      "base_utility": 8
+      "energy_demand": 3,
+      "base_utility": 5
     },
     {
       "name": "Meal Prep",
@@ -109,8 +109,8 @@
       "min_weekly_hours": null,
       "deadline": "Sunday 20:00",
       "ideal_schedule_time": null,
-      "energy_demand": 3,
-      "base_utility": 6
+      "energy_demand": 4,
+      "base_utility": 4
     }
   ],
   "social": [
@@ -123,8 +123,8 @@
       "min_weekly_hours": null,
       "deadline": null,
       "ideal_schedule_time": null,
-      "energy_demand": 5,
-      "base_utility": 6
+      "energy_demand": 7,
+      "base_utility": 5
     },
     {
       "name": "Family Call",
@@ -135,8 +135,8 @@
       "min_weekly_hours": null,
       "deadline": null,
       "ideal_schedule_time": null,
-      "energy_demand": 3,
-      "base_utility": 8
+      "energy_demand": 2,
+      "base_utility": 6
     },
     {
       "name": "Club Meeting",
@@ -147,7 +147,7 @@
       "min_weekly_hours": null,
       "deadline": "Wednesday 19:00",
       "ideal_schedule_time": "17:00-21:00",
-      "energy_demand": 7,
+      "energy_demand": 6,
       "base_utility": 2
     }
   ],
@@ -174,7 +174,7 @@
       "deadline": null,
       "ideal_schedule_time": null,
       "energy_demand": 3,
-      "base_utility": 3
+      "base_utility": 1
     },
     {
       "name": "Creative Project",
@@ -199,7 +199,7 @@
       "max_weekly_hours": 5,
       "min_weekly_hours": null,
       "ideal_schedule_time": null,
-      "energy_demand": 6,
+      "energy_demand": 8,
       "base_utility": 8
     },
     {
@@ -212,7 +212,7 @@
       "min_weekly_hours": null,
       "ideal_schedule_time": null,
       "energy_demand": 5,
-      "base_utility": 6
+      "base_utility": 5
     },
     {
       "name": "Hiking",
@@ -224,7 +224,7 @@
       "min_weekly_hours": null,
       "ideal_schedule_time": null,
       "energy_demand": 7,
-      "base_utility": 7
+      "base_utility": 5
     },
     {
       "name": "Walking the dog",
@@ -236,33 +236,35 @@
       "min_weekly_hours": null,
       "ideal_schedule_time": "17:00-22:00",
       "energy_demand": 2,
-      "base_utility": 5
+      "base_utility": 2
     }
   ],
   "rest": [
     {
       "name": "Sleep",
-      "min_duration": 3,
+      "min_duration": 5,
       "max_duration": 9,
       "max_daily_hours": 9,
+      "min_daily_hours": 6,
       "max_weekly_hours": 56,
       "min_weekly_hours": 42,
       "deadline": null,
       "ideal_schedule_time": "22:00-07:00",
       "energy_demand": 0,
-      "base_utility": 1
+      "base_utility": 2
     },
     {
       "name": "Lunch",
       "min_duration": 1,
       "max_duration": 1,
       "max_daily_hours": 1,
+      "min_daily_hours": null,
       "max_weekly_hours": 7,
       "min_weekly_hours": null,
       "deadline": null,
       "ideal_schedule_time": "11:00-14:00",
       "energy_demand": 1,
-      "base_utility": 2
+      "base_utility": 1
     },
     {
       "name": "Dinner",
@@ -274,7 +276,7 @@
       "deadline": null,
       "ideal_schedule_time": "17:00-20:00",
       "energy_demand": 3,
-      "base_utility": 2
+      "base_utility": 1
     },
     {
       "name": "Showering",
