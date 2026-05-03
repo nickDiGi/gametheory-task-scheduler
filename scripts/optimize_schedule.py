@@ -14,6 +14,7 @@ from typing import TypeAlias
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 HOURS_PER_DAY = 24
 DEFAULT_HORIZON_HOURS = len(DAYS) * HOURS_PER_DAY
+WEEKLY_MINIMUM_PENALTY = 6000.0
 
 State: TypeAlias = tuple[int, int, int, int, int, tuple[int, ...], tuple[int, ...]]
 
@@ -47,6 +48,7 @@ class DebugHour:
     absolute_hour: int
     task_index: int
     utility: float
+    weekly_minimum_reward: float
     cumulative_utility: float
     starting_energy: int
     ending_energy: int
@@ -227,13 +229,13 @@ def bounded_energy(value: int, max_energy: int) -> int:
 
 def utility_and_energy(task: TaskDefinition, consecutive_duration: int, ideal_time_window: bool, energy: int, max_energy: int) -> tuple[float, int]:
     if task.max_duration is not None and consecutive_duration > task.max_duration:
-        return 0.0, energy - task.energy_demand
+        return 0.0, bounded_energy(energy - task.energy_demand, max_energy)
 
     energy_ratio = ratio(energy, task.energy_demand)
     fatigue_modifier = 1.0
     energy_modifier = 1.0
     time_window_modifier = 1.0
-    next_energy = energy - task.energy_demand
+    next_energy = bounded_energy(energy - task.energy_demand, max_energy)
 
     if task.domain == "career":
         fatigue_modifier = max(0.0, 1.0 - 0.1 * max(0, consecutive_duration - 3))
@@ -241,6 +243,8 @@ def utility_and_energy(task: TaskDefinition, consecutive_duration: int, ideal_ti
             energy_modifier = 0.5
         elif energy_ratio > 2:
             energy_modifier = 1.5
+        elif energy_ratio == 0:
+            energy_modifier = 0
         if not ideal_time_window:
             time_window_modifier = 0.5
 
@@ -250,10 +254,14 @@ def utility_and_energy(task: TaskDefinition, consecutive_duration: int, ideal_ti
             energy_modifier = 0.25
         elif energy_ratio > 2:
             energy_modifier = 2.0
+        elif energy_ratio == 0:
+            energy_modifier = 0
 
     elif task.domain == "chores":
         if energy_ratio < 1:
             energy_modifier = 0.8
+        elif energy_ratio == 0:
+            energy_modifier = 0
 
     elif task.domain == "social":
         fatigue_modifier = max(0.0, 1.0 - 0.1 * max(0, consecutive_duration - 3))
@@ -261,25 +269,32 @@ def utility_and_energy(task: TaskDefinition, consecutive_duration: int, ideal_ti
             energy_modifier = 0.5
         elif energy_ratio > 2:
             energy_modifier = 1.5
+        elif energy_ratio == 0:
+            energy_modifier = 0
+
         if not ideal_time_window:
             time_window_modifier = 0.25
 
     elif task.domain == "hobbies":
         if energy_ratio < 1:
-            energy_modifier = 0.0
+            energy_modifier = 0.5
+        elif energy_ratio == 0:
+            energy_modifier = 0
         else:
             next_energy = bounded_energy(energy + 2, max_energy)
 
     elif task.domain == "health":
         if energy_ratio < 1:
-            energy_modifier = 0.0
+            energy_modifier = 0.25
+        elif energy_ratio == 0:
+            energy_modifier = 0
         else:
             next_energy = bounded_energy(energy + 2, max_energy)
         if not ideal_time_window:
             time_window_modifier = 0.5
 
     elif task.domain == "rest":
-        if not ideal_time_window:
+        if not ideal_time_window or energy > 80:
             next_energy = bounded_energy(energy + 5, max_energy)
         else:
             next_energy = bounded_energy(energy + 10, max_energy)
@@ -332,7 +347,7 @@ def transition(
         consecutive_duration = streak + 1
     else:
         consecutive_duration = 1
-        energy -= 2
+        energy = bounded_energy(energy - 2, max_energy)
 
     remaining_horizon = horizon_hours - hour
     if task.index != last_task_index and task.min_duration > remaining_horizon:
@@ -343,10 +358,10 @@ def transition(
 
     if is_over_hour_cap(task, current_weekly_count, current_daily_count):
         utility = 0.0
-        next_energy = energy - task.energy_demand
+        next_energy = bounded_energy(energy - task.energy_demand, max_energy)
     elif task.deadline_hour is not None and hour > task.deadline_hour:
         utility = 0.0
-        next_energy = energy - task.energy_demand
+        next_energy = bounded_energy(energy - task.energy_demand, max_energy)
     else:
         utility, next_energy = utility_and_energy(task, consecutive_duration, is_inside_ideal_window(task, hour), energy, max_energy)
 
@@ -386,6 +401,14 @@ def increment_weekly_count(counts: tuple[int, ...], task: TaskDefinition) -> tup
     return tuple(next_counts)
 
 
+def weekly_minimum_reward(previous_count: int, next_count: int, task: TaskDefinition) -> float:
+    if task.min_weekly_hours == 0:
+        return 0.0
+    if previous_count < task.min_weekly_hours <= next_count:
+        return WEEKLY_MINIMUM_PENALTY
+    return 0.0
+
+
 def increment_daily_count(counts: tuple[int, ...], task: TaskDefinition) -> tuple[int, ...]:
     if task.daily_count_cap == 0 or counts[task.index] >= task.daily_count_cap:
         return counts
@@ -421,7 +444,7 @@ def optimize_schedule(
         initial_weekly_counts,
         initial_daily_counts,
     )
-    scores: dict[State, float] = {initial_state: 0.0}
+    scores: dict[State, float] = {initial_state: weekly_minimum_penalty(tasks, initial_weekly_counts)}
     backpointers: list[dict[State, Step]] = []
 
     for hour in range(horizon_hours):
@@ -435,7 +458,8 @@ def optimize_schedule(
                     continue
 
                 next_state, utility = result
-                next_score = score + utility
+                reward = weekly_minimum_reward(state[5][task.index], next_state[5][task.index], task)
+                next_score = score + utility + reward
                 if next_score > next_scores.get(next_state, float("-inf")):
                     next_scores[next_state] = next_score
                     next_backpointers[next_state] = Step(previous=state, task_index=task.index)
@@ -454,11 +478,7 @@ def optimize_schedule(
         scores = next_scores
         backpointers.append(next_backpointers)
 
-    best_state, best_score = max(
-        scores.items(),
-        key=lambda item: item[1] + weekly_minimum_penalty(tasks, item[0][5]),
-    )
-    best_score += weekly_minimum_penalty(tasks, best_state[5])
+    best_state, best_score = max(scores.items(), key=lambda item: item[1])
     task_indices: list[int] = []
     current_state = best_state
     for hour in range(horizon_hours - 1, -1, -1):
@@ -474,7 +494,7 @@ def weekly_minimum_penalty(tasks: list[TaskDefinition], counts: tuple[int, ...])
     penalty = 0.0
     for task in tasks:
         if counts[task.index] < task.min_weekly_hours:
-            penalty -= 6000.0
+            penalty -= WEEKLY_MINIMUM_PENALTY
     return penalty
 
 
@@ -496,7 +516,7 @@ def replay_schedule(
         initial_daily_counts,
     )
     debug_hours: list[DebugHour] = []
-    cumulative_utility = 0.0
+    cumulative_utility = weekly_minimum_penalty(tasks, initial_weekly_counts)
 
     for hour, task_index in enumerate(task_indices):
         starting_energy = state[0]
@@ -505,12 +525,14 @@ def replay_schedule(
             raise ValueError(f"Schedule cannot transition into {tasks[task_index].name} at hour {hour}")
 
         next_state, utility = result
-        cumulative_utility += utility
+        reward = weekly_minimum_reward(state[5][tasks[task_index].index], next_state[5][tasks[task_index].index], tasks[task_index])
+        cumulative_utility += utility + reward
         debug_hours.append(
             DebugHour(
                 absolute_hour=hour,
                 task_index=task_index,
                 utility=utility,
+                weekly_minimum_reward=reward,
                 cumulative_utility=cumulative_utility,
                 starting_energy=starting_energy,
                 ending_energy=next_state[0],
@@ -518,8 +540,7 @@ def replay_schedule(
         )
         state = next_state
 
-    penalty = weekly_minimum_penalty(tasks, state[5])
-    return debug_hours, state[5], cumulative_utility + penalty
+    return debug_hours, state[5], cumulative_utility
 
 
 def write_debug_log(
@@ -547,18 +568,23 @@ def write_debug_log(
         first = debug_hours[block_start]
         last = debug_hours[block_end - 1]
         block_utility = sum(hour.utility for hour in debug_hours[block_start:block_end])
+        block_reward = sum(hour.weekly_minimum_reward for hour in debug_hours[block_start:block_end])
         task = tasks[block_task_index]
         day = DAYS[first.absolute_hour // HOURS_PER_DAY]
         lines.append(
             f"{day} {format_hour(first.absolute_hour)}-{format_hour(last.absolute_hour + 1)} | "
             f"{task.name} | energy {first.starting_energy}->{last.ending_energy} | "
-            f"block utility {block_utility:.2f} | cumulative utility {last.cumulative_utility:.2f}"
+            f"block utility {block_utility:.2f} | weekly-min reward {block_reward:.2f} | "
+            f"cumulative utility {last.cumulative_utility:.2f}"
         )
 
         for hour in debug_hours[block_start:block_end]:
+            reward_text = ""
+            if hour.weekly_minimum_reward:
+                reward_text = f" | weekly-min reward {hour.weekly_minimum_reward:.2f}"
             lines.append(
                 f"  {format_hour(hour.absolute_hour)} | energy {hour.starting_energy}->{hour.ending_energy} | "
-                f"hour utility {hour.utility:.2f} | cumulative {hour.cumulative_utility:.2f}"
+                f"hour utility {hour.utility:.2f}{reward_text} | cumulative {hour.cumulative_utility:.2f}"
             )
 
         block_start = block_end
