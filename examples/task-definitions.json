@@ -1,0 +1,223 @@
+{
+  "study": [
+    {
+      "name": "Studying",
+      "min_duration": 1,
+      "max_duration": 4,
+      "deadline": null,
+      "ideal_schedule_time": "19:00",
+      "energy_demand": 6,
+      "base_utility": 8
+    },
+    {
+      "name": "Homework",
+      "min_duration": 1,
+      "max_duration": 3,
+      "deadline": "Friday 23:00",
+      "ideal_schedule_time": "20:00",
+      "energy_demand": 7,
+      "base_utility": 9
+    },
+    {
+      "name": "Exam Review",
+      "min_duration": 2,
+      "max_duration": 5,
+      "deadline": "Sunday 22:00",
+      "ideal_schedule_time": "10:00",
+      "energy_demand": 8,
+      "base_utility": 10
+    }
+  ],
+  "career": [
+    {
+      "name": "Office Work",
+      "min_duration": 8,
+      "max_duration": 12,
+      "deadline": null,
+      "ideal_schedule_time": "09:00",
+      "energy_demand": 7,
+      "base_utility": 9
+    },
+    {
+      "name": "Professional Development",
+      "min_duration": 1,
+      "max_duration": 3,
+      "deadline": null,
+      "ideal_schedule_time": "15:00",
+      "energy_demand": 6,
+      "base_utility": 7
+    },
+    {
+      "name": "Job Applications",
+      "min_duration": 1,
+      "max_duration": 2,
+      "deadline": "Thursday 17:00",
+      "ideal_schedule_time": "11:00",
+      "energy_demand": 6,
+      "base_utility": 8
+    }
+  ],
+  "chores": [
+    {
+      "name": "Chores",
+      "min_duration": 1,
+      "max_duration": 1,
+      "deadline": null,
+      "ideal_schedule_time": "17:00",
+      "energy_demand": 4,
+      "base_utility": 6
+    },
+    {
+      "name": "Grocery Shopping",
+      "min_duration": 1,
+      "max_duration": 2,
+      "deadline": "Saturday 18:00",
+      "ideal_schedule_time": "10:00",
+      "energy_demand": 4,
+      "base_utility": 7
+    },
+    {
+      "name": "Meal Prep",
+      "min_duration": 2,
+      "max_duration": 3,
+      "deadline": "Sunday 20:00",
+      "ideal_schedule_time": "14:00",
+      "energy_demand": 5,
+      "base_utility": 8
+    }
+  ],
+  "social": [
+    {
+      "name": "Outing with friends",
+      "min_duration": 2,
+      "max_duration": 5,
+      "deadline": null,
+      "ideal_schedule_time": "19:00",
+      "energy_demand": 5,
+      "base_utility": 8
+    },
+    {
+      "name": "Family Call",
+      "min_duration": 1,
+      "max_duration": 1,
+      "deadline": null,
+      "ideal_schedule_time": "18:00",
+      "energy_demand": 3,
+      "base_utility": 7
+    },
+    {
+      "name": "Club Meeting",
+      "min_duration": 1,
+      "max_duration": 2,
+      "deadline": "Wednesday 19:00",
+      "ideal_schedule_time": "18:00",
+      "energy_demand": 5,
+      "base_utility": 6
+    }
+  ],
+  "hobbies": [
+    {
+      "name": "Reading a Book",
+      "min_duration": 1,
+      "max_duration": null,
+      "deadline": null,
+      "ideal_schedule_time": null,
+      "energy_demand": 3,
+      "base_utility": 6
+    },
+    {
+      "name": "Fishing",
+      "min_duration": 3,
+      "max_duration": null,
+      "deadline": null,
+      "ideal_schedule_time": null,
+      "energy_demand": 5,
+      "base_utility": 7
+    },
+    {
+      "name": "Creative Project",
+      "min_duration": 1,
+      "max_duration": 4,
+      "deadline": null,
+      "ideal_schedule_time": "16:00",
+      "energy_demand": 5,
+      "base_utility": 8
+    }
+  ],
+  "health": [
+    {
+      "name": "Gym Workout",
+      "min_duration": 1,
+      "max_duration": 1,
+      "deadline": null,
+      "ideal_schedule_time": "18:00",
+      "energy_demand": 7,
+      "base_utility": 8
+    },
+    {
+      "name": "Stretching",
+      "min_duration": 1,
+      "max_duration": 1,
+      "deadline": null,
+      "ideal_schedule_time": null,
+      "energy_demand": 4,
+      "base_utility": 6
+    },
+    {
+      "name": "Hiking",
+      "min_duration": 2,
+      "max_duration": 4,
+      "deadline": null,
+      "ideal_schedule_time": "09:00",
+      "energy_demand": 7,
+      "base_utility": 10
+    },
+    {
+      "name": "Walking the dog",
+      "min_duration": 1,
+      "max_duration": 1,
+      "deadline": null,
+      "ideal_schedule_time": "08:00",
+      "energy_demand": 3,
+      "base_utility": 7
+    }
+  ],
+  "rest": [
+    {
+      "name": "Sleep",
+      "min_duration": 6,
+      "max_duration": 8,
+      "deadline": null,
+      "ideal_schedule_time": "22:00",
+      "energy_demand": 0,
+      "base_utility": 10
+    },
+    {
+      "name": "Lunch",
+      "min_duration": 1,
+      "max_duration": 1,
+      "deadline": null,
+      "ideal_schedule_time": "12:00",
+      "energy_demand": 1,
+      "base_utility": 5
+    },
+    {
+      "name": "Dinner",
+      "min_duration": 1,
+      "max_duration": 2,
+      "deadline": null,
+      "ideal_schedule_time": "18:00",
+      "energy_demand": 3,
+      "base_utility": 6
+    },
+    {
+      "name": "Showering",
+      "min_duration": 1,
+      "max_duration": 1,
+      "deadline": null,
+      "ideal_schedule_time": "07:00",
+      "energy_demand": 2,
+      "base_utility": 5
+    }
+  ]
+}
