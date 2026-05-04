@@ -59,6 +59,7 @@ class Step:
 class DebugHour:
     absolute_hour: int
     task_index: int
+    qualifies_for_minimum: bool
     utility: float
     weekly_minimum_reward: float
     daily_minimum_reward: float
@@ -349,7 +350,7 @@ def transition(
     hour: int,
     horizon_hours: int,
     max_energy: int,
-) -> tuple[State, float, float, float, float] | None:
+) -> tuple[State, float, float, float, float, bool] | None:
     (
         energy,
         last_task_index,
@@ -410,9 +411,18 @@ def transition(
         next_locked_task_index = -1
 
     inside_ideal_window = is_inside_ideal_window(task, hour)
+    qualifies_for_minimum = task_counts_toward_minimum(task, inside_ideal_window, utility)
     next_weekly_counts = increment_weekly_count(weekly_counts, task)
-    next_weekly_minimum_counts = increment_weekly_minimum_count(weekly_minimum_counts, task, inside_ideal_window)
-    next_daily_minimum_counts = increment_daily_minimum_count(daily_minimum_counts, task, inside_ideal_window)
+    next_weekly_minimum_counts = increment_weekly_minimum_count(
+        weekly_minimum_counts,
+        task,
+        qualifies_for_minimum,
+    )
+    next_daily_minimum_counts = increment_daily_minimum_count(
+        daily_minimum_counts,
+        task,
+        qualifies_for_minimum,
+    )
     next_daily_counts = increment_daily_count(daily_counts, task)
     weekly_reward = weekly_minimum_reward(
         weekly_minimum_counts[task.index],
@@ -435,7 +445,13 @@ def transition(
         next_daily_minimum_counts,
         next_daily_counts,
     )
-    return next_state, utility, weekly_reward, daily_reward, daily_minimum_debt
+    return next_state, utility, weekly_reward, daily_reward, daily_minimum_debt, qualifies_for_minimum
+
+
+def task_counts_toward_minimum(task: TaskDefinition, inside_ideal_window: bool, utility: float) -> bool:
+    if not inside_ideal_window:
+        return False
+    return task.domain == "rest" or utility > 0
 
 
 def increment_weekly_count(counts: tuple[int, ...], task: TaskDefinition) -> tuple[int, ...]:
@@ -450,9 +466,9 @@ def increment_weekly_count(counts: tuple[int, ...], task: TaskDefinition) -> tup
 def increment_weekly_minimum_count(
     counts: tuple[int, ...],
     task: TaskDefinition,
-    inside_ideal_window: bool,
+    qualifies_for_minimum: bool,
 ) -> tuple[int, ...]:
-    if not inside_ideal_window:
+    if not qualifies_for_minimum:
         return counts
     if task.min_weekly_hours == 0 or counts[task.index] >= task.min_weekly_hours:
         return counts
@@ -465,9 +481,9 @@ def increment_weekly_minimum_count(
 def increment_daily_minimum_count(
     counts: tuple[int, ...],
     task: TaskDefinition,
-    inside_ideal_window: bool,
+    qualifies_for_minimum: bool,
 ) -> tuple[int, ...]:
-    if not inside_ideal_window:
+    if not qualifies_for_minimum:
         return counts
     if task.min_daily_hours == 0 or counts[task.index] >= task.min_daily_hours:
         return counts
@@ -552,7 +568,7 @@ def optimize_schedule(
                 if result is None:
                     continue
 
-                next_state, utility, weekly_reward, daily_reward, daily_debt = result
+                next_state, utility, weekly_reward, daily_reward, daily_debt, _qualifies_for_minimum = result
                 next_score = score + utility + weekly_reward + daily_reward + daily_debt
                 if next_score > next_scores.get(next_state, float("-inf")):
                     next_scores[next_state] = next_score
@@ -633,12 +649,13 @@ def replay_schedule(
         if result is None:
             raise ValueError(f"Schedule cannot transition into {tasks[task_index].name} at hour {hour}")
 
-        next_state, utility, weekly_reward, daily_reward, daily_debt = result
+        next_state, utility, weekly_reward, daily_reward, daily_debt, qualifies_for_minimum = result
         cumulative_utility += utility + weekly_reward + daily_reward + daily_debt
         debug_hours.append(
             DebugHour(
                 absolute_hour=hour,
                 task_index=task_index,
+                qualifies_for_minimum=qualifies_for_minimum,
                 utility=utility,
                 weekly_minimum_reward=weekly_reward,
                 daily_minimum_reward=daily_reward,
@@ -727,8 +744,7 @@ def write_debug_log(
         day_start = day_index * HOURS_PER_DAY
         day_end = day_start + HOURS_PER_DAY
         for hour in debug_hours[day_start:day_end]:
-            task = tasks[hour.task_index]
-            if is_inside_ideal_window(task, hour.absolute_hour):
+            if hour.qualifies_for_minimum:
                 day_hours[hour.task_index] += 1
         for task in tasks:
             if day_hours[task.index] < task.min_daily_hours:
