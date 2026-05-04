@@ -27,6 +27,11 @@ from optimize_schedule import (
 )
 
 
+IDEAL_WINDOW_BONUS = 1.0
+IDEAL_WINDOW_MISS_PENALTY = 2.0
+IDEAL_WINDOW_CONTENTION_PENALTY = 2.0
+
+
 @dataclass(frozen=True)
 class CompetitiveState:
     energy: int
@@ -81,7 +86,7 @@ def choose_candidate(
         max_duration = task.max_duration if task.max_duration is not None else max_block_hours
         max_duration = min(max_duration, max_block_hours, horizon_hours - hour)
         for duration in range(task.min_duration, max_duration + 1):
-            candidate = evaluate_candidate(task, duration, state, hour, horizon_hours, max_energy)
+            candidate = evaluate_candidate(task, tasks_by_domain, duration, state, hour, horizon_hours, max_energy)
             if candidate is None:
                 continue
             if best is None or candidate_sort_key(candidate, hour) > candidate_sort_key(best, hour):
@@ -97,12 +102,14 @@ def candidate_sort_key(candidate: Candidate, hour: int) -> tuple[float, int, int
 
 def evaluate_candidate(
     task: TaskDefinition,
+    tasks_by_domain: dict[str, list[TaskDefinition]],
     duration: int,
     state: CompetitiveState,
     start_hour: int,
     horizon_hours: int,
     max_energy: int,
 ) -> Candidate | None:
+    tasks = [task for domain_tasks in tasks_by_domain.values() for task in domain_tasks]
     if start_hour + duration > horizon_hours:
         return None
 
@@ -170,6 +177,14 @@ def evaluate_candidate(
         )
 
         score += utility
+        score += ideal_window_score(task, hour)
+        score -= ideal_window_contention_penalty(
+            tasks,
+            task,
+            hour,
+            weekly_minimum_counts,
+            daily_minimum_counts,
+        )
         score += minimum_progress_reward(
             weekly_minimum_counts[task.index],
             next_weekly_minimum_counts[task.index],
@@ -205,6 +220,40 @@ def evaluate_candidate(
         daily_minimum_counts_by_day=daily_minimum_counts_by_day,
     )
     return Candidate(task=task, duration=duration, score=score, state=next_state)
+
+
+def ideal_window_score(task: TaskDefinition, hour: int) -> float:
+    if task.ideal_schedule_window is None:
+        return 0.0
+    if is_inside_ideal_window(task, hour):
+        return task.base_utility * IDEAL_WINDOW_BONUS
+    return -(task.base_utility * IDEAL_WINDOW_MISS_PENALTY)
+
+
+def ideal_window_contention_penalty(
+    tasks: list[TaskDefinition],
+    placed_task: TaskDefinition,
+    hour: int,
+    weekly_minimum_counts: tuple[int, ...],
+    daily_minimum_counts: tuple[int, ...],
+) -> float:
+    penalty = 0.0
+    for task in tasks:
+        if task.index == placed_task.index or task.ideal_schedule_window is None:
+            continue
+        if not is_inside_ideal_window(task, hour):
+            continue
+        if weekly_minimum_counts[task.index] < task.min_weekly_hours:
+            penalty += minimum_hour_value(task.min_weekly_hours, WEEKLY_MINIMUM_PENALTY)
+        if daily_minimum_counts[task.index] < task.min_daily_hours:
+            penalty += minimum_hour_value(task.min_daily_hours, DAILY_MINIMUM_PENALTY)
+    return penalty * IDEAL_WINDOW_CONTENTION_PENALTY
+
+
+def minimum_hour_value(minimum_hours: int, penalty: float) -> float:
+    if minimum_hours == 0:
+        return 0.0
+    return penalty / minimum_hours
 
 
 def increment_count(counts: tuple[int, ...], index: int, cap: int) -> tuple[int, ...]:
