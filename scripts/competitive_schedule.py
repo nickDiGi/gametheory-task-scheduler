@@ -30,6 +30,20 @@ from optimize_schedule import (
 IDEAL_WINDOW_BONUS = 1.0
 IDEAL_WINDOW_MISS_PENALTY = 2.0
 IDEAL_WINDOW_CONTENTION_PENALTY = 2.0
+DOMAIN_PRIORITIES = {
+    "study": "high",
+    "career": "high",
+    "chores": "medium",
+    "social": "low",
+    "hobbies": "low",
+    "health": "low",
+    "rest": "low",
+}
+PRIORITY_TASKS_PER_TURN = {
+    "high": 3,
+    "medium": 2,
+    "low": 1,
+}
 
 
 @dataclass(frozen=True)
@@ -72,6 +86,11 @@ def group_tasks_by_domain(tasks: list[TaskDefinition]) -> dict[str, list[TaskDef
     return tasks_by_domain
 
 
+def tasks_per_turn(domain: str) -> int:
+    priority = DOMAIN_PRIORITIES.get(domain, "low")
+    return PRIORITY_TASKS_PER_TURN[priority]
+
+
 def choose_candidate(
     domain: str,
     tasks_by_domain: dict[str, list[TaskDefinition]],
@@ -92,6 +111,18 @@ def choose_candidate(
             if best is None or candidate_sort_key(candidate, hour) > candidate_sort_key(best, hour):
                 best = candidate
     return best
+
+
+def domain_has_feasible_move(
+    domain: str,
+    tasks_by_domain: dict[str, list[TaskDefinition]],
+    state: CompetitiveState,
+    hour: int,
+    horizon_hours: int,
+    max_energy: int,
+    max_block_hours: int,
+) -> bool:
+    return choose_candidate(domain, tasks_by_domain, state, hour, horizon_hours, max_energy, max_block_hours) is not None
 
 
 def candidate_sort_key(candidate: Candidate, hour: int) -> tuple[float, int, int, int]:
@@ -295,11 +326,21 @@ def competitive_schedule(
     hour = 0
 
     while hour < horizon_hours:
-        chosen: Candidate | None = None
-        chosen_domain_offset = 0
+        chosen_domain_offset: int | None = None
         for offset in range(len(domains)):
             domain = domains[(domain_turn + offset) % len(domains)]
-            candidate = choose_candidate(
+            if domain_has_feasible_move(domain, tasks_by_domain, state, hour, horizon_hours, max_energy, max_block_hours):
+                chosen_domain_offset = offset
+                break
+
+        if chosen_domain_offset is None:
+            raise RuntimeError(f"No domain can place a feasible task at {format_hour(hour)} on {DAYS[hour // HOURS_PER_DAY]}")
+
+        domain = domains[(domain_turn + chosen_domain_offset) % len(domains)]
+        for _claim in range(tasks_per_turn(domain)):
+            if hour >= horizon_hours:
+                break
+            chosen = choose_candidate(
                 domain,
                 tasks_by_domain,
                 state,
@@ -308,17 +349,11 @@ def competitive_schedule(
                 max_energy,
                 max_block_hours,
             )
-            if candidate is not None:
-                chosen = candidate
-                chosen_domain_offset = offset
+            if chosen is None:
                 break
-
-        if chosen is None:
-            raise RuntimeError(f"No domain can place a feasible task at {format_hour(hour)} on {DAYS[hour // HOURS_PER_DAY]}")
-
-        task_indices.extend([chosen.task.index] * chosen.duration)
-        state = chosen.state
-        hour += chosen.duration
+            task_indices.extend([chosen.task.index] * chosen.duration)
+            state = chosen.state
+            hour += chosen.duration
         domain_turn = (domain_turn + chosen_domain_offset + 1) % len(domains)
 
     return task_indices

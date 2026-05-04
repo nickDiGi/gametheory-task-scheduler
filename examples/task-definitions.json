@@ -81,7 +81,7 @@
       "min_duration": 1,
       "max_duration": 1,
       "max_daily_hours": 5,
-      "max_weekly_hours": 10,
+      "max_weekly_hours": 5,
       "min_weekly_hours": 2,
       "deadline": null,
       "ideal_schedule_time": null,
