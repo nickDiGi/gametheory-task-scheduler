@@ -104,8 +104,8 @@ def render_price_of_anarchy(deltas: dict[str, Any]) -> str:
           <h2>Price of Anarchy</h2>
         </div>
         <div class="poa-grid">
-{render_metric("Efficiency Gap", format_number(deltas["efficiency_gap"]), f"more efficient: {efficient}")}
-{render_metric("Burnout Risk Delta", format_percent(deltas["burnout_risk_delta"]), f"higher risk: {burnout}")}
+{render_metric("Efficiency Gap", format_number(deltas["efficiency_gap"]))}
+{render_metric("Burnout Risk Delta", format_percent(deltas["burnout_risk_delta"]))}
 {render_metric("More Efficient", efficient)}
 {render_metric("Higher Burnout Risk", burnout)}
         </div>
