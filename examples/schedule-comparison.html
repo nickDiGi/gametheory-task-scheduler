@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schedule Comparison</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7fb;
+      --panel: #ffffff;
+      --text: #172033;
+      --muted: #667085;
+      --line: #d8dee9;
+      --accent: #0f766e;
+      --accent-2: #2563eb;
+      --warning: #b45309;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 24px 44px;
+    }
+
+    header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      font-size: 30px;
+      line-height: 1.15;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    h3 {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 750;
+      text-transform: uppercase;
+    }
+
+    .source {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      min-width: 320px;
+    }
+
+    .summary-item {
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+
+    .summary-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .summary-item strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 15px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .schedule-card,
+    .poa {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.06);
+    }
+
+    .schedule-card {
+      padding: 20px;
+    }
+
+    .card-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card-heading span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      min-height: 96px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcfe;
+    }
+
+    .metric-label,
+    .metric-note {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    .metric strong {
+      display: block;
+      margin: 8px 0 5px;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .domain-panel {
+      margin-top: 20px;
+    }
+
+    .domain-panel h3 {
+      margin-bottom: 12px;
+    }
+
+    .domain-row {
+      display: grid;
+      grid-template-columns: 126px minmax(120px, 1fr) 36px;
+      align-items: center;
+      gap: 10px;
+      min-height: 30px;
+    }
+
+    .domain-label {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--color);
+      flex: 0 0 auto;
+    }
+
+    .bar-track {
+      height: 9px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #eef2f7;
+    }
+
+    .bar-fill {
+      width: var(--width);
+      height: 100%;
+      border-radius: inherit;
+      background: var(--color);
+    }
+
+    .domain-row strong {
+      text-align: right;
+      font-size: 13px;
+    }
+
+    .poa {
+      margin-top: 18px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1fr minmax(340px, 0.7fr);
+      gap: 24px;
+      align-items: center;
+      border-color: color-mix(in srgb, var(--warning) 30%, var(--line));
+    }
+
+    .eyebrow {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--warning);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .poa h2 {
+      font-size: 25px;
+    }
+
+    .poa-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      main {
+        padding: 24px 16px 36px;
+      }
+
+      header,
+      .cards,
+      .poa {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        display: block;
+      }
+
+      .summary {
+        margin-top: 18px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .summary,
+      .metrics-grid,
+      .poa-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .domain-row {
+        grid-template-columns: 112px minmax(80px, 1fr) 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Schedule Comparison</h1>
+        <p class="source">Generated from schedule-comparison.json</p>
+      </div>
+    </header>
+
+    <section class="cards" aria-label="Schedule metrics">
+
+      <section class="schedule-card">
+        <div class="card-heading">
+          <h2>Optimal</h2>
+          <span>optimal schedule</span>
+        </div>
+        <div class="metrics-grid">
+
+          <div class="metric">
+            <span class="metric-label">Total Utility</span>
+            <strong>1,366.25</strong>
+            <span class="metric-note">higher is better</span>
+          </div>
+
+          <div class="metric">
+            <span class="metric-label">Burnout Risk</span>
+            <strong>3.6%</strong>
+            <span class="metric-note">6 low-energy hours</span>
+          </div>
+
+          <div class="metric">
+            <span class="metric-label">Domain Fairness</span>
+            <strong>2.4%</strong>
+            <span class="metric-note">non-rest balance</span>
+          </div>
+        </div>
+        <div class="domain-panel">
+          <h3>Domain Hours</h3>
+          
+            <div class="domain-row">
+              <div class="domain-label">
+                <span class="swatch" style="--color: #d97706;"></span>
+                <span>Rest</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" style="--width: 100.00%; --color: #d97706;"></div>
+              </div>
+              <strong>71</strong>
+            </div>
+
+            <div class="domain-row">
+              <div class="domain-label">
+                <span class="swatch" style="--color: #2563eb;"></span>
+                <span>Career</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" style="--width: 57.75%; --color: #2563eb;"></div>
+              </div>
+              <strong>41</strong>
+            </div>
+
+            <div class="domain-row">
+              <div class="domain-label">
+                <span class="swatch" style="--color: #7c3aed;"></span>
+                <span>Study</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" style="--width: 36.62%; --color: #7c3aed;"></div>
+              </div>
+              <strong>26</strong>
+            </div>
+
+            <div class="domain-row">
+              <div class="domain-label">
+                <span class="swatch" style="--color: #16a34a;"></span>
+                <span>Health</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" style="--width: 15.49%; --color: #16a34a;"></div>
+              </div>
+              <strong>11</strong>
+            </div>
+
+            <div class="domain-row">
+              <div class="domain-label">
+                <span class="swatch" style="--color: #dc2626;"></span>
+                <span>Social</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" style="--width: 15.49%; --color: #dc2626;"></div>
+              </div>
+              <strong>11</strong>
+            </div>
+
+            <div class="domain-row">
+              <div class="domain-label">
+                <span class="swatch" style="--color: #64748b;"></span>
+                <span>Chores</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" style="--width: 9.86%; --color: #64748b;"></div>
+              </div>
+              <strong>7</strong>
+            </div>
+
+            <div class="domain-row">
+              <div class="domain-label">
+                <span class="swatch" style="--color: #0f766e;"></span>
+                <span>Hobbies</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" style="--width: 1.41%; --color: #0f766e;"></div>
+              </div>
+              <strong>1</strong>
+            </div>
+        </div>
+      </section>
+
+      <section class="schedule-card">
+        <div class="card-heading">
+          <h2>Competitive</h2>
+          <span>competitive schedule</span>
+        </div>
+        <div class="metrics-grid">
+
+          <div class="metric">
+            <span class="metric-label">Total Utility</span>
+            <strong>510</strong>
+            <span class="metric-note">higher is better</span>
+          </div>
+
+          <div class="metric">
+            <span class="metric-label">Burnout Risk</span>
+            <strong>54.2%</strong>
+            <span class="metric-note">91 low-energy hours</span>
+          </div>
+
+          <div class="metric">
+            <span class="metric-label">Domain Fairness</span>
+            <strong>16.7%</strong>
+            <span class="metric-note">non-rest balance</span>
+          </div>
+        </div>
+        <div class="domain-panel">
+          <h3>Domain Hours</h3>
+          
+            <div class="domain-row">
+              <div class="domain-label">
+                <span class="swatch" style="--color: #2563eb;"></span>
+                <span>Career</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" style="--width: 100.00%; --color: #2563eb;"></div>
+              </div>
+              <strong>54</strong>
+            </div>
+
+            <div class="domain-row">
+              <div class="domain-label">
+                <span class="swatch" style="--color: #d97706;"></span>
+                <span>Rest</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" style="--width: 62.96%; --color: #d97706;"></div>
+              </div>
+              <strong>34</strong>
+            </div>
+
+            <div class="domain-row">
+              <div class="domain-label">
+                <span class="swatch" style="--color: #7c3aed;"></span>
+                <span>Study</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" style="--width: 57.41%; --color: #7c3aed;"></div>
+              </div>
+              <strong>31</strong>
+            </div>
+
+            <div class="domain-row">
+              <div class="domain-label">
+                <span class="swatch" style="--color: #dc2626;"></span>
+                <span>Social</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" style="--width: 37.04%; --color: #dc2626;"></div>
+              </div>
+              <strong>20</strong>
+            </div>
+
+            <div class="domain-row">
+              <div class="domain-label">
+                <span class="swatch" style="--color: #16a34a;"></span>
+                <span>Health</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" style="--width: 18.52%; --color: #16a34a;"></div>
+              </div>
+              <strong>10</strong>
+            </div>
+
+            <div class="domain-row">
+              <div class="domain-label">
+                <span class="swatch" style="--color: #0f766e;"></span>
+                <span>Hobbies</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" style="--width: 18.52%; --color: #0f766e;"></div>
+              </div>
+              <strong>10</strong>
+            </div>
+
+            <div class="domain-row">
+              <div class="domain-label">
+                <span class="swatch" style="--color: #64748b;"></span>
+                <span>Chores</span>
+              </div>
+              <div class="bar-track" aria-hidden="true">
+                <div class="bar-fill" style="--width: 16.67%; --color: #64748b;"></div>
+              </div>
+              <strong>9</strong>
+            </div>
+        </div>
+      </section>
+    </section>
+
+
+      <section class="poa">
+        <div>
+          <span class="eyebrow">Schedule Deltas</span>
+          <h2>Price of Anarchy</h2>
+        </div>
+        <div class="poa-grid">
+
+          <div class="metric">
+            <span class="metric-label">Efficiency Gap</span>
+            <strong>856.25</strong>
+            <span class="metric-note">more efficient: Optimal</span>
+          </div>
+
+          <div class="metric">
+            <span class="metric-label">Burnout Risk Delta</span>
+            <strong>50.6%</strong>
+            <span class="metric-note">higher risk: Competitive</span>
+          </div>
+
+          <div class="metric">
+            <span class="metric-label">More Efficient</span>
+            <strong>Optimal</strong>
+            
+          </div>
+
+          <div class="metric">
+            <span class="metric-label">Higher Burnout Risk</span>
+            <strong>Competitive</strong>
+            
+          </div>
+        </div>
+      </section>
+  </main>
+</body>
+</html>

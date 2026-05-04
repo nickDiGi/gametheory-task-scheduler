@@ -820,7 +820,7 @@ def main() -> None:
     parser.add_argument(
         "--state-limit",
         type=int,
-        default=5000,
+        default=15000,
         help="Maximum DP states retained per hour. Use 0 for exhaustive search.",
     )
     parser.add_argument(
