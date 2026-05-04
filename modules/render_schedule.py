@@ -117,9 +117,14 @@ def resolve_task_definitions_path(input_path: Path, explicit_path: Path | None) 
     if explicit_path is not None:
         return explicit_path
 
-    default_path = input_path.parent / "task-definitions.json"
-    if default_path.exists():
-        return default_path
+    candidates = [
+        input_path.parent / "task-definitions.json",
+        input_path.parent.parent / "inputs" / "task-definitions.json",
+        Path("inputs/task-definitions.json"),
+    ]
+    for default_path in candidates:
+        if default_path.exists():
+            return default_path
 
     return None
 

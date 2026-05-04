@@ -811,7 +811,7 @@ def main() -> None:
         "-o",
         "--output",
         type=Path,
-        default=Path("optimal-schedule.json"),
+        default=Path("outputs/optimal-schedule.json"),
         help="Path for the generated schedule JSON file",
     )
     parser.add_argument("--initial-energy", type=int, default=0, help="Starting energy level")

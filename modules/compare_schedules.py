@@ -118,26 +118,26 @@ def main() -> None:
     parser.add_argument(
         "--task-definitions",
         type=Path,
-        default=Path("examples/task-definitions.json"),
+        default=Path("inputs/task-definitions.json"),
         help="Path to the task definitions JSON file",
     )
     parser.add_argument(
         "--optimal",
         type=Path,
-        default=Path("examples/optimal-schedule.json"),
+        default=Path("outputs/optimal-schedule.json"),
         help="Path to the optimal schedule JSON file",
     )
     parser.add_argument(
         "--competitive",
         type=Path,
-        default=Path("examples/competitive-schedule.json"),
+        default=Path("outputs/competitive-schedule.json"),
         help="Path to the competitive schedule JSON file",
     )
     parser.add_argument(
         "-o",
         "--output",
         type=Path,
-        default=Path("examples/schedule-comparison.json"),
+        default=Path("outputs/schedule-comparison.json"),
         help="Path for the generated schedule comparison JSON file",
     )
     parser.add_argument("--initial-energy", type=int, default=0, help="Starting energy level used for replay")

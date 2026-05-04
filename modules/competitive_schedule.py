@@ -588,7 +588,7 @@ def main() -> None:
         "-o",
         "--output",
         type=Path,
-        default=Path("examples/competitive-schedule.json"),
+        default=Path("outputs/competitive-schedule.json"),
         help="Path for the generated competitive schedule JSON file",
     )
     parser.add_argument("--initial-energy", type=int, default=0, help="Starting energy level")

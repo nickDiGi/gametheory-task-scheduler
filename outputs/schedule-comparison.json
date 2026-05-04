@@ -1,17 +1,17 @@
 {
   "optimal": {
-    "total_schedule_utility": 1366.25,
+    "total_schedule_utility": 1355.12,
     "burnout_risk": 0.0357,
     "hours_low_energy": 6,
-    "domain_fairness_rating": 0.0244,
+    "domain_fairness_rating": 0.0488,
     "domain_hours": {
       "career": 41,
       "chores": 7,
-      "health": 11,
-      "hobbies": 1,
+      "health": 6,
+      "hobbies": 2,
       "rest": 71,
-      "social": 11,
-      "study": 26
+      "social": 14,
+      "study": 27
     }
   },
   "competitive": {
@@ -30,7 +30,7 @@
     }
   },
   "schedule_deltas": {
-    "efficiency_gap": 856.25,
+    "efficiency_gap": 845.12,
     "more_efficient_schedule": "optimal",
     "burnout_risk_delta": 0.506,
     "higher_burnout_risk_schedule": "competitive"
