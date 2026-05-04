@@ -1,0 +1,239 @@
+Competitive schedule debug log for examples\competitive-schedule.json
+Total competitive score: -101602.86
+
+Task blocks:
+Monday 00:00-03:00 | Homework | domain study | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 185.71 | minimum progress bonus 0.00 | block competitive score -185.71 | cumulative competitive score -185.71
+  00:00 | energy 0->0 | hour utility 0.00 | contention penalty 61.90 | hour competitive score -61.90 | cumulative -61.90
+  01:00 | energy 0->0 | hour utility 0.00 | contention penalty 61.90 | hour competitive score -61.90 | cumulative -123.81
+  02:00 | energy 0->0 | hour utility 0.00 | contention penalty 61.90 | hour competitive score -61.90 | cumulative -185.71
+Monday 03:00-06:00 | Professional Development | domain career | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 185.71 | minimum progress bonus 0.00 | block competitive score -185.71 | cumulative competitive score -371.43
+  03:00 | energy 0->0 | hour utility 0.00 | contention penalty 61.90 | hour competitive score -61.90 | cumulative -247.62
+  04:00 | energy 0->0 | hour utility 0.00 | contention penalty 61.90 | hour competitive score -61.90 | cumulative -309.52
+  05:00 | energy 0->0 | hour utility 0.00 | contention penalty 61.90 | hour competitive score -61.90 | cumulative -371.43
+Monday 06:00-07:00 | Chores | domain chores | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 461.90 | minimum progress bonus 0.00 | block competitive score -461.90 | cumulative competitive score -833.33
+  06:00 | energy 0->0 | hour utility 0.00 | contention penalty 461.90 | hour competitive score -461.90 | cumulative -833.33
+Monday 07:00-08:00 | Grocery Shopping | domain chores | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 10.00 | contention penalty 430.00 | minimum progress bonus 0.00 | block competitive score -440.00 | cumulative competitive score -1273.33
+  07:00 | energy 0->0 | hour utility 0.00 | ideal penalty 10.00 | contention penalty 430.00 | hour competitive score -440.00 | cumulative -1273.33
+Monday 08:00-09:00 | Family Call | domain social | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 12.00 | contention penalty 430.00 | minimum progress bonus 0.00 | block competitive score -442.00 | cumulative competitive score -1715.33
+  08:00 | energy 0->0 | hour utility 0.00 | ideal penalty 12.00 | contention penalty 430.00 | hour competitive score -442.00 | cumulative -1715.33
+Monday 09:00-10:00 | Reading a Book | domain hobbies | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 1230.00 | minimum progress bonus 0.00 | block competitive score -1230.00 | cumulative competitive score -2945.33
+  09:00 | energy 0->0 | hour utility 0.00 | contention penalty 1230.00 | hour competitive score -1230.00 | cumulative -2945.33
+Monday 10:00-11:00 | Gym Workout | domain health | energy 0->0 | block utility 0.00 | ideal bonus 8.00 | ideal penalty 0.00 | contention penalty 1230.00 | minimum progress bonus 0.00 | block competitive score -1222.00 | cumulative competitive score -4167.33
+  10:00 | energy 0->0 | hour utility 0.00 | ideal bonus 8.00 | contention penalty 1230.00 | hour competitive score -1222.00 | cumulative -4167.33
+Monday 11:00-12:00 | Lunch | domain rest | energy 0->14 | block utility 1.00 | ideal bonus 1.00 | ideal penalty 0.00 | contention penalty 1230.00 | minimum progress bonus 185.71 | block competitive score -1042.29 | cumulative competitive score -5209.62
+  11:00 | energy 0->14 | hour utility 1.00 | ideal bonus 1.00 | contention penalty 1230.00 | minimum progress bonus 185.71 | hour competitive score -1042.29 | cumulative -5209.62
+Monday 12:00-15:00 | Homework | domain study | energy 14->0 | block utility 15.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 4032.86 | minimum progress bonus 100.00 | block competitive score -3917.86 | cumulative competitive score -9127.48
+  12:00 | energy 14->2 | hour utility 12.00 | contention penalty 1401.43 | minimum progress bonus 50.00 | hour competitive score -1339.43 | cumulative -6549.05
+  13:00 | energy 2->0 | hour utility 3.00 | contention penalty 1401.43 | minimum progress bonus 50.00 | hour competitive score -1348.43 | cumulative -7897.48
+  14:00 | energy 0->0 | hour utility 0.00 | contention penalty 1230.00 | hour competitive score -1230.00 | cumulative -9127.48
+Monday 15:00-17:00 | Job Applications | domain career | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 2460.00 | minimum progress bonus 0.00 | block competitive score -2460.00 | cumulative competitive score -11587.48
+  15:00 | energy 0->0 | hour utility 0.00 | contention penalty 1230.00 | hour competitive score -1230.00 | cumulative -10357.48
+  16:00 | energy 0->0 | hour utility 0.00 | contention penalty 1230.00 | hour competitive score -1230.00 | cumulative -11587.48
+Monday 17:00-20:00 | Office Work | domain career | energy 0->0 | block utility 0.00 | ideal bonus 15.00 | ideal penalty 60.00 | contention penalty 2914.29 | minimum progress bonus 0.00 | block competitive score -2959.29 | cumulative competitive score -14546.76
+  17:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1371.43 | hour competitive score -1356.43 | cumulative -12943.90
+  18:00 | energy 0->0 | hour utility 0.00 | ideal penalty 30.00 | contention penalty 1371.43 | hour competitive score -1401.43 | cumulative -14345.33
+  19:00 | energy 0->0 | hour utility 0.00 | ideal penalty 30.00 | contention penalty 171.43 | hour competitive score -201.43 | cumulative -14546.76
+Monday 20:00-22:00 | Meal Prep | domain chores | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 0.00 | minimum progress bonus 0.00 | block competitive score 0.00 | cumulative competitive score -14546.76
+  20:00 | energy 0->0 | hour utility 0.00 | hour competitive score 0.00 | cumulative -14546.76
+  21:00 | energy 0->0 | hour utility 0.00 | hour competitive score 0.00 | cumulative -14546.76
+Monday 22:00-23:00 | Chores | domain chores | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 61.90 | minimum progress bonus 0.00 | block competitive score -61.90 | cumulative competitive score -14608.67
+  22:00 | energy 0->0 | hour utility 0.00 | contention penalty 61.90 | hour competitive score -61.90 | cumulative -14608.67
+Monday 23:00-02:00 | Outing with friends | domain social | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 30.00 | contention penalty 185.71 | minimum progress bonus 0.00 | block competitive score -215.71 | cumulative competitive score -14824.38
+  23:00 | energy 0->0 | hour utility 0.00 | ideal penalty 10.00 | contention penalty 61.90 | hour competitive score -71.90 | cumulative -14680.57
+  00:00 | energy 0->0 | hour utility 0.00 | ideal penalty 10.00 | contention penalty 61.90 | hour competitive score -71.90 | cumulative -14752.48
+  01:00 | energy 0->0 | hour utility 0.00 | ideal penalty 10.00 | contention penalty 61.90 | hour competitive score -71.90 | cumulative -14824.38
+Tuesday 02:00-03:00 | Reading a Book | domain hobbies | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 61.90 | minimum progress bonus 0.00 | block competitive score -61.90 | cumulative competitive score -14886.29
+  02:00 | energy 0->0 | hour utility 0.00 | contention penalty 61.90 | hour competitive score -61.90 | cumulative -14886.29
+Tuesday 03:00-04:00 | Stretching | domain health | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 61.90 | minimum progress bonus 0.00 | block competitive score -61.90 | cumulative competitive score -14948.19
+  03:00 | energy 0->0 | hour utility 0.00 | contention penalty 61.90 | hour competitive score -61.90 | cumulative -14948.19
+Tuesday 04:00-05:00 | Lunch | domain rest | energy 0->4 | block utility 1.00 | ideal bonus 0.00 | ideal penalty 2.00 | contention penalty 61.90 | minimum progress bonus 0.00 | block competitive score -62.90 | cumulative competitive score -15011.10
+  04:00 | energy 0->4 | hour utility 1.00 | ideal penalty 2.00 | contention penalty 61.90 | hour competitive score -62.90 | cumulative -15011.10
+Tuesday 05:00-08:00 | Homework | domain study | energy 4->0 | block utility 3.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 953.81 | minimum progress bonus 50.00 | block competitive score -900.81 | cumulative competitive score -15911.90
+  05:00 | energy 4->0 | hour utility 3.00 | contention penalty 61.90 | minimum progress bonus 50.00 | hour competitive score -8.90 | cumulative -15020.00
+  06:00 | energy 0->0 | hour utility 0.00 | contention penalty 461.90 | hour competitive score -461.90 | cumulative -15481.90
+  07:00 | energy 0->0 | hour utility 0.00 | contention penalty 430.00 | hour competitive score -430.00 | cumulative -15911.90
+Tuesday 08:00-09:00 | Professional Development | domain career | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 430.00 | minimum progress bonus 0.00 | block competitive score -430.00 | cumulative competitive score -16341.90
+  08:00 | energy 0->0 | hour utility 0.00 | contention penalty 430.00 | hour competitive score -430.00 | cumulative -16341.90
+Tuesday 09:00-15:00 | Office Work | domain career | energy 0->0 | block utility 0.00 | ideal bonus 90.00 | ideal penalty 0.00 | contention penalty 8314.29 | minimum progress bonus 0.00 | block competitive score -8224.29 | cumulative competitive score -24566.19
+  09:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1200.00 | hour competitive score -1185.00 | cumulative -17526.90
+  10:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1200.00 | hour competitive score -1185.00 | cumulative -18711.90
+  11:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1571.43 | hour competitive score -1556.43 | cumulative -20268.33
+  12:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1571.43 | hour competitive score -1556.43 | cumulative -21824.76
+  13:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1571.43 | hour competitive score -1556.43 | cumulative -23381.19
+  14:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1200.00 | hour competitive score -1185.00 | cumulative -24566.19
+Tuesday 15:00-16:00 | Grocery Shopping | domain chores | energy 0->0 | block utility 0.00 | ideal bonus 5.00 | ideal penalty 0.00 | contention penalty 30.00 | minimum progress bonus 0.00 | block competitive score -25.00 | cumulative competitive score -24591.19
+  15:00 | energy 0->0 | hour utility 0.00 | ideal bonus 5.00 | contention penalty 30.00 | hour competitive score -25.00 | cumulative -24591.19
+Tuesday 16:00-17:00 | Chores | domain chores | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 1230.00 | minimum progress bonus 0.00 | block competitive score -1230.00 | cumulative competitive score -25821.19
+  16:00 | energy 0->0 | hour utility 0.00 | contention penalty 1230.00 | hour competitive score -1230.00 | cumulative -25821.19
+Tuesday 17:00-18:00 | Family Call | domain social | energy 0->0 | block utility 0.00 | ideal bonus 6.00 | ideal penalty 0.00 | contention penalty 1401.43 | minimum progress bonus 0.00 | block competitive score -1395.43 | cumulative competitive score -27216.62
+  17:00 | energy 0->0 | hour utility 0.00 | ideal bonus 6.00 | contention penalty 1401.43 | hour competitive score -1395.43 | cumulative -27216.62
+Tuesday 18:00-19:00 | Reading a Book | domain hobbies | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 1371.43 | minimum progress bonus 0.00 | block competitive score -1371.43 | cumulative competitive score -28588.05
+  18:00 | energy 0->0 | hour utility 0.00 | contention penalty 1371.43 | hour competitive score -1371.43 | cumulative -28588.05
+Tuesday 19:00-20:00 | Walking the dog | domain health | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 4.00 | contention penalty 171.43 | minimum progress bonus 0.00 | block competitive score -175.43 | cumulative competitive score -28763.48
+  19:00 | energy 0->0 | hour utility 0.00 | ideal penalty 4.00 | contention penalty 171.43 | hour competitive score -175.43 | cumulative -28763.48
+Tuesday 20:00-02:00 | Sleep | domain rest | energy 0->70 | block utility 12.00 | ideal bonus 8.00 | ideal penalty 8.00 | contention penalty 0.00 | minimum progress bonus 123.81 | block competitive score 135.81 | cumulative competitive score -28627.67
+  20:00 | energy 0->5 | hour utility 2.00 | ideal penalty 4.00 | hour competitive score -2.00 | cumulative -28765.48
+  21:00 | energy 5->10 | hour utility 2.00 | ideal penalty 4.00 | hour competitive score -2.00 | cumulative -28767.48
+  22:00 | energy 10->25 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -28732.52
+  23:00 | energy 25->40 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -28697.57
+  00:00 | energy 40->55 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -28662.62
+  01:00 | energy 55->70 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -28627.67
+Wednesday 02:00-07:00 | Homework | domain study | energy 70->18 | block utility 84.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 709.52 | minimum progress bonus 250.00 | block competitive score -375.52 | cumulative competitive score -29003.19
+  02:00 | energy 70->58 | hour utility 24.00 | contention penalty 61.90 | minimum progress bonus 50.00 | hour competitive score 12.10 | cumulative -28615.57
+  03:00 | energy 58->48 | hour utility 24.00 | contention penalty 61.90 | minimum progress bonus 50.00 | hour competitive score 12.10 | cumulative -28603.48
+  04:00 | energy 48->38 | hour utility 18.00 | contention penalty 61.90 | minimum progress bonus 50.00 | hour competitive score 6.10 | cumulative -28597.38
+  05:00 | energy 38->28 | hour utility 12.00 | contention penalty 61.90 | minimum progress bonus 50.00 | hour competitive score 0.10 | cumulative -28597.29
+  06:00 | energy 28->18 | hour utility 6.00 | contention penalty 461.90 | minimum progress bonus 50.00 | hour competitive score -405.90 | cumulative -29003.19
+Wednesday 07:00-08:00 | Exam Review | domain study | energy 18->8 | block utility 7.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 430.00 | minimum progress bonus 0.00 | block competitive score -423.00 | cumulative competitive score -29426.19
+  07:00 | energy 18->8 | hour utility 7.00 | contention penalty 430.00 | hour competitive score -423.00 | cumulative -29426.19
+Wednesday 08:00-17:00 | Office Work | domain career | energy 8->0 | block utility 7.50 | ideal bonus 135.00 | ideal penalty 0.00 | contention penalty 11114.29 | minimum progress bonus 15.00 | block competitive score -10956.79 | cumulative competitive score -40382.98
+  08:00 | energy 8->0 | hour utility 7.50 | ideal bonus 15.00 | contention penalty 400.00 | minimum progress bonus 15.00 | hour competitive score -362.50 | cumulative -29788.69
+  09:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1200.00 | hour competitive score -1185.00 | cumulative -30973.69
+  10:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1200.00 | hour competitive score -1185.00 | cumulative -32158.69
+  11:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1571.43 | hour competitive score -1556.43 | cumulative -33715.12
+  12:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1571.43 | hour competitive score -1556.43 | cumulative -35271.55
+  13:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1571.43 | hour competitive score -1556.43 | cumulative -36827.98
+  14:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1200.00 | hour competitive score -1185.00 | cumulative -38012.98
+  15:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1200.00 | hour competitive score -1185.00 | cumulative -39197.98
+  16:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1200.00 | hour competitive score -1185.00 | cumulative -40382.98
+Wednesday 17:00-18:00 | Chores | domain chores | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 1401.43 | minimum progress bonus 0.00 | block competitive score -1401.43 | cumulative competitive score -41784.40
+  17:00 | energy 0->0 | hour utility 0.00 | contention penalty 1401.43 | hour competitive score -1401.43 | cumulative -41784.40
+Wednesday 18:00-22:00 | Outing with friends | domain social | energy 0->0 | block utility 0.00 | ideal bonus 20.00 | ideal penalty 0.00 | contention penalty 1542.86 | minimum progress bonus 0.00 | block competitive score -1522.86 | cumulative competitive score -43307.26
+  18:00 | energy 0->0 | hour utility 0.00 | ideal bonus 5.00 | contention penalty 1371.43 | hour competitive score -1366.43 | cumulative -43150.83
+  19:00 | energy 0->0 | hour utility 0.00 | ideal bonus 5.00 | contention penalty 171.43 | hour competitive score -166.43 | cumulative -43317.26
+  20:00 | energy 0->0 | hour utility 0.00 | ideal bonus 5.00 | hour competitive score 5.00 | cumulative -43312.26
+  21:00 | energy 0->0 | hour utility 0.00 | ideal bonus 5.00 | hour competitive score 5.00 | cumulative -43307.26
+Wednesday 22:00-23:00 | Reading a Book | domain hobbies | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 61.90 | minimum progress bonus 0.00 | block competitive score -61.90 | cumulative competitive score -43369.17
+  22:00 | energy 0->0 | hour utility 0.00 | contention penalty 61.90 | hour competitive score -61.90 | cumulative -43369.17
+Wednesday 23:00-00:00 | Stretching | domain health | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 61.90 | minimum progress bonus 0.00 | block competitive score -61.90 | cumulative competitive score -43431.07
+  23:00 | energy 0->0 | hour utility 0.00 | contention penalty 61.90 | hour competitive score -61.90 | cumulative -43431.07
+Thursday 00:00-06:00 | Sleep | domain rest | energy 0->90 | block utility 12.00 | ideal bonus 12.00 | ideal penalty 0.00 | contention penalty 0.00 | minimum progress bonus 185.71 | block competitive score 209.71 | cumulative competitive score -43221.36
+  00:00 | energy 0->15 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -43396.12
+  01:00 | energy 15->30 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -43361.17
+  02:00 | energy 30->45 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -43326.21
+  03:00 | energy 45->60 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -43291.26
+  04:00 | energy 60->75 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -43256.31
+  05:00 | energy 75->90 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -43221.36
+Thursday 06:00-07:00 | Homework | domain study | energy 90->78 | block utility 24.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 428.57 | minimum progress bonus 50.00 | block competitive score -354.57 | cumulative competitive score -43575.93
+  06:00 | energy 90->78 | hour utility 24.00 | contention penalty 428.57 | minimum progress bonus 50.00 | hour competitive score -354.57 | cumulative -43575.93
+Thursday 07:00-09:00 | Exam Review | domain study | energy 78->60 | block utility 28.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 860.00 | minimum progress bonus 0.00 | block competitive score -832.00 | cumulative competitive score -44407.93
+  07:00 | energy 78->68 | hour utility 14.00 | contention penalty 430.00 | hour competitive score -416.00 | cumulative -43991.93
+  08:00 | energy 68->60 | hour utility 14.00 | contention penalty 430.00 | hour competitive score -416.00 | cumulative -44407.93
+Thursday 09:00-18:00 | Office Work | domain career | energy 60->0 | block utility 76.12 | ideal bonus 135.00 | ideal penalty 0.00 | contention penalty 12085.71 | minimum progress bonus 90.00 | block competitive score -11784.59 | cumulative competitive score -56192.52
+  09:00 | energy 60->48 | hour utility 18.75 | ideal bonus 15.00 | contention penalty 1200.00 | minimum progress bonus 15.00 | hour competitive score -1151.25 | cumulative -45559.18
+  10:00 | energy 48->38 | hour utility 18.75 | ideal bonus 15.00 | contention penalty 1200.00 | minimum progress bonus 15.00 | hour competitive score -1151.25 | cumulative -46710.43
+  11:00 | energy 38->28 | hour utility 18.75 | ideal bonus 15.00 | contention penalty 1571.43 | minimum progress bonus 15.00 | hour competitive score -1522.68 | cumulative -48233.11
+  12:00 | energy 28->18 | hour utility 13.12 | ideal bonus 15.00 | contention penalty 1571.43 | minimum progress bonus 15.00 | hour competitive score -1528.30 | cumulative -49761.41
+  13:00 | energy 18->8 | hour utility 6.00 | ideal bonus 15.00 | contention penalty 1571.43 | minimum progress bonus 15.00 | hour competitive score -1535.43 | cumulative -51296.84
+  14:00 | energy 8->0 | hour utility 0.75 | ideal bonus 15.00 | contention penalty 1200.00 | minimum progress bonus 15.00 | hour competitive score -1169.25 | cumulative -52466.09
+  15:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1200.00 | hour competitive score -1185.00 | cumulative -53651.09
+  16:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1200.00 | hour competitive score -1185.00 | cumulative -54836.09
+  17:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1371.43 | hour competitive score -1356.43 | cumulative -56192.52
+Thursday 18:00-19:00 | Chores | domain chores | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 1371.43 | minimum progress bonus 0.00 | block competitive score -1371.43 | cumulative competitive score -57563.95
+  18:00 | energy 0->0 | hour utility 0.00 | contention penalty 1371.43 | hour competitive score -1371.43 | cumulative -57563.95
+Thursday 19:00-22:00 | Outing with friends | domain social | energy 0->0 | block utility 0.00 | ideal bonus 15.00 | ideal penalty 0.00 | contention penalty 171.43 | minimum progress bonus 0.00 | block competitive score -156.43 | cumulative competitive score -57720.38
+  19:00 | energy 0->0 | hour utility 0.00 | ideal bonus 5.00 | contention penalty 171.43 | hour competitive score -166.43 | cumulative -57730.38
+  20:00 | energy 0->0 | hour utility 0.00 | ideal bonus 5.00 | hour competitive score 5.00 | cumulative -57725.38
+  21:00 | energy 0->0 | hour utility 0.00 | ideal bonus 5.00 | hour competitive score 5.00 | cumulative -57720.38
+Thursday 22:00-23:00 | Reading a Book | domain hobbies | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 28.57 | minimum progress bonus 0.00 | block competitive score -28.57 | cumulative competitive score -57748.95
+  22:00 | energy 0->0 | hour utility 0.00 | contention penalty 28.57 | hour competitive score -28.57 | cumulative -57748.95
+Thursday 23:00-00:00 | Stretching | domain health | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 28.57 | minimum progress bonus 0.00 | block competitive score -28.57 | cumulative competitive score -57777.52
+  23:00 | energy 0->0 | hour utility 0.00 | contention penalty 28.57 | hour competitive score -28.57 | cumulative -57777.52
+Friday 00:00-06:00 | Sleep | domain rest | energy 0->90 | block utility 12.00 | ideal bonus 12.00 | ideal penalty 0.00 | contention penalty 0.00 | minimum progress bonus 185.71 | block competitive score 209.71 | cumulative competitive score -57567.80
+  00:00 | energy 0->15 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -57742.57
+  01:00 | energy 15->30 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -57707.61
+  02:00 | energy 30->45 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -57672.66
+  03:00 | energy 45->60 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -57637.71
+  04:00 | energy 60->75 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -57602.76
+  05:00 | energy 75->90 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -57567.80
+Friday 06:00-09:00 | Studying | domain study | energy 90->64 | block utility 33.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 1288.57 | minimum progress bonus 0.00 | block competitive score -1255.57 | cumulative competitive score -58823.38
+  06:00 | energy 90->80 | hour utility 12.00 | contention penalty 428.57 | hour competitive score -416.57 | cumulative -57984.38
+  07:00 | energy 80->72 | hour utility 12.00 | contention penalty 430.00 | hour competitive score -418.00 | cumulative -58402.38
+  08:00 | energy 72->64 | hour utility 9.00 | contention penalty 430.00 | hour competitive score -421.00 | cumulative -58823.38
+Friday 09:00-18:00 | Office Work | domain career | energy 64->0 | block utility 78.38 | ideal bonus 135.00 | ideal penalty 0.00 | contention penalty 12085.71 | minimum progress bonus 90.00 | block competitive score -11782.34 | cumulative competitive score -70605.71
+  09:00 | energy 64->52 | hour utility 18.75 | ideal bonus 15.00 | contention penalty 1200.00 | minimum progress bonus 15.00 | hour competitive score -1151.25 | cumulative -59974.63
+  10:00 | energy 52->42 | hour utility 18.75 | ideal bonus 15.00 | contention penalty 1200.00 | minimum progress bonus 15.00 | hour competitive score -1151.25 | cumulative -61125.88
+  11:00 | energy 42->32 | hour utility 18.75 | ideal bonus 15.00 | contention penalty 1571.43 | minimum progress bonus 15.00 | hour competitive score -1522.68 | cumulative -62648.55
+  12:00 | energy 32->22 | hour utility 13.12 | ideal bonus 15.00 | contention penalty 1571.43 | minimum progress bonus 15.00 | hour competitive score -1528.30 | cumulative -64176.86
+  13:00 | energy 22->12 | hour utility 7.50 | ideal bonus 15.00 | contention penalty 1571.43 | minimum progress bonus 15.00 | hour competitive score -1533.93 | cumulative -65710.79
+  14:00 | energy 12->2 | hour utility 1.50 | ideal bonus 15.00 | contention penalty 1200.00 | minimum progress bonus 15.00 | hour competitive score -1168.50 | cumulative -66879.29
+  15:00 | energy 2->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1200.00 | hour competitive score -1185.00 | cumulative -68064.29
+  16:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1200.00 | hour competitive score -1185.00 | cumulative -69249.29
+  17:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1371.43 | hour competitive score -1356.43 | cumulative -70605.71
+Friday 18:00-22:00 | Outing with friends | domain social | energy 0->0 | block utility 0.00 | ideal bonus 20.00 | ideal penalty 0.00 | contention penalty 1542.86 | minimum progress bonus 0.00 | block competitive score -1522.86 | cumulative competitive score -72128.57
+  18:00 | energy 0->0 | hour utility 0.00 | ideal bonus 5.00 | contention penalty 1371.43 | hour competitive score -1366.43 | cumulative -71972.14
+  19:00 | energy 0->0 | hour utility 0.00 | ideal bonus 5.00 | contention penalty 171.43 | hour competitive score -166.43 | cumulative -72138.57
+  20:00 | energy 0->0 | hour utility 0.00 | ideal bonus 5.00 | hour competitive score 5.00 | cumulative -72133.57
+  21:00 | energy 0->0 | hour utility 0.00 | ideal bonus 5.00 | hour competitive score 5.00 | cumulative -72128.57
+Friday 22:00-23:00 | Reading a Book | domain hobbies | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 28.57 | minimum progress bonus 0.00 | block competitive score -28.57 | cumulative competitive score -72157.14
+  22:00 | energy 0->0 | hour utility 0.00 | contention penalty 28.57 | hour competitive score -28.57 | cumulative -72157.14
+Friday 23:00-00:00 | Stretching | domain health | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 28.57 | minimum progress bonus 0.00 | block competitive score -28.57 | cumulative competitive score -72185.71
+  23:00 | energy 0->0 | hour utility 0.00 | contention penalty 28.57 | hour competitive score -28.57 | cumulative -72185.71
+Saturday 00:00-06:00 | Sleep | domain rest | energy 0->90 | block utility 12.00 | ideal bonus 12.00 | ideal penalty 0.00 | contention penalty 0.00 | minimum progress bonus 185.71 | block competitive score 209.71 | cumulative competitive score -71976.00
+  00:00 | energy 0->15 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -72150.76
+  01:00 | energy 15->30 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -72115.81
+  02:00 | energy 30->45 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -72080.86
+  03:00 | energy 45->60 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -72045.90
+  04:00 | energy 60->75 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -72010.95
+  05:00 | energy 75->90 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -71976.00
+Saturday 06:00-09:00 | Studying | domain study | energy 90->64 | block utility 33.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 1288.57 | minimum progress bonus 0.00 | block competitive score -1255.57 | cumulative competitive score -73231.57
+  06:00 | energy 90->80 | hour utility 12.00 | contention penalty 428.57 | hour competitive score -416.57 | cumulative -72392.57
+  07:00 | energy 80->72 | hour utility 12.00 | contention penalty 430.00 | hour competitive score -418.00 | cumulative -72810.57
+  08:00 | energy 72->64 | hour utility 9.00 | contention penalty 430.00 | hour competitive score -421.00 | cumulative -73231.57
+Saturday 09:00-18:00 | Office Work | domain career | energy 64->0 | block utility 0.00 | ideal bonus 135.00 | ideal penalty 0.00 | contention penalty 12085.71 | minimum progress bonus 0.00 | block competitive score -11950.71 | cumulative competitive score -85182.29
+  09:00 | energy 64->52 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1200.00 | hour competitive score -1185.00 | cumulative -74416.57
+  10:00 | energy 52->42 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1200.00 | hour competitive score -1185.00 | cumulative -75601.57
+  11:00 | energy 42->32 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1571.43 | hour competitive score -1556.43 | cumulative -77158.00
+  12:00 | energy 32->22 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1571.43 | hour competitive score -1556.43 | cumulative -78714.43
+  13:00 | energy 22->12 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1571.43 | hour competitive score -1556.43 | cumulative -80270.86
+  14:00 | energy 12->2 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1200.00 | hour competitive score -1185.00 | cumulative -81455.86
+  15:00 | energy 2->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1200.00 | hour competitive score -1185.00 | cumulative -82640.86
+  16:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1200.00 | hour competitive score -1185.00 | cumulative -83825.86
+  17:00 | energy 0->0 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1371.43 | hour competitive score -1356.43 | cumulative -85182.29
+Saturday 18:00-22:00 | Outing with friends | domain social | energy 0->0 | block utility 0.00 | ideal bonus 20.00 | ideal penalty 0.00 | contention penalty 1542.86 | minimum progress bonus 0.00 | block competitive score -1522.86 | cumulative competitive score -86705.14
+  18:00 | energy 0->0 | hour utility 0.00 | ideal bonus 5.00 | contention penalty 1371.43 | hour competitive score -1366.43 | cumulative -86548.71
+  19:00 | energy 0->0 | hour utility 0.00 | ideal bonus 5.00 | contention penalty 171.43 | hour competitive score -166.43 | cumulative -86715.14
+  20:00 | energy 0->0 | hour utility 0.00 | ideal bonus 5.00 | hour competitive score 5.00 | cumulative -86710.14
+  21:00 | energy 0->0 | hour utility 0.00 | ideal bonus 5.00 | hour competitive score 5.00 | cumulative -86705.14
+Saturday 22:00-23:00 | Reading a Book | domain hobbies | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 28.57 | minimum progress bonus 0.00 | block competitive score -28.57 | cumulative competitive score -86733.71
+  22:00 | energy 0->0 | hour utility 0.00 | contention penalty 28.57 | hour competitive score -28.57 | cumulative -86733.71
+Saturday 23:00-00:00 | Stretching | domain health | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 28.57 | minimum progress bonus 0.00 | block competitive score -28.57 | cumulative competitive score -86762.29
+  23:00 | energy 0->0 | hour utility 0.00 | contention penalty 28.57 | hour competitive score -28.57 | cumulative -86762.29
+Sunday 00:00-06:00 | Sleep | domain rest | energy 0->90 | block utility 12.00 | ideal bonus 12.00 | ideal penalty 0.00 | contention penalty 0.00 | minimum progress bonus 185.71 | block competitive score 209.71 | cumulative competitive score -86552.57
+  00:00 | energy 0->15 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -86727.33
+  01:00 | energy 15->30 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -86692.38
+  02:00 | energy 30->45 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -86657.43
+  03:00 | energy 45->60 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -86622.48
+  04:00 | energy 60->75 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -86587.52
+  05:00 | energy 75->90 | hour utility 2.00 | ideal bonus 2.00 | minimum progress bonus 30.95 | hour competitive score 34.95 | cumulative -86552.57
+Sunday 06:00-09:00 | Studying | domain study | energy 90->64 | block utility 33.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 1288.57 | minimum progress bonus 0.00 | block competitive score -1255.57 | cumulative competitive score -87808.14
+  06:00 | energy 90->80 | hour utility 12.00 | contention penalty 428.57 | hour competitive score -416.57 | cumulative -86969.14
+  07:00 | energy 80->72 | hour utility 12.00 | contention penalty 430.00 | hour competitive score -418.00 | cumulative -87387.14
+  08:00 | energy 72->64 | hour utility 9.00 | contention penalty 430.00 | hour competitive score -421.00 | cumulative -87808.14
+Sunday 09:00-12:00 | Office Work | domain career | energy 64->32 | block utility 0.00 | ideal bonus 45.00 | ideal penalty 0.00 | contention penalty 3971.43 | minimum progress bonus 0.00 | block competitive score -3926.43 | cumulative competitive score -91734.57
+  09:00 | energy 64->52 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1200.00 | hour competitive score -1185.00 | cumulative -88993.14
+  10:00 | energy 52->42 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1200.00 | hour competitive score -1185.00 | cumulative -90178.14
+  11:00 | energy 42->32 | hour utility 0.00 | ideal bonus 15.00 | contention penalty 1571.43 | hour competitive score -1556.43 | cumulative -91734.57
+Sunday 12:00-13:00 | Creative Project | domain hobbies | energy 32->29 | block utility 4.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 1601.43 | minimum progress bonus 0.00 | block competitive score -1597.43 | cumulative competitive score -93332.00
+  12:00 | energy 32->29 | hour utility 4.00 | contention penalty 1601.43 | hour competitive score -1597.43 | cumulative -93332.00
+Sunday 13:00-14:00 | Gym Workout | domain health | energy 29->23 | block utility 8.00 | ideal bonus 8.00 | ideal penalty 0.00 | contention penalty 1601.43 | minimum progress bonus 0.00 | block competitive score -1585.43 | cumulative competitive score -94917.43
+  13:00 | energy 29->23 | hour utility 8.00 | ideal bonus 8.00 | contention penalty 1601.43 | hour competitive score -1585.43 | cumulative -94917.43
+Sunday 14:00-15:00 | Lunch | domain rest | energy 23->25 | block utility 1.00 | ideal bonus 0.00 | ideal penalty 2.00 | contention penalty 1230.00 | minimum progress bonus 0.00 | block competitive score -1231.00 | cumulative competitive score -96148.43
+  14:00 | energy 23->25 | hour utility 1.00 | ideal penalty 2.00 | contention penalty 1230.00 | hour competitive score -1231.00 | cumulative -96148.43
+Sunday 15:00-16:00 | Studying | domain study | energy 25->15 | block utility 12.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 1230.00 | minimum progress bonus 0.00 | block competitive score -1218.00 | cumulative competitive score -97366.43
+  15:00 | energy 25->15 | hour utility 12.00 | contention penalty 1230.00 | hour competitive score -1218.00 | cumulative -97366.43
+Sunday 16:00-18:00 | Exam Review | domain study | energy 15->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 2631.43 | minimum progress bonus 0.00 | block competitive score -2631.43 | cumulative competitive score -99997.86
+  16:00 | energy 15->5 | hour utility 0.00 | contention penalty 1230.00 | hour competitive score -1230.00 | cumulative -98596.43
+  17:00 | energy 5->0 | hour utility 0.00 | contention penalty 1401.43 | hour competitive score -1401.43 | cumulative -99997.86
+Sunday 18:00-19:00 | Reading a Book | domain hobbies | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 1371.43 | minimum progress bonus 0.00 | block competitive score -1371.43 | cumulative competitive score -101369.29
+  18:00 | energy 0->0 | hour utility 0.00 | contention penalty 1371.43 | hour competitive score -1371.43 | cumulative -101369.29
+Sunday 19:00-20:00 | Stretching | domain health | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 171.43 | minimum progress bonus 0.00 | block competitive score -171.43 | cumulative competitive score -101540.71
+  19:00 | energy 0->0 | hour utility 0.00 | contention penalty 171.43 | hour competitive score -171.43 | cumulative -101540.71
+Sunday 20:00-21:00 | Dinner | domain rest | energy 0->2 | block utility 1.00 | ideal bonus 0.00 | ideal penalty 2.00 | contention penalty 0.00 | minimum progress bonus 0.00 | block competitive score -1.00 | cumulative competitive score -101541.71
+  20:00 | energy 0->2 | hour utility 1.00 | ideal penalty 2.00 | hour competitive score -1.00 | cumulative -101541.71
+Sunday 21:00-22:00 | Exam Review | domain study | energy 2->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 0.00 | minimum progress bonus 0.00 | block competitive score 0.00 | cumulative competitive score -101541.71
+  21:00 | energy 2->0 | hour utility 0.00 | hour competitive score 0.00 | cumulative -101541.71
+Sunday 22:00-23:00 | Reading a Book | domain hobbies | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 0.00 | contention penalty 28.57 | minimum progress bonus 0.00 | block competitive score -28.57 | cumulative competitive score -101570.29
+  22:00 | energy 0->0 | hour utility 0.00 | contention penalty 28.57 | hour competitive score -28.57 | cumulative -101570.29
+Sunday 23:00-00:00 | Walking the dog | domain health | energy 0->0 | block utility 0.00 | ideal bonus 0.00 | ideal penalty 4.00 | contention penalty 28.57 | minimum progress bonus 0.00 | block competitive score -32.57 | cumulative competitive score -101602.86
+  23:00 | energy 0->0 | hour utility 0.00 | ideal penalty 4.00 | contention penalty 28.57 | hour competitive score -32.57 | cumulative -101602.86
